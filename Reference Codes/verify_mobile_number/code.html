@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Mobile Number</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#46ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#142210",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col antialiased selection:bg-primary/30">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">arrow_back_ios_new</span>
+</button>
+<div class="flex-1 text-center">
+<!-- Space for title if needed in header, usually empty on iOS verification screens until scrolled -->
+</div>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center px-6 pt-4 pb-8 max-w-md mx-auto w-full">
+<!-- Icon Illustration -->
+<div class="mb-8 mt-4 relative">
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full"></div>
+<div class="relative bg-slate-100 dark:bg-slate-800 p-5 rounded-full ring-1 ring-primary/30 shadow-[0_0_15px_rgba(70,236,19,0.15)]">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-size: 48px;">lock_person</span>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="text-[32px] font-bold leading-tight text-center mb-4 tracking-tight">Verify it’s you</h1>
+<!-- Subtitle / Body Text -->
+<p class="text-slate-500 dark:text-slate-400 text-base font-medium text-center leading-relaxed mb-10 max-w-xs">
+            We sent a 6-digit code to <br/> <span class="text-slate-900 dark:text-white font-bold">+1 (555) ***-8899</span>. <br/>Enter it below to secure your account.
+        </p>
+<!-- OTP Input -->
+<div class="w-full mb-8">
+<fieldset class="flex justify-between gap-2 sm:gap-4">
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl focus:border-primary focus:ring-0 focus:outline-none transition-all duration-200 caret-primary text-slate-900 dark:text-white shadow-sm placeholder-slate-300 dark:placeholder-slate-600" maxlength="1" placeholder="•" type="tel" value="5"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl focus:border-primary focus:ring-0 focus:outline-none transition-all duration-200 caret-primary text-slate-900 dark:text-white shadow-sm placeholder-slate-300 dark:placeholder-slate-600" maxlength="1" placeholder="•" type="tel" value="2"/>
+<input autofocus="" class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white dark:bg-slate-800 border-2 border-primary rounded-2xl focus:border-primary focus:ring-0 focus:outline-none transition-all duration-200 caret-primary text-slate-900 dark:text-white shadow-[0_0_10px_rgba(70,236,19,0.2)] placeholder-slate-300 dark:placeholder-slate-600 animate-pulse" maxlength="1" placeholder="•" type="tel"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl focus:border-primary focus:ring-0 focus:outline-none transition-all duration-200 caret-primary text-slate-900 dark:text-white shadow-sm placeholder-slate-300 dark:placeholder-slate-600" maxlength="1" placeholder="•" type="tel"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl focus:border-primary focus:ring-0 focus:outline-none transition-all duration-200 caret-primary text-slate-900 dark:text-white shadow-sm placeholder-slate-300 dark:placeholder-slate-600" maxlength="1" placeholder="•" type="tel"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl focus:border-primary focus:ring-0 focus:outline-none transition-all duration-200 caret-primary text-slate-900 dark:text-white shadow-sm placeholder-slate-300 dark:placeholder-slate-600" maxlength="1" placeholder="•" type="tel"/>
+</fieldset>
+</div>
+<!-- Timer / Resend -->
+<div class="flex flex-col items-center gap-2 mb-auto">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">
+                Didn't receive the code?
+            </p>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group">
+<span class="material-symbols-outlined text-primary text-lg animate-[spin_10s_linear_infinite]">sync</span>
+<span class="text-primary font-bold text-sm">Resend code in 00:30</span>
+</button>
+</div>
+<!-- Action Button Section (Fixed bottom on mobile often, but here inline for clean flow) -->
+<div class="w-full mt-8">
+<button class="w-full bg-primary hover:bg-[#3bd60f] text-slate-900 font-bold text-lg h-14 rounded-full shadow-[0_4px_14px_0_rgba(70,236,19,0.39)] transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span>Verify &amp; Continue</span>
+<span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Keypad Simulator (Visual only to show context of "above keyboard") -->
+<div aria-hidden="true" class="bg-slate-100 dark:bg-[#1a1a1a] pb-8 pt-2 rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.2)] mt-auto hidden md:block opacity-50 pointer-events-none">
+<!-- Just a visual placeholder for where the iOS keyboard would be -->
+<div class="grid grid-cols-3 gap-y-4 gap-x-12 p-4 max-w-sm mx-auto">
+<div class="text-center text-2xl font-medium py-2">1</div>
+<div class="text-center text-2xl font-medium py-2">2</div>
+<div class="text-center text-2xl font-medium py-2">3</div>
+<div class="text-center text-2xl font-medium py-2">4</div>
+<div class="text-center text-2xl font-medium py-2">5</div>
+<div class="text-center text-2xl font-medium py-2">6</div>
+<div class="text-center text-2xl font-medium py-2">7</div>
+<div class="text-center text-2xl font-medium py-2">8</div>
+<div class="text-center text-2xl font-medium py-2">9</div>
+<div></div>
+<div class="text-center text-2xl font-medium py-2">0</div>
+<div class="text-center flex justify-center items-center"><span class="material-symbols-outlined">backspace</span></div>
+</div>
+</div>
+</body></html>

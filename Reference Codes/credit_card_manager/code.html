@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Credit Card Manager</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#46ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#142210",
+                        "card-dark": "#1c2a18",
+                        "text-secondary": "#a3b99d",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col overflow-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-5 pt-12 pb-4 bg-background-light dark:bg-background-dark z-10 sticky top-0">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 dark:bg-card-dark text-slate-900 dark:text-white hover:bg-slate-300 dark:hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight">My Wallet</h1>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 dark:bg-card-dark text-slate-900 dark:text-white hover:bg-slate-300 dark:hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-[24px]">visibility_off</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-black hover:bg-primary/80 transition">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto hide-scrollbar pb-24">
+<!-- Total Balance Summary -->
+<div class="px-5 mb-6">
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 dark:text-text-secondary text-sm font-medium">Total Outstanding Balance</span>
+<div class="flex items-baseline gap-2">
+<h2 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">$2,450.00</h2>
+<span class="inline-flex items-center gap-1 rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-medium text-red-500 ring-1 ring-inset ring-red-500/20">
+                         +2.4%
+                    </span>
+</div>
+<p class="text-xs text-slate-500 dark:text-text-secondary mt-1">Next payment due in 5 days</p>
+</div>
+</div>
+<!-- Cards Carousel -->
+<section class="mb-8 pl-5">
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4 pr-5 snap-x snap-mandatory">
+<!-- Card 1 -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[340px] relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 to-black border border-white/10 shadow-xl h-56 flex flex-col justify-between p-6 group">
+<!-- Background Pattern -->
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#46ec13 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-3xl">diamond</span>
+<span class="text-white font-bold text-lg tracking-wide">Platinum</span>
+</div>
+<span class="material-symbols-outlined text-white/60">contactless</span>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-end mb-2">
+<div class="text-xs text-text-secondary uppercase tracking-widest">Balance</div>
+<div class="text-xs text-primary font-bold bg-primary/10 px-2 py-1 rounded">Due in 5 days</div>
+</div>
+<div class="text-3xl font-mono text-white tracking-widest mb-4">$1,250.00</div>
+<div class="flex justify-between items-center text-xs text-white/60">
+<span>**** **** **** 4291</span>
+<span>Exp 12/26</span>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-[10px] text-text-secondary">Limit $5,000</span>
+<span class="text-[10px] text-text-secondary">25% Used</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[340px] relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c2310] to-[#55431f] border border-white/10 shadow-xl h-56 flex flex-col justify-between p-6">
+<div class="relative z-10 flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-400 text-3xl">flight</span>
+<span class="text-white font-bold text-lg tracking-wide">Gold Travel</span>
+</div>
+<span class="material-symbols-outlined text-white/60">contactless</span>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-end mb-2">
+<div class="text-xs text-amber-200/70 uppercase tracking-widest">Balance</div>
+<div class="text-xs text-amber-400 font-bold bg-amber-400/10 px-2 py-1 rounded">Due in 12 days</div>
+</div>
+<div class="text-3xl font-mono text-white tracking-widest mb-4">$450.00</div>
+<div class="flex justify-between items-center text-xs text-white/60">
+<span>**** **** **** 8821</span>
+<span>Exp 09/27</span>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+<div class="bg-amber-400 h-1.5 rounded-full" style="width: 15%"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-[10px] text-amber-200/70">Limit $3,000</span>
+<span class="text-[10px] text-amber-200/70">15% Used</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination Dots -->
+<div class="flex justify-center gap-1.5 pr-5">
+<div class="w-6 h-1.5 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-white/20"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-white/20"></div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="px-5 mb-8">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Quick Actions</h3>
+<div class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-card-dark flex items-center justify-center text-slate-900 dark:text-white group-hover:bg-primary group-hover:text-black transition-colors duration-200">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-text-secondary text-center">Pay Bill</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-card-dark flex items-center justify-center text-slate-900 dark:text-white group-hover:bg-primary group-hover:text-black transition-colors duration-200">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-text-secondary text-center">Statement</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-card-dark flex items-center justify-center text-slate-900 dark:text-white group-hover:bg-primary group-hover:text-black transition-colors duration-200">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-text-secondary text-center">Freeze</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-card-dark flex items-center justify-center text-slate-900 dark:text-white group-hover:bg-primary group-hover:text-black transition-colors duration-200">
+<span class="material-symbols-outlined">more_horiz</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-text-secondary text-center">More</span>
+</button>
+</div>
+</section>
+<!-- Insights / Analysis Preview -->
+<section class="px-5 mb-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Spending Analysis</h3>
+<button class="text-sm text-primary font-semibold hover:underline">See All</button>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-4 border border-slate-200 dark:border-white/5">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-500/20 flex items-center justify-center text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Food &amp; Dining</p>
+<p class="text-xs text-slate-500 dark:text-text-secondary">Most frequent category</p>
+</div>
+</div>
+<span class="text-base font-bold text-slate-900 dark:text-white">$840.00</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-white/5 rounded-full h-2 mb-2 overflow-hidden">
+<div class="bg-orange-400 h-2 rounded-full" style="width: 65%"></div>
+</div>
+<div class="flex justify-between text-xs text-slate-500 dark:text-text-secondary">
+<span>$840 spent</span>
+<span>Budget $1,200</span>
+</div>
+</div>
+</section>
+<!-- Recent Transactions -->
+<section class="px-5 pb-8">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Recent Transactions</h3>
+<div class="flex flex-col gap-4">
+<!-- Transaction Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 shrink-0">
+<img alt="Uber Eats logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs9tVsvfz8xODJrO3Qi-9U9xexTr8RIYKBaNmYqSpl00OQ9gQr-FMyedw64mye_Cc002tZq6qqyW4cXF11WwCp7daB5xH6M8jDlIj_G8mrPhAp0neg0EdAeb4QD_H8Z07jERIXW889XAsGjoSNjgIDVIHiQ_yfmO0RPWLH3DCn2IAwL_JeZaffVDAsMC2nhFDjP9DrvO0nQRuVjLZDMtdR17MNMha5P_qyubBAneNkKa29tAoT7mK8Y1iNx6zLrIYIvNSJ7RsJrE8"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Uber Eats</p>
+<p class="text-xs text-slate-500 dark:text-text-secondary">Today, 12:42 PM</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">-$24.50</span>
+</div>
+<!-- Transaction Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 shrink-0">
+<img alt="Netflix logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn40OXg3nMQZ5Os7Bmofr4CPZ0RTud51mUESLaVAUvr_oWcTHq-jb2KUtQnZqy52HLt72OwpGJGH2kbdymSs7WBT6M-5hB4kAJ9BSBP4jUpTKqDbDXxtRCUThnvaELxqlib9G-yodNNZhZj2kXALdR33wX-ojaV-z3jE5zQBtqC-upJDj3WhiupYBXGX5wNtp-iac7bzkIjiiAUkFsKRwRnoYHimdIEdIa5u-A-Rt29YROMNNCFuQ2ffzZGH-2ZAzYxYXagA23uV8"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Netflix Subscription</p>
+<p class="text-xs text-slate-500 dark:text-text-secondary">Yesterday</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">-$15.99</span>
+</div>
+<!-- Transaction Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 shrink-0">
+<img alt="Apple Music logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6bt3F4LPqgt4eFVrYUIH8SW0srx0pl1ZIHB2M8rc0nfCxh4g4LUafFZNPhgqIWsF3YlzTK0wB7Qd_60gB3rAHrppLSiO0OABk2gQlFo4eOauAnEB1qH3MZ3dtNFCs6DaBKm4y9s5C6K7cj8k0c9YWEvvtiv5uvo_lBmyP6neImhSHmUzS47lssATYDGLTy3_i9xW_bHxXmd4_QrhSELF9PI3NnT-B7v7iTGr5Ls_yLggMcsEg12aLYo1c1heszBJwNIpcnWarY68"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Apple Store</p>
+<p class="text-xs text-slate-500 dark:text-text-secondary">Oct 24</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">-$899.00</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full bg-white dark:bg-[#0f1a0c] border-t border-slate-200 dark:border-white/5 pb-safe z-50">
+<div class="flex justify-around items-center h-16 px-2">
+<a class="flex flex-col items-center gap-1 w-full text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-primary" href="#">
+<div class="bg-primary/20 px-4 py-1 rounded-full flex flex-col items-center">
+<span class="material-symbols-outlined text-[24px] fill-1">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold">Wallet</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">analytics</span>
+<span class="text-[10px] font-medium">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Safe area spacing for bottom nav -->
+<div class="h-safe w-full bg-white dark:bg-[#0f1a0c]"></div>
+</body></html>

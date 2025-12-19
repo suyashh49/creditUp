@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Card Recommendations</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#46ec13",
+                "background-light": "#f6f8f6",
+                "background-dark": "#142210",
+                "surface-dark": "#1e271c",
+                "surface-highlight": "#2c3928",
+                "text-muted": "#a3b99d"
+                },
+                fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 transition-all duration-300">
+<button class="flex size-10 items-center justify-center rounded-full active:bg-surface-highlight text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em]">Recommendations</h1>
+<button class="flex size-10 items-center justify-center rounded-full active:bg-surface-highlight text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">help</span>
+</button>
+</header>
+<!-- Filter Chips -->
+<section class="w-full overflow-x-auto hide-scrollbar pl-4 pb-4">
+<div class="flex gap-3 pr-4 w-max">
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-primary text-background-dark px-5 shadow-lg shadow-primary/20 transition-transform active:scale-95">
+<span class="text-sm font-bold">All Matches</span>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-surface-highlight px-5 border border-white/5 active:bg-surface-highlight/80">
+<span class="text-white text-sm font-medium">No Annual Fee</span>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-surface-highlight px-5 border border-white/5 active:bg-surface-highlight/80">
+<span class="text-white text-sm font-medium">High Rewards</span>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-surface-highlight px-5 border border-white/5 active:bg-surface-highlight/80">
+<span class="text-white text-sm font-medium">Travel</span>
+</button>
+</div>
+</section>
+<!-- Hero Section: Top Pick -->
+<main class="px-4 pt-2">
+<div class="mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px; font-variation-settings: 'FILL' 1;">recommend</span>
+<h2 class="text-xl font-bold tracking-tight text-white">Your Top Pick</h2>
+</div>
+<!-- Hero Card -->
+<div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#253022] to-[#1a2318] border border-white/5 shadow-xl">
+<!-- decorative blur -->
+<div class="absolute top-0 right-0 -mt-10 -mr-10 h-40 w-40 rounded-full bg-primary/10 blur-[50px]"></div>
+<div class="p-5">
+<!-- Badge Row -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1">
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">98% Match</span>
+</div>
+<span class="text-text-muted text-xs font-medium">High Approval Odds</span>
+</div>
+<!-- Card Image -->
+<div class="relative w-full aspect-[1.58/1] rounded-2xl overflow-hidden shadow-2xl mb-5 group">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+<div class="h-full w-full bg-cover bg-center" data-alt="Futuristic dark credit card with glowing green details" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAP4rjv8fZ2UYKGPzZqiaRWtJd5ch3a1kU2K2BeH4nPrjFO-QynvWxxz-sfDA64XmsscPKEjXA2t5l6FnQKeCUXmJXNErwp7j6WQ19yNynl04m0MeZ93Cdh0U5NUUj-ooNiVDFOjj0WwtEvXNLe29SFhq0j2J_4GQY9-AEHoaeTvr5kJB8Fv-N6Kc5115qGxueJF0pv72mFKm4U_J_sHiyGm_ALfPugOperwBmsLoUpQSLNvXP75IvRuBPmVPUJ-vh6HFURzCtqi5U');"></div>
+</div>
+<!-- Card Title & Savings -->
+<div class="mb-4">
+<h3 class="text-2xl font-bold text-white mb-1">Titanium Edge</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-primary">₹12,500</span>
+<span class="text-text-muted text-sm">est. annual savings</span>
+</div>
+</div>
+<!-- Benefits List -->
+<div class="space-y-2 mb-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[18px]">check_circle</span>
+<p class="text-sm text-gray-300">Lifetime free for corporate employees</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[18px]">check_circle</span>
+<p class="text-sm text-gray-300">5% cashback on all online spends</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[18px]">check_circle</span>
+<p class="text-sm text-gray-300">Complimentary airport lounge access</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3">
+<button class="flex-1 h-12 bg-primary hover:bg-primary/90 text-background-dark font-bold rounded-full flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+                        Apply Now
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="size-12 rounded-full bg-surface-highlight flex items-center justify-center text-white active:bg-surface-highlight/80">
+<span class="material-symbols-outlined">compare_arrows</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Secondary Section -->
+<section class="px-4 mt-8 space-y-4">
+<div class="flex items-end justify-between">
+<h2 class="text-xl font-bold text-white">Other Great Options</h2>
+<button class="text-primary text-sm font-bold">Compare All</button>
+</div>
+<!-- Secondary Card 1 -->
+<div class="group relative overflow-hidden rounded-2xl bg-surface-dark border border-white/5 p-4 active:bg-surface-highlight/50 transition-colors">
+<div class="flex gap-4">
+<div class="w-24 shrink-0 flex flex-col gap-2">
+<div class="aspect-[1.58/1] w-full rounded-lg bg-cover bg-center shadow-md" data-alt="Blue metallic credit card floating" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_PiYqV7DeyEX4OGEU4r-ijN41h8bdBE2jZ8CL12S1G8SRKRgKtJCgoSdRwe6yGFl4kVxQxlf46nqrFH1XubmCtfF39czy7Rg_L0cN30FgmvgJtP-_LW9k9XrMORdDHl1d4AvKf2EiSrWOV6PXTO_ihgR_tFJ1cURf4YLWPvS-EyR0kONw3vGdoVDGAFkqGIuBGCAtCnQGVeYbJCl4sGFEuXeqPcF_7UFFoorwe9M3hWvTPf1fvNHibpg-oSPIs-LxUvEkqYPHZdo');"></div>
+<div class="flex justify-center">
+<span class="text-[10px] font-bold bg-white/10 text-white px-2 py-0.5 rounded-full">85% Match</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-white font-bold text-lg truncate pr-2">Platinum Rewards</h4>
+<span class="material-symbols-outlined text-text-muted text-[20px]">bookmark_border</span>
+</div>
+<p class="text-text-muted text-xs mb-3">Best for Dining &amp; Travel</p>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="inline-flex items-center rounded-md bg-[#2c3928] px-2 py-1 text-xs font-medium text-[#a3b99d]">
+                            Fee: ₹500
+                         </span>
+<span class="inline-flex items-center rounded-md bg-[#2c3928] px-2 py-1 text-xs font-medium text-[#a3b99d]">
+                            2x Points
+                         </span>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-white/5 flex items-center justify-between">
+<div class="text-sm">
+<span class="text-text-muted">Save up to </span>
+<span class="text-white font-bold">₹8,400</span>
+</div>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+                    View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Secondary Card 2 -->
+<div class="group relative overflow-hidden rounded-2xl bg-surface-dark border border-white/5 p-4 active:bg-surface-highlight/50 transition-colors">
+<div class="flex gap-4">
+<div class="w-24 shrink-0 flex flex-col gap-2">
+<div class="aspect-[1.58/1] w-full rounded-lg bg-cover bg-center shadow-md" data-alt="Gold abstract pattern credit card" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYHAaQWKHzB4zu7ox8ux72al8cccMPWOyntPNZK46jI27foYXYo7WTt9FoDot-XCy1Qwt8nJw6m7e2YrW9FC5RIUEuRvtyiUOTAjFDxkguzVakoD5wFgEXUvNhexAtgGYP8WLMa9SBKGDrYppHeoK21JWl6GIzZLAx-zkJWu2m-toaimIFYIktMupvgomto8bT91eOtPMKQtRB_H6vvizoEe3MwmSOscsAslN8k4rdLFptXHulOA4YkaU_sN3U9-AD9CSB47KblaA');"></div>
+<div class="flex justify-center">
+<span class="text-[10px] font-bold bg-white/10 text-white px-2 py-0.5 rounded-full">82% Match</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-white font-bold text-lg truncate pr-2">Neo Shopping</h4>
+<span class="material-symbols-outlined text-text-muted text-[20px]">bookmark_border</span>
+</div>
+<p class="text-text-muted text-xs mb-3">Best for Fuel &amp; Groceries</p>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="inline-flex items-center rounded-md bg-[#2c3928] px-2 py-1 text-xs font-medium text-[#a3b99d]">
+                            No Fee
+                         </span>
+<span class="inline-flex items-center rounded-md bg-[#2c3928] px-2 py-1 text-xs font-medium text-[#a3b99d]">
+                            Fuel Waiver
+                         </span>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-white/5 flex items-center justify-between">
+<div class="text-sm">
+<span class="text-text-muted">Save up to </span>
+<span class="text-white font-bold">₹5,200</span>
+</div>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+                    View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Secondary Card 3 -->
+<div class="group relative overflow-hidden rounded-2xl bg-surface-dark border border-white/5 p-4 active:bg-surface-highlight/50 transition-colors">
+<div class="flex gap-4">
+<div class="w-24 shrink-0 flex flex-col gap-2">
+<div class="aspect-[1.58/1] w-full rounded-lg bg-cover bg-center shadow-md" data-alt="Black matte texture credit card" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBixKNJ53qPXZeEUW2Di3PySCgl-OU-mmY5xDvSHfSl7G0hTFy5VJ6v1-oCiU_XrTj0EP18TVnZerWFo-1l0zA4V0D6Pd3y0z0tXu4v-hrouPNrhA-gYwj9nUxpPfZa7Fl1-FxGH2I7XTfRhHK6dn5Zypj6o8gPlHNmEDf4ZDzuEBd8pK0D6sLibGOj7tjbAVWCBbyN8kIieAtc78sH52ni5lJsJgSjwsJz4sVI7TdTo296ZwDeG3Izd7ERWHAr21-Qb_tJK9bOz-o');"></div>
+<div class="flex justify-center">
+<span class="text-[10px] font-bold bg-white/10 text-white px-2 py-0.5 rounded-full">78% Match</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-white font-bold text-lg truncate pr-2">Millennia Pro</h4>
+<span class="material-symbols-outlined text-text-muted text-[20px]">bookmark_border</span>
+</div>
+<p class="text-text-muted text-xs mb-3">Best for Millennials</p>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="inline-flex items-center rounded-md bg-[#2c3928] px-2 py-1 text-xs font-medium text-[#a3b99d]">
+                            Fee: ₹1000
+                         </span>
+<span class="inline-flex items-center rounded-md bg-[#2c3928] px-2 py-1 text-xs font-medium text-[#a3b99d]">
+                            Lounge
+                         </span>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-white/5 flex items-center justify-between">
+<div class="text-sm">
+<span class="text-text-muted">Save up to </span>
+<span class="text-white font-bold">₹15,000</span>
+</div>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+                    View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#131811] border-t border-white/10 pb-5 pt-2">
+<div class="grid grid-cols-4 items-center">
+<button class="flex flex-col items-center gap-1 py-1 text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-1 text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="text-[10px] font-medium">Analysis</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-1 text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+<span class="text-[10px] font-medium">Cards</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-1 text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>

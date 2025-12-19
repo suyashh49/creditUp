@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Check Credit Score</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#46ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#142210", // Using the provided dark bg color
+                        "surface-dark": "#1e2b1a", // Slightly lighter for inputs/cards
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for mobile feel */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl">
+<!-- Header -->
+<div class="flex items-center px-4 py-4 justify-between sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<button class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center justify-start transition-opacity active:opacity-60">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] text-center">Check Credit Score</h2>
+<div class="size-12 shrink-0"></div> <!-- Spacer for center alignment -->
+</div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col px-5 pb-8">
+<!-- Headline Section -->
+<div class="pt-2 pb-6">
+<h1 class="text-gray-900 dark:text-white tracking-tight text-[32px] font-bold leading-[1.15] mb-3">
+                    Let's check your<br/>financial standing.
+                </h1>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-relaxed">
+                    Enter your official details to retrieve your latest credit report safely. This won't impact your score.
+                </p>
+</div>
+<!-- Trust Badge -->
+<div class="mb-8">
+<div class="flex items-center gap-3 bg-white dark:bg-[#1f2d1b] p-3 rounded-2xl shadow-sm border border-gray-200 dark:border-white/5">
+<div class="flex items-center justify-center rounded-xl bg-primary/10 dark:bg-[#2c3928] shrink-0 size-10">
+<span class="material-symbols-outlined text-primary dark:text-[#88d672] text-[24px]">verified_user</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-tight">Bank-Grade Security</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Your data is 256-bit encrypted</p>
+</div>
+</div>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-5">
+<!-- Name Field -->
+<div class="flex flex-col gap-2">
+<label class="text-gray-700 dark:text-gray-300 text-sm font-medium ml-1" for="fullName">Full Legal Name (as per PAN)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 material-symbols-outlined text-[20px]">person</span>
+<input class="form-input w-full rounded-2xl border-gray-200 dark:border-[#41543b] bg-white dark:bg-[#1e271c] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-[#6a7d65] h-14 pl-12 pr-4 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="fullName" placeholder="e.g. Rahul Kumar" type="text"/>
+</div>
+</div>
+<!-- PAN Field -->
+<div class="flex flex-col gap-2">
+<label class="text-gray-700 dark:text-gray-300 text-sm font-medium ml-1" for="panNumber">PAN Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 material-symbols-outlined text-[20px]">credit_card</span>
+<input class="form-input w-full rounded-2xl border-gray-200 dark:border-[#41543b] bg-white dark:bg-[#1e271c] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-[#6a7d65] h-14 pl-12 pr-4 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all uppercase tracking-wide" id="panNumber" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase" type="text"/>
+</div>
+</div>
+<!-- Date of Birth & Mobile Row -->
+<div class="flex gap-4">
+<div class="flex flex-col gap-2 flex-1">
+<label class="text-gray-700 dark:text-gray-300 text-sm font-medium ml-1" for="dob">Date of Birth</label>
+<div class="relative">
+<input class="form-input w-full rounded-2xl border-gray-200 dark:border-[#41543b] bg-white dark:bg-[#1e271c] text-gray-900 dark:text-white h-14 px-4 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all appearance-none" id="dob" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<label class="text-gray-700 dark:text-gray-300 text-sm font-medium ml-1" for="mobile">Mobile</label>
+<div class="relative">
+<input class="form-input w-full rounded-2xl border-transparent bg-gray-100 dark:bg-[#1e271c]/50 text-gray-500 dark:text-gray-400 h-14 px-4 focus:outline-none cursor-not-allowed opacity-75" disabled="" id="mobile" type="tel" value="98765 43210"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-primary material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Privacy Consent Checkbox -->
+<div class="mt-2 flex items-start gap-3 px-1">
+<div class="flex items-center h-6">
+<input checked="" class="size-5 rounded border-gray-300 dark:border-[#41543b] bg-white dark:bg-[#1e271c] text-primary focus:ring-primary/50 cursor-pointer" id="terms" type="checkbox"/>
+</div>
+<label class="text-xs text-gray-500 dark:text-gray-400 leading-normal pt-0.5" for="terms">
+                        I agree to the <a class="text-primary hover:underline" href="#">Terms &amp; Conditions</a> and authorize to fetch my credit report from credit bureaus.
+                    </label>
+</div>
+</form>
+<div class="flex-1"></div>
+<!-- Bottom Actions -->
+<div class="mt-8 flex flex-col items-center gap-6">
+<button class="group relative flex w-full items-center justify-center overflow-hidden rounded-full bg-primary p-4 transition-transform active:scale-[0.98]">
+<span class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
+<span class="relative text-black text-lg font-bold tracking-tight">Fetch Credit Score</span>
+<span class="relative ml-2 material-symbols-outlined text-black font-bold">arrow_forward</span>
+</button>
+<a class="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors py-2" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="text-sm font-medium">New to credit? Learn how scores work</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>

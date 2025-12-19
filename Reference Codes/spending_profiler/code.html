@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spending Profiler</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#46ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#142210",
+                        "surface-dark": "#1e271c",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #46ec13;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 10px rgba(70, 236, 19, 0.5);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        /* Custom scrollbar for cleaner look */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header Section -->
+<div class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md pt-6 pb-2 border-b border-black/5 dark:border-white/5">
+<!-- Progress Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-2 py-2 mb-2">
+<div class="h-1.5 w-8 rounded-full bg-primary shadow-[0_0_8px_rgba(70,236,19,0.6)]"></div>
+<div class="h-1.5 w-2 rounded-full bg-black/10 dark:bg-white/20"></div>
+<div class="h-1.5 w-2 rounded-full bg-black/10 dark:bg-white/20"></div>
+<div class="h-1.5 w-2 rounded-full bg-black/10 dark:bg-white/20"></div>
+</div>
+<!-- Headline -->
+<div class="px-6 flex justify-between items-end">
+<div>
+<h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">
+                        Calibrate <br/><span class="text-primary">Your Spend</span>
+</h1>
+</div>
+<span class="material-symbols-outlined text-3xl text-primary opacity-80">equalizer</span>
+</div>
+<p class="text-slate-500 dark:text-gray-400 text-sm font-medium leading-normal pb-2 pt-2 px-6">
+                Tell us where your money goes to find your perfect card match.
+            </p>
+</div>
+<!-- Scrollable Form Content -->
+<div class="flex-1 overflow-y-auto px-4 pb-32 pt-4 space-y-6">
+<!-- Section: Essentials -->
+<div class="space-y-4">
+<h3 class="text-slate-800 dark:text-white text-lg font-bold leading-tight tracking-tight flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-primary text-xl">cottage</span>
+                    Essentials
+                </h3>
+<!-- Card: Rent/Housing -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<label class="text-slate-900 dark:text-white text-base font-bold">Rent / Housing</label>
+<span class="text-slate-500 dark:text-gray-400 text-xs">Monthly rent or mortgage</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">real_estate_agent</span>
+</div>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-gray-500 font-bold">₹</span>
+<input class="w-full bg-slate-100 dark:bg-black/20 text-slate-900 dark:text-white font-mono text-xl font-bold rounded-lg border-0 py-3 pl-10 pr-4 focus:ring-2 focus:ring-primary placeholder:text-slate-300 dark:placeholder:text-white/20 transition-all" placeholder="0" type="number" value="18500"/>
+</div>
+</div>
+<!-- Card: Grocery -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<label class="text-slate-900 dark:text-white text-base font-bold">Grocery</label>
+<span class="text-slate-500 dark:text-gray-400 text-xs">Food &amp; household items</span>
+</div>
+<div class="flex items-center gap-1 bg-slate-100 dark:bg-black/20 rounded-full p-1">
+<button class="bg-primary text-black text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">Online</button>
+<button class="text-slate-500 dark:text-gray-400 text-[10px] font-medium px-2 py-1 hover:text-primary transition-colors">Offline</button>
+</div>
+</div>
+<div class="mb-2 flex justify-between items-end">
+<span class="text-xs text-slate-400 font-mono tracking-wide">ESTIMATE</span>
+<span class="text-2xl font-mono font-bold text-primary">₹6,000</span>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer" max="20000" min="0" step="500" type="range" value="6000"/>
+<div class="flex justify-between mt-2 text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+<span>Low</span>
+<span>Avg</span>
+<span>High</span>
+</div>
+</div>
+</div>
+<!-- Section: Services -->
+<div class="space-y-4">
+<h3 class="text-slate-800 dark:text-white text-lg font-bold leading-tight tracking-tight flex items-center gap-2 px-2 pt-2">
+<span class="material-symbols-outlined text-primary text-xl">cleaning_services</span>
+                    Services
+                </h3>
+<!-- Card: Domestic Help -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex flex-col gap-1 mb-4">
+<label class="text-slate-900 dark:text-white text-base font-bold">Domestic Help</label>
+<span class="text-slate-500 dark:text-gray-400 text-xs">Select active services</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-primary bg-primary/10 text-primary text-sm font-bold shadow-[0_0_10px_rgba(70,236,19,0.2)] transition-all">
+<span class="material-symbols-outlined text-[18px]">skillet</span> Cook
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-transparent text-slate-600 dark:text-gray-400 text-sm font-medium hover:border-primary/50 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">mop</span> Cleaning
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-transparent text-slate-600 dark:text-gray-400 text-sm font-medium hover:border-primary/50 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">local_laundry_service</span> Laundry
+                        </button>
+</div>
+<div class="mt-4 pt-4 border-t border-dashed border-slate-200 dark:border-white/10 flex justify-between items-center">
+<span class="text-xs text-slate-500 dark:text-gray-400">Estimated Cost</span>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-white flex items-center justify-center hover:bg-primary hover:text-black transition-colors">-</button>
+<span class="font-mono font-bold text-slate-900 dark:text-white">₹4,500</span>
+<button class="w-6 h-6 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-white flex items-center justify-center hover:bg-primary hover:text-black transition-colors">+</button>
+</div>
+</div>
+</div>
+<!-- Card: Fuel & Commute -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<label class="text-slate-900 dark:text-white text-base font-bold">Fuel &amp; Commute</label>
+<span class="text-slate-500 dark:text-gray-400 text-xs">Petrol, Uber, Metro card</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">local_gas_station</span>
+</div>
+<div class="flex gap-2 mb-4 overflow-x-auto hide-scrollbar pb-1">
+<button class="whitespace-nowrap px-3 py-1 bg-slate-100 dark:bg-white/5 rounded-md text-xs font-medium text-slate-600 dark:text-gray-400 hover:bg-primary/20 hover:text-primary transition">+ ₹1k</button>
+<button class="whitespace-nowrap px-3 py-1 bg-slate-100 dark:bg-white/5 rounded-md text-xs font-medium text-slate-600 dark:text-gray-400 hover:bg-primary/20 hover:text-primary transition">+ ₹3k</button>
+<button class="whitespace-nowrap px-3 py-1 bg-slate-100 dark:bg-white/5 rounded-md text-xs font-medium text-slate-600 dark:text-gray-400 hover:bg-primary/20 hover:text-primary transition">+ ₹5k</button>
+</div>
+<div class="mb-2 flex justify-between items-end">
+<span class="text-xs text-slate-400 font-mono tracking-wide">ESTIMATE</span>
+<span class="text-2xl font-mono font-bold text-primary">₹3,200</span>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer" max="10000" min="0" step="100" type="range" value="3200"/>
+</div>
+</div>
+<!-- Section: Lifestyle -->
+<div class="space-y-4">
+<h3 class="text-slate-800 dark:text-white text-lg font-bold leading-tight tracking-tight flex items-center gap-2 px-2 pt-2">
+<span class="material-symbols-outlined text-primary text-xl">shopping_bag</span>
+                    Lifestyle
+                </h3>
+<!-- Card: Online Shopping -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<label class="text-slate-900 dark:text-white text-base font-bold">Online Shopping</label>
+<span class="text-slate-500 dark:text-gray-400 text-xs">Amazon, Myntra, etc.</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">shopping_cart</span>
+</div>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-gray-500 font-bold">₹</span>
+<input class="w-full bg-slate-100 dark:bg-black/20 text-slate-900 dark:text-white font-mono text-xl font-bold rounded-lg border-0 py-3 pl-10 pr-4 focus:ring-2 focus:ring-primary placeholder:text-slate-300 dark:placeholder:text-white/20 transition-all" placeholder="0" type="number"/>
+</div>
+</div>
+<!-- Card: Utility Bills -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<label class="text-slate-900 dark:text-white text-base font-bold">Utilities &amp; Recharges</label>
+<span class="text-slate-500 dark:text-gray-400 text-xs">Electricity, Wifi, Mobile</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">bolt</span>
+</div>
+<div class="mb-2 flex justify-between items-end">
+<span class="text-xs text-slate-400 font-mono tracking-wide">ESTIMATE</span>
+<span class="text-2xl font-mono font-bold text-primary">₹2,500</span>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer" max="10000" min="0" step="100" type="range" value="2500"/>
+</div>
+</div>
+<div class="h-10"></div>
+</div>
+<!-- Sticky Footer -->
+<div class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto">
+<!-- Blur overlay behind footer -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent h-full pointer-events-none"></div>
+<div class="relative bg-white dark:bg-[#1e271c] border-t border-slate-200 dark:border-white/10 p-4 pb-6 rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex flex-col">
+<span class="text-slate-500 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider">Total Monthly</span>
+<span class="text-slate-900 dark:text-white text-2xl font-mono font-extrabold">₹34,700</span>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-white/10"></div>
+<div class="flex flex-col items-end">
+<span class="text-slate-500 dark:text-gray-400 text-xs font-semibold">Risk Score</span>
+<span class="text-primary text-sm font-bold flex items-center gap-1">
+                            Low Risk <span class="material-symbols-outlined text-sm">verified_user</span>
+</span>
+</div>
+</div>
+<button class="group relative w-full flex items-center justify-center gap-2 bg-primary hover:bg-[#3bd110] text-black text-lg font-bold py-4 rounded-xl transition-all active:scale-[0.98]">
+                    Analyze Profile
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

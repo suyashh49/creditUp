@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Card Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#46ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#142210",
+                        "surface-dark": "#1e2b1a",
+                        "text-muted": "#a3b99d",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white flex flex-col h-screen overflow-hidden">
+<!-- Top App Bar -->
+<header class="flex-none flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between z-20">
+<div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full active:bg-slate-200 dark:active:bg-surface-dark transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Compare Cards</h2>
+</header>
+<!-- Tabs / Filter -->
+<div class="flex-none pb-3 bg-background-light dark:bg-background-dark z-20">
+<div class="flex border-b border-[#41543b] px-4 gap-8">
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-slate-900 dark:text-white pb-[13px] pt-4 flex-1">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">All Features</p>
+</button>
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-text-muted pb-[13px] pt-4 flex-1">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Differences Only</p>
+</button>
+</div>
+</div>
+<!-- Main Comparison Scroll Area -->
+<main class="flex-1 overflow-y-auto overflow-x-hidden relative w-full bg-background-light dark:bg-background-dark">
+<!-- Horizontal Scroll Container for Table -->
+<div class="overflow-x-auto pb-24">
+<div class="min-w-max">
+<!-- Sticky Header Row (Card Previews) -->
+<div class="sticky top-0 z-10 flex bg-background-light dark:bg-background-dark border-b border-[#41543b] pt-4 pb-4">
+<!-- Sticky First Column Placeholder -->
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-20 shadow-[4px_0_24px_-4px_rgba(0,0,0,0.5)] dark:shadow-[4px_0_24px_-4px_rgba(0,0,0,0.8)] flex items-end px-4 pb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-text-muted">Cards</span>
+</div>
+<!-- Card 1 -->
+<div class="w-[160px] shrink-0 px-2 flex flex-col items-center gap-3">
+<div class="w-full aspect-[1.586] rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 relative shadow-lg overflow-hidden group">
+<img alt="Amex Platinum Card" class="w-full h-full object-cover opacity-80" data-alt="Abstract sleek dark credit card design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ZJqPAaKw5n01H3s2inLU4lqjUJD82jRxVla131juTrXK7OMjHsigrSh9HyXuH44bu0mmlknBxEEjrj9lHgxSVrNFFs1SvqJmuhO4eIpLcBDmXbJmY21mF3-Zdx1oaxkOXvul4-BrQ-kxnvDeEygctzvmxXpcyo9wBjrFC0X8Ph8ClgHf9GrxI96upBp5F9Rt1rlb3aumHYFLM40HXClyPVaA_Mrd1ZI5zX5_Yszr_AufJZcZr6zI8AgvI2Pr3LiAc_kFjKYvQT0"/>
+<div class="absolute top-2 right-2 bg-primary text-black text-[10px] font-bold px-2 py-0.5 rounded-full">Top Pick</div>
+</div>
+<div class="text-center w-full">
+<p class="text-sm font-bold truncate">Amex Platinum</p>
+<button class="mt-2 w-full py-1.5 px-3 bg-primary hover:bg-opacity-90 text-black text-xs font-bold rounded-full transition-colors">Apply</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="w-[160px] shrink-0 px-2 flex flex-col items-center gap-3">
+<div class="w-full aspect-[1.586] rounded-xl bg-gradient-to-br from-blue-900 to-slate-900 relative shadow-lg overflow-hidden">
+<img alt="Chase Sapphire Card" class="w-full h-full object-cover opacity-60" data-alt="Blue geometric pattern credit card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5CBf33WlI7PgapAZrS9QBmghZvzgg6kGEtTTqjepedN_8NJ820tRRVk_-efhgt0D_hF5wvAYOy8tfDQc6mGQ_cx-yqHmv1t5gQ0N9roc6kGTBxRT8QvCPVW6mSF3CP4gywEwpM66TBBGYi95YgByDtB0shzSlAVPnjXUYsBHN4i57IFcZmkwx2fzyQ9YkQNOESIR4byVYvwHVkNMbUIM14100uBuHOk5o1Jdx_jXeYvEHsGkvQiQZDK7hECqDnTxuvfiz-c58NTM"/>
+</div>
+<div class="text-center w-full">
+<p class="text-sm font-bold truncate">Chase Sapphire</p>
+<button class="mt-2 w-full py-1.5 px-3 bg-white/10 hover:bg-white/20 text-slate-900 dark:text-white text-xs font-bold rounded-full transition-colors border border-white/20">Apply</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="w-[160px] shrink-0 px-2 flex flex-col items-center gap-3">
+<div class="w-full aspect-[1.586] rounded-xl bg-gradient-to-br from-green-900 to-slate-900 relative shadow-lg overflow-hidden">
+<img alt="Capital One Card" class="w-full h-full object-cover opacity-60" data-alt="Green minimalist abstract credit card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKtONMfWTkoqvfgxj8GMGx554tRZf8gMbols_YebnH3k80JYgoenNx084UMbtRi141CsrHYZLxPPfRpKldbxSifNSAv64Vv2JU3BXJHF8syNqzYxydRs1oCUqmHQg893ScNqALEAWmtb1DjLRU863PrNU5gB2WvnfOJu6JxBNr2YnI_955Qb8llCkouxeBnT8_7OnIimR3pmEJScTIdb4HDTW3n7zTp8RlaPrq-I4ioCjbZWXqtK8Jw09qdALdxXFiUtSGh5BWIbk"/>
+</div>
+<div class="text-center w-full">
+<p class="text-sm font-bold truncate">Capital One Venture</p>
+<button class="mt-2 w-full py-1.5 px-3 bg-white/10 hover:bg-white/20 text-slate-900 dark:text-white text-xs font-bold rounded-full transition-colors border border-white/20">Apply</button>
+</div>
+</div>
+</div>
+<!-- Sections -->
+<!-- Section: Fees -->
+<div class="mt-4">
+<div class="sticky left-0 w-full px-4 py-2 bg-surface-dark/50 backdrop-blur-sm mb-2">
+<h3 class="text-primary text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+                            Fees &amp; Charges
+                        </h3>
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Annual Fee
+                        </div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-bold text-slate-900 dark:text-white">$695</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">$95</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-bold text-primary">$0</div> <!-- Highlighted Winner -->
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Joining Fee
+                        </div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">$200</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">$0</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">$0</div>
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Waiver Criteria
+                        </div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">Spend $150k</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">N/A</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">N/A</div>
+</div>
+</div>
+<!-- Section: Rewards -->
+<div class="mt-6">
+<div class="sticky left-0 w-full px-4 py-2 bg-surface-dark/50 backdrop-blur-sm mb-2">
+<h3 class="text-primary text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+                            Rewards &amp; Cashback
+                        </h3>
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Travel
+                        </div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-bold text-primary">5x Points</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">2x Points</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">2x Miles</div>
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Dining
+                        </div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">1x Points</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-bold text-primary">3x Points</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">1x Miles</div>
+</div>
+</div>
+<!-- Section: Benefits -->
+<div class="mt-6 mb-8">
+<div class="sticky left-0 w-full px-4 py-2 bg-surface-dark/50 backdrop-blur-sm mb-2">
+<h3 class="text-primary text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">flight_takeoff</span>
+                            Benefits
+                        </h3>
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Lounge Access
+                        </div>
+<div class="w-[160px] shrink-0 px-4 flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-xs text-text-muted">Global Priority</span>
+</div>
+<div class="w-[160px] shrink-0 px-4 flex justify-center">
+<span class="material-symbols-outlined text-slate-600 text-[20px]">cancel</span>
+</div>
+<div class="w-[160px] shrink-0 px-4 flex justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-xs text-text-muted ml-1">2 Visits/yr</span>
+</div>
+</div>
+<!-- Row -->
+<div class="flex items-center border-b border-white/5 py-4 hover:bg-white/5 transition-colors">
+<div class="sticky left-0 bg-background-light dark:bg-background-dark w-[120px] shrink-0 z-10 px-4 text-xs font-medium text-slate-500 dark:text-text-muted shadow-[4px_0_12px_-4px_rgba(0,0,0,0.5)]">
+                            Intl. Fees
+                        </div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-bold text-primary">None</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-bold text-primary">None</div>
+<div class="w-[160px] shrink-0 px-4 text-center text-sm font-medium text-slate-900 dark:text-white">3%</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="flex-none bg-background-light dark:bg-surface-dark border-t border-[#41543b] pb-safe px-4 py-2 flex justify-between items-center z-30">
+<a class="flex flex-col items-center gap-1 p-2 w-16 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">home</span>
+<span class="text-[10px] font-medium text-slate-900 dark:text-white">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 w-16 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">verified</span>
+<span class="text-[10px] font-medium text-slate-900 dark:text-white">For You</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 w-16" href="#">
+<div class="bg-primary/20 px-4 py-0.5 rounded-full flex flex-col items-center">
+<span class="material-symbols-outlined text-primary fill-1">compare_arrows</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Compare</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 w-16 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">person</span>
+<span class="text-[10px] font-medium text-slate-900 dark:text-white">Profile</span>
+</a>
+</nav>
+<!-- Safe area padding for bottom of iPhones without home button -->
+<style>
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</body></html>

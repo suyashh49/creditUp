@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login / Sign Up</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#46ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#142210",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden">
+<div class="absolute top-0 right-0 -mr-20 -mt-20 h-[300px] w-[300px] rounded-full bg-primary/10 blur-[80px] pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 -ml-20 -mb-20 h-[200px] w-[200px] rounded-full bg-primary/5 blur-[60px] pointer-events-none"></div>
+<div class="flex items-center justify-between p-4 pb-2 z-10">
+<div class="flex items-center gap-2">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">credit_score</span>
+</div>
+<span class="text-lg font-bold tracking-tight dark:text-white">CreditUp</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">help</span>
+</button>
+</div>
+<div class="flex flex-1 flex-col justify-center px-4 pt-4 pb-8 z-10 max-w-md mx-auto w-full">
+<div class="mb-6 text-center">
+<h1 class="text-[#111418] dark:text-white tracking-tight text-[32px] font-extrabold leading-tight pb-2">
+                    Welcome Back
+                </h1>
+<p class="text-gray-600 dark:text-gray-400 text-base font-medium leading-normal">
+                    Securely login to your account
+                </p>
+</div>
+<div class="relative mb-8 p-1.5 bg-gray-200 dark:bg-[#1e271c] rounded-full flex gap-1 border border-gray-300 dark:border-[#2a3627]">
+<button class="flex-1 py-2.5 rounded-full bg-white dark:bg-primary text-[#111418] dark:text-[#0d160b] text-sm font-bold shadow-sm transition-all text-center">
+                    Email
+                </button>
+<button class="flex-1 py-2.5 rounded-full text-gray-500 dark:text-gray-400 text-sm font-semibold hover:text-[#111418] dark:hover:text-white transition-all text-center">
+                    Mobile Number
+                </button>
+</div>
+<form class="flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-white text-sm font-semibold leading-normal pl-2" for="email">Email Address</label>
+<div class="relative">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#41543b] bg-white dark:bg-[#1e271c] focus:border-primary h-14 placeholder:text-gray-400 dark:placeholder:text-[#a3b99d] px-6 text-base font-normal leading-normal transition-all" id="email" placeholder="name@example.com" type="email" value=""/>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-gray-400 dark:text-[#a3b99d]">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-white text-sm font-semibold leading-normal pl-2" for="password">Password</label>
+<div class="relative">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#41543b] bg-white dark:bg-[#1e271c] focus:border-primary h-14 placeholder:text-gray-400 dark:placeholder:text-[#a3b99d] px-6 text-base font-normal leading-normal transition-all" id="password" placeholder="Enter your password" type="password" value=""/>
+<button class="absolute inset-y-0 right-4 flex items-center text-gray-400 dark:text-[#a3b99d] hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+<div class="flex justify-end pr-2 pt-1">
+<a class="text-sm font-semibold text-primary hover:text-primary/80 transition-colors" href="#">
+                            Forgot Password?
+                        </a>
+</div>
+</div>
+<div class="mt-2 flex items-center">
+<button class="w-full h-14 rounded-full bg-primary hover:bg-[#3bd60f] text-[#0d160b] text-base font-bold leading-normal transition-transform active:scale-[0.98] shadow-[0_0_20px_rgba(70,236,19,0.2)] flex items-center justify-center gap-2">
+                        Log In
+                    </button>
+</div>
+</form>
+<div class="relative my-8">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-300 dark:border-gray-700"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="bg-background-light dark:bg-background-dark px-3 text-sm font-medium text-gray-500 dark:text-gray-400">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 h-14 rounded-full border border-gray-300 dark:border-[#41543b] bg-white dark:bg-[#1e271c] hover:bg-gray-50 dark:hover:bg-[#2a3627] transition-all">
+<img alt="Google Logo" class="w-5 h-5" data-alt="Google G logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCikcJKWbJ0gbAjGb2gyDerfyLGD3w0VYmaIEwDTsjWgSQ3mOn_623HU_MUiAntFkwFmob5zFmTJF_jXCKslNWpUcY1TW9XwXxlrDDiXhMuqJmUj8gvC0D6VtbLyHCGLgy161_e01J8yjERu8SxoaGj_9lBANwssgz6E70fEiXG9aXy21DdIIdN5xAURlwLReJGvZ0EcR2Ond7xNdsxZi_4cFOWQEflNwIpUHn1cvCTt_Ctoldm_sYrtXFLhKIJBSW5gODm3vjnLQY"/>
+<span class="text-sm font-bold text-[#111418] dark:text-white">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 h-14 rounded-full border border-gray-300 dark:border-[#41543b] bg-white dark:bg-[#1e271c] hover:bg-gray-50 dark:hover:bg-[#2a3627] transition-all">
+<img alt="Apple Logo" class="w-5 h-5 dark:invert" data-alt="Apple fruit logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmq4ogTiBa6QxMwq0wyD-r7mNfiDknsStKTcjtdKcFVZNvanLj6aD8ww8KdDaaI05L0NtqWv1H0UyZISGT9PFh4JWZphFAlwRlzTlOjx76S-TJM6eF7Lr-RYfjy5vWxrSZG1TVAVMz2afBIawT8Ccq5_P_qJwEuY1WvfPnijON6b7cpygiVJ0oN3MLRtmZHj7NOaQyIDzgNs7HwdPRnYWiUeY2zuvraqmXBu0SMwSWwVnAVnaBKaYHi_fldBo3baqSHMh3vZ-C3Lk"/>
+<span class="text-sm font-bold text-[#111418] dark:text-white">Apple</span>
+</button>
+</div>
+<div class="mt-auto pt-8 text-center">
+<p class="text-gray-500 dark:text-gray-400 text-base">
+                    Don't have an account? 
+                    <a class="font-extrabold text-primary hover:underline hover:text-primary/80 ml-1 transition-colors" href="#">Sign Up</a>
+</p>
+</div>
+</div>
+</div>
+
+</body></html>
