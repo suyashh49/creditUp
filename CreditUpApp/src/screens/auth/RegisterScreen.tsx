@@ -8,18 +8,18 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
-  Dimensions,
+  TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useRegisterMutation } from '../../store/services/authService';
 import { useAppDispatch } from '../../hooks/redux';
 import { setCredentials } from '../../store/slices/authSlice';
-import Input from '../../components/Input';
-import Button from '../../components/Button';
 import Header from '../../components/Header';
+
 type RegisterScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Register'>;
 };
@@ -33,9 +33,9 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
     email: '',
     mobile_number: '',
     password: '',
-    confirmPassword: '',
   });
 
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<any>({});
 
   const validateForm = () => {
@@ -53,18 +53,14 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
     if (!formData.mobile_number) {
       newErrors.mobile_number = 'Mobile number is required';
-    } else if (!/^[6-9]\d{9}$/.test(formData.mobile_number)) {
-      newErrors.mobile_number = 'Invalid mobile number';
+    } else if (!/^\d{10}$/.test(formData.mobile_number)) {
+      newErrors.mobile_number = 'Mobile number must be 10 digits';
     }
 
     if (!formData.password) {
       newErrors.password = 'Password is required';
     } else if (formData.password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters';
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
     }
 
     setErrors(newErrors);
@@ -93,127 +89,228 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
-      <Header />
+      {/* Background Gradient Effects */}
+      <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 150 }}
+        />
+      </View>
+      <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 100 }}
+        />
+      </View>
+
+      {/* Header */}
+      <View className="px-4 pb-2 pt-4 z-10">
+        <View className="flex-row items-center justify-between">
+          <TouchableOpacity
+            className="w-12 h-12 items-center justify-center rounded-full"
+            onPress={() => navigation.goBack()}
+          >
+            <MaterialIcons name="arrow-back" size={24} color="#fff" />
+          </TouchableOpacity>
+          <View className="absolute left-0 right-0 items-center pointer-events-none">
+            <View className="flex-row items-center gap-3">
+              <View className="w-8 h-8 rounded-full bg-primary items-center justify-center">
+                <MaterialIcons name="trending-up" size={20} color="#131811" />
+              </View>
+              <Text className="text-white font-bold text-2xl">CreditUp</Text>
+            </View>
+          </View>
+          <View className="w-12" />
+        </View>
+      </View>
+
+
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
       >
-        <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-          {/* Back Button */}
-          <View className="px-4 pt-4 pb-6">
-            <TouchableOpacity
-              className="w-10 h-10 items-center justify-center"
-              onPress={() => navigation.goBack()}
-            >
-              <MaterialIcons name="arrow-back" size={24} color="#fff" />
-            </TouchableOpacity>
-          </View>
-
-          {/* Content */}
-          <View className="px-6">
-            <Text className="text-white text-3xl font-bold mb-2">
-              Create Account
-            </Text>
-            <Text className="text-text-secondary text-base mb-8">
-              Sign up to get started with CreditUp
-            </Text>
-
-            {/* Full Name Input */}
-            <Input
-              label="Full Name"
-              placeholder="Enter your full name"
-              value={formData.full_name}
-              onChangeText={(text) =>
-                setFormData({ ...formData, full_name: text })
-              }
-              icon="person"
-              error={errors.full_name}
-              containerStyle={{ marginBottom: 20 }}
-            />
-
-            {/* Email Input */}
-            <Input
-              label="Email Address"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChangeText={(text) =>
-                setFormData({ ...formData, email: text })
-              }
-              keyboardType="email-address"
-              autoCapitalize="none"
-              icon="email"
-              error={errors.email}
-              containerStyle={{ marginBottom: 20 }}
-            />
-
-            {/* Mobile Number Input */}
-            <Input
-              label="Mobile Number"
-              placeholder="Enter your mobile number"
-              value={formData.mobile_number}
-              onChangeText={(text) =>
-                setFormData({ ...formData, mobile_number: text })
-              }
-              keyboardType="phone-pad"
-              icon="phone"
-              error={errors.mobile_number}
-              containerStyle={{ marginBottom: 20 }}
-            />
-
-            {/* Password Input */}
-            <Input
-              label="Password"
-              placeholder="Create a password"
-              value={formData.password}
-              onChangeText={(text) =>
-                setFormData({ ...formData, password: text })
-              }
-              secureTextEntry
-              icon="lock"
-              error={errors.password}
-              containerStyle={{ marginBottom: 20 }}
-            />
-
-            {/* Confirm Password Input */}
-            <Input
-              label="Confirm Password"
-              placeholder="Confirm your password"
-              value={formData.confirmPassword}
-              onChangeText={(text) =>
-                setFormData({ ...formData, confirmPassword: text })
-              }
-              secureTextEntry
-              icon="lock"
-              error={errors.confirmPassword}
-              containerStyle={{ marginBottom: 24 }}
-            />
-
-            {/* Register Button */}
-            <Button
-              title="Create Account"
-              onPress={handleRegister}
-              loading={isLoading}
-              fullWidth
-              icon="arrow-forward"
-            />
-
-            {/* Terms */}
-            <Text className="text-text-secondary text-xs text-center mt-4">
-              By signing up, you agree to our{' '}
-              <Text className="text-primary">Terms of Service</Text> and{' '}
-              <Text className="text-primary">Privacy Policy</Text>
-            </Text>
-
-            {/* Login Link */}
-            <View className="flex-row items-center justify-center mt-6 mb-6">
-              <Text className="text-text-secondary text-sm">
-                Already have an account?{' '}
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1 }}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View className="flex-1 px-4 pt-2 z-10 w-full">
+            {/* Title */}
+            <View className="items-center pt-4 pb-2">
+              <Text className="text-white text-[32px] font-extrabold text-center mb-2">
+                Unlock Your Credit Potential
               </Text>
-              <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                <Text className="text-primary text-sm font-bold">
-                  Login
+              <Text className="text-gray-400 text-base text-center px-4 mb-8">
+                Join CreditUp to find the perfect card for your new career.
+              </Text>
+            </View>
+
+            {/* Form */}
+            <View className="gap-5">
+              {/* Full Name Input */}
+              <View className="gap-2">
+                <Text className="text-white text-sm font-semibold ml-1">
+                  Full Name
                 </Text>
+                <View className="relative">
+                  <TextInput
+                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-4 text-base"
+                    placeholder="Enter your full name"
+                    placeholderTextColor="#a3b99d"
+                    value={formData.full_name}
+                    onChangeText={(text) =>
+                      setFormData({ ...formData, full_name: text })
+                    }
+                  />
+                  <View className="absolute left-4 top-0 bottom-0 justify-center">
+                    <MaterialIcons name="person" size={24} color="#a3b99d" />
+                  </View>
+                </View>
+                {errors.full_name && (
+                  <Text className="text-red-500 text-xs ml-1">
+                    {errors.full_name}
+                  </Text>
+                )}
+              </View>
+
+              {/* Email Input */}
+              <View className="gap-2">
+                <Text className="text-white text-sm font-semibold ml-1">
+                  Email
+                </Text>
+                <View className="relative">
+                  <TextInput
+                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-12 text-base"
+                    placeholder="name@company.com"
+                    placeholderTextColor="#a3b99d"
+                    value={formData.email}
+                    onChangeText={(text) =>
+                      setFormData({ ...formData, email: text })
+                    }
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                  />
+                  <View className="absolute left-4 top-0 bottom-0 justify-center">
+                    <MaterialIcons name="email" size={24} color="#a3b99d" />
+                  </View>
+                  {formData.email && /\S+@\S+\.\S+/.test(formData.email) && (
+                    <View className="absolute right-4 top-0 bottom-0 justify-center">
+                      <MaterialIcons name="check-circle" size={24} color="#46ec13" />
+                    </View>
+                  )}
+                </View>
+                {errors.email && (
+                  <Text className="text-red-500 text-xs ml-1">{errors.email}</Text>
+                )}
+              </View>
+
+              {/* Mobile Number Input */}
+              <View className="gap-2">
+                <Text className="text-white text-sm font-semibold ml-1">
+                  Mobile Number
+                </Text>
+                <View className="relative">
+                  <TextInput
+                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-4 text-base"
+                    placeholder="1234567890"
+                    placeholderTextColor="#a3b99d"
+                    value={formData.mobile_number}
+                    onChangeText={(text) =>
+                      setFormData({ ...formData, mobile_number: text })
+                    }
+                    keyboardType="phone-pad"
+                    maxLength={10}
+                  />
+                  <View className="absolute left-4 top-0 bottom-0 justify-center">
+                    <MaterialIcons name="smartphone" size={24} color="#a3b99d" />
+                  </View>
+                </View>
+                {errors.mobile_number && (
+                  <Text className="text-red-500 text-xs ml-1">
+                    {errors.mobile_number}
+                  </Text>
+                )}
+              </View>
+
+              {/* Password Input */}
+              <View className="gap-2">
+                <Text className="text-white text-sm font-semibold ml-1">
+                  Password
+                </Text>
+                <View className="relative">
+                  <TextInput
+                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-12 text-base"
+                    placeholder="Create a password"
+                    placeholderTextColor="#a3b99d"
+                    value={formData.password}
+                    onChangeText={(text) =>
+                      setFormData({ ...formData, password: text })
+                    }
+                    secureTextEntry={!showPassword}
+                  />
+                  <View className="absolute left-4 top-0 bottom-0 justify-center">
+                    <MaterialIcons name="lock" size={24} color="#a3b99d" />
+                  </View>
+                  <TouchableOpacity
+                    className="absolute right-4 top-0 bottom-0 justify-center"
+                    onPress={() => setShowPassword(!showPassword)}
+                  >
+                    <MaterialIcons
+                      name={showPassword ? 'visibility' : 'visibility-off'}
+                      size={20}
+                      color="#a3b99d"
+                    />
+                  </TouchableOpacity>
+                </View>
+                {errors.password && (
+                  <Text className="text-red-500 text-xs ml-1">
+                    {errors.password}
+                  </Text>
+                )}
+              </View>
+            </View>
+
+            {/* Spacer */}
+            <View className="flex-1 min-h-[40px]" />
+
+            {/* Footer */}
+            <View className="gap-5 pb-8 pt-4">
+              {/* Sign Up Button */}
+              <TouchableOpacity
+                className="w-full h-14 bg-primary rounded-full items-center justify-center flex-row"
+                onPress={handleRegister}
+                disabled={isLoading}
+              >
+                <Text className="text-background-dark text-lg font-bold">
+                  {isLoading ? 'Creating Account...' : 'Sign Up'}
+                </Text>
+                {!isLoading && (
+                  <MaterialIcons
+                    name="arrow-forward"
+                    size={20}
+                    color="#131811"
+                    style={{ marginLeft: 8 }}
+                  />
+                )}
               </TouchableOpacity>
+
+              {/* Login Link */}
+              <View className="flex-row items-center justify-center gap-2">
+                <Text className="text-gray-400 text-sm font-medium">
+                  Already a member?
+                </Text>
+                <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                  <Text className="text-primary text-sm font-bold">Log in</Text>
+                </TouchableOpacity>
+              </View>
+
+              {/* Security Badge */}
+              <View className="flex-row items-center justify-center gap-2 mt-4 opacity-60">
+                <MaterialIcons name="lock" size={18} color="#a3b99d" />
+                <Text className="text-gray-400 text-xs font-medium">
+                  Bank-grade Security
+                </Text>
+              </View>
             </View>
           </View>
         </ScrollView>

@@ -22,6 +22,21 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
       <StatusBar barStyle="light-content" backgroundColor="#131811" />
+
+      {/* Background Gradient Effects */}
+      <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 150 }}
+        />
+      </View>
+      <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 100 }}
+        />
+      </View>
+
       <Header />
 
       {/* Main content - fixed layout (no scrolling) */}
@@ -59,15 +74,6 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
                     }}
                     resizeMode="cover"
                   >
-                    {/* Blur / glow behind the chart */}
-                    <View
-                      className="absolute w-48 h-48 bg-primary/20 rounded-full"
-                      style={{
-                        top: '50%',
-                        left: '50%',
-                        transform: [{ translateX: -96 }, { translateY: -96 }],
-                      }}
-                    />
 
                     {/* Gradient Overlay to blend into background */}
                     <LinearGradient

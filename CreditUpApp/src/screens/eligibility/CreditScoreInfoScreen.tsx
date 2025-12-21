@@ -2,11 +2,10 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useGetCreditScoreInfoQuery } from '../../store/services/eligibilityService';
-import Card from '../../components/Card';
-import Button from '../../components/Button';
 import Header from '../../components/Header';
 
 type CreditScoreInfoScreenProps = {
@@ -24,175 +23,225 @@ export default function CreditScoreInfoScreen({
 
   return (
     <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
-      <Header />
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false} style={{ flexGrow: 1 }}>
-        {/* Back Button */}
-        <View className="px-4 pt-4 pb-6">
-          <TouchableOpacity
-            className="w-10 h-10 items-center justify-center"
-            onPress={() => navigation.goBack()}
-          >
-            <MaterialIcons name="arrow-back" size={24} color="#fff" />
-          </TouchableOpacity>
-        </View>
+      {/* Background Gradient Effects */}
+      <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 150 }}
+        />
+      </View>
+      <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 100 }}
+        />
+      </View>
 
-        <View className="px-6">
-          <Text className="text-white text-3xl font-bold mb-2">
-            Credit Score Guide
-          </Text>
-          <Text className="text-text-secondary text-base mb-8">
-            Learn how to check your credit score for free
-          </Text>
+      {/* Header */}
+      <View className="flex-row items-center justify-between px-4 pt-4 pb-2">
+        <TouchableOpacity
+          className="w-12 h-12 items-center justify-center rounded-full"
+          onPress={() => navigation.goBack()}
+        >
+          <MaterialIcons name="arrow-back" size={24} color="#fff" />
+        </TouchableOpacity>
+        <View className="items-center flex-1">
+          <Header />
+        </View>
+        <View className="w-12" />
+      </View>
+
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
+        showsVerticalScrollIndicator={false}
+      >
+        <View className="px-6 pt-4">
+          {/* Title Section */}
+          <View className="mb-8">
+            <Text className="text-white text-[32px] text-center font-extrabold mb-3">
+              Credit Score <Text className="text-primary">Guide</Text>
+            </Text>
+            <Text className="text-gray-400 text-base text-center font-medium">
+              Learn how to check your credit score for free and understand what it means
+            </Text>
+          </View>
 
           {/* What is Credit Score */}
-          <Card
-            title="What is a Credit Score?"
-            icon="help"
-            style={{ marginBottom: 20 }}
-          >
-            <Text className="text-text-secondary text-sm leading-6">
+          <View className="bg-[#1e271c] border border-white/5 rounded-2xl p-6 mb-5 overflow-hidden">
+            <View className="flex-row items-center mb-4">
+              <View className="w-10 h-10 rounded-full bg-primary/20 items-center justify-center mr-3">
+                <MaterialIcons name="help" size={20} color="#46ec13" />
+              </View>
+              <Text className="text-white text-lg font-bold flex-1">
+                What is a Credit Score?
+              </Text>
+            </View>
+            <Text className="text-gray-400 text-sm leading-6">
               A credit score is a 3-digit number (300-900) that represents your
               creditworthiness. Banks use this to evaluate your credit card
               application. A higher score means better chances of approval.
             </Text>
-          </Card>
+          </View>
 
           {/* Score Ranges */}
-          <Card
-            title="Score Ranges"
-            icon="analytics"
-            style={{ marginBottom: 20 }}
-          >
-            <View className="space-y-3">
-              <View className="flex-row items-center justify-between bg-red-500/10 p-3 rounded-lg">
-                <Text className="text-white font-semibold">300 - 549</Text>
-                <Text className="text-red-500 font-bold">Poor</Text>
+          <View className="bg-[#1e271c] border border-white/5 rounded-2xl p-6 mb-5 overflow-hidden">
+            <View className="flex-row items-center mb-4">
+              <View className="w-10 h-10 rounded-full bg-primary/20 items-center justify-center mr-3">
+                <MaterialIcons name="analytics" size={20} color="#46ec13" />
               </View>
-              <View className="flex-row items-center justify-between bg-orange-500/10 p-3 rounded-lg mt-2">
-                <Text className="text-white font-semibold">550 - 649</Text>
-                <Text className="text-orange-500 font-bold">Fair</Text>
+              <Text className="text-white text-lg font-bold flex-1">
+                Score Ranges
+              </Text>
+            </View>
+            <View className="gap-3">
+              <View className="flex-row items-center justify-between bg-red-500/10 border border-red-500/20 p-4 rounded-xl">
+                <Text className="text-white font-semibold text-base">300 - 549</Text>
+                <View className="flex-row items-center gap-2">
+                  <MaterialIcons name="trending-down" size={16} color="#ef4444" />
+                  <Text className="text-red-500 font-bold">Poor</Text>
+                </View>
               </View>
-              <View className="flex-row items-center justify-between bg-yellow-500/10 p-3 rounded-lg mt-2">
-                <Text className="text-white font-semibold">650 - 749</Text>
-                <Text className="text-yellow-500 font-bold">Good</Text>
+              <View className="flex-row items-center justify-between bg-orange-500/10 border border-orange-500/20 p-4 rounded-xl">
+                <Text className="text-white font-semibold text-base">550 - 649</Text>
+                <View className="flex-row items-center gap-2">
+                  <MaterialIcons name="trending-down" size={16} color="#f59e0b" />
+                  <Text className="text-orange-500 font-bold">Fair</Text>
+                </View>
               </View>
-              <View className="flex-row items-center justify-between bg-green-500/10 p-3 rounded-lg mt-2">
-                <Text className="text-white font-semibold">750 - 900</Text>
-                <Text className="text-green-500 font-bold">Excellent</Text>
+              <View className="flex-row items-center justify-between bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl">
+                <Text className="text-white font-semibold text-base">650 - 749</Text>
+                <View className="flex-row items-center gap-2">
+                  <MaterialIcons name="trending-up" size={16} color="#3b82f6" />
+                  <Text className="text-blue-500 font-bold">Good</Text>
+                </View>
+              </View>
+              <View className="flex-row items-center justify-between bg-primary/10 border border-primary/20 p-4 rounded-xl">
+                <Text className="text-white font-semibold text-base">750 - 900</Text>
+                <View className="flex-row items-center gap-2">
+                  <MaterialIcons name="verified" size={16} color="#46ec13" />
+                  <Text className="text-primary font-bold">Excellent</Text>
+                </View>
               </View>
             </View>
-          </Card>
+          </View>
 
-          {/* How to Check */}
-          <Card
-            title="Free Ways to Check"
-            icon="verified"
-            style={{ marginBottom: 20 }}
-          >
+          {/* Free Ways to Check */}
+          <View className="bg-[#1e271c] border border-white/5 rounded-2xl p-6 mb-5 overflow-hidden">
+            <View className="flex-row items-center mb-4">
+              <View className="w-10 h-10 rounded-full bg-primary/20 items-center justify-center mr-3">
+                <MaterialIcons name="verified" size={20} color="#46ec13" />
+              </View>
+              <Text className="text-white text-lg font-bold flex-1">
+                Free Ways to Check
+              </Text>
+            </View>
             {!isLoading && data?.data?.methods?.map((method: any, index: number) => (
               <TouchableOpacity
                 key={index}
-                className="bg-white/5 p-4 rounded-xl mb-3"
+                className="bg-white/5 border border-white/10 p-4 rounded-xl mb-3 active:bg-white/10"
                 onPress={() => method.url && handleOpenLink(method.url)}
               >
                 <View className="flex-row items-start justify-between">
                   <View className="flex-1">
-                    <View className="flex-row items-center mb-1">
+                    <View className="flex-row items-center mb-2">
                       <Text className="text-white font-bold text-base">
                         {method.name}
                       </Text>
                       {method.free && (
-                        <View className="bg-primary/20 px-2 py-1 rounded ml-2">
+                        <View className="bg-primary/20 border border-primary/30 px-2 py-0.5 rounded-md ml-2">
                           <Text className="text-primary text-xs font-bold">
                             FREE
                           </Text>
                         </View>
                       )}
                     </View>
-                    <Text className="text-text-secondary text-sm">
+                    <Text className="text-gray-400 text-sm leading-5">
                       {method.description}
                     </Text>
                   </View>
                   {method.url && (
-                    <MaterialIcons
-                      name="arrow-forward"
-                      size={20}
-                      color="#46ec13"
-                      style={{ marginLeft: 8 }}
-                    />
+                    <View className="ml-3 w-8 h-8 rounded-full bg-primary/10 items-center justify-center">
+                      <MaterialIcons
+                        name="arrow-forward"
+                        size={16}
+                        color="#46ec13"
+                      />
+                    </View>
                   )}
                 </View>
               </TouchableOpacity>
             ))}
-          </Card>
+          </View>
 
           {/* Required Documents */}
-          <Card
-            title="Required Documents"
-            icon="description"
-            style={{ marginBottom: 20 }}
-          >
-            <Text className="text-text-secondary text-sm mb-3">
+          <View className="bg-[#1e271c] border border-white/5 rounded-2xl p-6 mb-5 overflow-hidden">
+            <View className="flex-row items-center mb-4">
+              <View className="w-10 h-10 rounded-full bg-primary/20 items-center justify-center mr-3">
+                <MaterialIcons name="description" size={20} color="#46ec13" />
+              </View>
+              <Text className="text-white text-lg font-bold flex-1">
+                Required Documents
+              </Text>
+            </View>
+            <Text className="text-gray-400 text-sm mb-4">
               You'll typically need:
             </Text>
             {!isLoading && data?.data?.required_documents?.map((doc: string, index: number) => (
-              <View key={index} className="flex-row items-center mb-2">
-                <MaterialIcons name="check-circle" size={18} color="#46ec13" />
-                <Text className="text-white text-sm ml-2">{doc}</Text>
+              <View key={index} className="flex-row items-center mb-3 bg-white/5 p-3 rounded-lg">
+                <View className="w-6 h-6 rounded-full bg-primary/20 items-center justify-center mr-3">
+                  <MaterialIcons name="check" size={14} color="#46ec13" />
+                </View>
+                <Text className="text-white text-sm flex-1 font-medium">{doc}</Text>
               </View>
             ))}
-          </Card>
+          </View>
 
-          {/* Tips */}
-          <Card
-            title="Pro Tips"
-            icon="tips-and-updates"
-            style={{ marginBottom: 20 }}
-          >
-            <View className="space-y-3">
-              <View className="flex-row items-start">
-                <MaterialIcons
-                  name="star"
-                  size={18}
-                  color="#46ec13"
-                  style={{ marginRight: 8, marginTop: 2 }}
-                />
-                <Text className="flex-1 text-text-secondary text-sm">
+          {/* Pro Tips */}
+          <View className="bg-[#1e271c] border border-white/5 rounded-2xl p-6 mb-5 overflow-hidden">
+            <View className="flex-row items-center mb-4">
+              <View className="w-10 h-10 rounded-full bg-primary/20 items-center justify-center mr-3">
+                <MaterialIcons name="tips-and-updates" size={20} color="#46ec13" />
+              </View>
+              <Text className="text-white text-lg font-bold flex-1">
+                Pro Tips
+              </Text>
+            </View>
+            <View className="gap-4">
+              <View className="flex-row items-start bg-white/5 p-4 rounded-xl">
+                <View className="w-6 h-6 rounded-full bg-primary/20 items-center justify-center mr-3 mt-0.5">
+                  <MaterialIcons name="star" size={14} color="#46ec13" />
+                </View>
+                <Text className="flex-1 text-gray-300 text-sm leading-6">
                   Check your score regularly to track improvements
                 </Text>
               </View>
-              <View className="flex-row items-start mt-2">
-                <MaterialIcons
-                  name="star"
-                  size={18}
-                  color="#46ec13"
-                  style={{ marginRight: 8, marginTop: 2 }}
-                />
-                <Text className="flex-1 text-text-secondary text-sm">
+              <View className="flex-row items-start bg-white/5 p-4 rounded-xl">
+                <View className="w-6 h-6 rounded-full bg-primary/20 items-center justify-center mr-3 mt-0.5">
+                  <MaterialIcons name="star" size={14} color="#46ec13" />
+                </View>
+                <Text className="flex-1 text-gray-300 text-sm leading-6">
                   Checking your own score doesn't impact it
                 </Text>
               </View>
-              <View className="flex-row items-start mt-2">
-                <MaterialIcons
-                  name="star"
-                  size={18}
-                  color="#46ec13"
-                  style={{ marginRight: 8, marginTop: 2 }}
-                />
-                <Text className="flex-1 text-text-secondary text-sm">
+              <View className="flex-row items-start bg-white/5 p-4 rounded-xl">
+                <View className="w-6 h-6 rounded-full bg-primary/20 items-center justify-center mr-3 mt-0.5">
+                  <MaterialIcons name="star" size={14} color="#46ec13" />
+                </View>
+                <Text className="flex-1 text-gray-300 text-sm leading-6">
                   Pay bills on time to improve your score
                 </Text>
               </View>
             </View>
-          </Card>
+          </View>
 
-          <Button
-            title="Got It!"
+          {/* CTA Button */}
+          <TouchableOpacity
+            className="w-full h-14 bg-primary rounded-full items-center justify-center flex-row gap-2 mb-4"
             onPress={() => navigation.goBack()}
-            fullWidth
-            icon="check"
-            style={{ marginBottom: 20 }}
-          />
+          >
+            <MaterialIcons name="check" size={20} color="#131811" />
+            <Text className="text-background-dark font-bold text-lg">Got It!</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </SafeAreaView>
