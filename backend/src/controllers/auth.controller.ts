@@ -109,6 +109,13 @@ export class AuthController {
       // Generate token
       const token = generateToken(user.id!, user.email);
 
+      // Fetch user profile to check onboarding status
+      const profile = await UserModel.getProfile(user.id!);
+
+      // Determine onboarding completion status
+      const hasCompletedEligibility = profile?.is_eligible !== null && profile?.is_eligible !== undefined;
+      const hasCompletedSpending = profile?.spending_data !== null && profile?.spending_data !== undefined && Object.keys(profile.spending_data).length > 0;
+
       res.json({
         success: true,
         message: 'Login successful',
@@ -119,6 +126,18 @@ export class AuthController {
             email: user.email,
             mobile_number: user.mobile_number,
             is_mobile_verified: user.is_mobile_verified
+          },
+          profile: profile ? {
+            monthly_salary: profile.monthly_salary,
+            employment_type: profile.employment_type,
+            credit_score: profile.credit_score,
+            age: profile.age,
+            is_eligible: profile.is_eligible,
+            spending_data: profile.spending_data
+          } : null,
+          onboarding: {
+            hasCompletedEligibility,
+            hasCompletedSpending
           },
           token
         }
@@ -216,6 +235,13 @@ export class AuthController {
       // Generate token
       const token = generateToken(user.id!, user.email);
 
+      // Fetch user profile to check onboarding status
+      const profile = await UserModel.getProfile(user.id!);
+
+      // Determine onboarding completion status
+      const hasCompletedEligibility = profile?.is_eligible !== null && profile?.is_eligible !== undefined;
+      const hasCompletedSpending = profile?.spending_data !== null && profile?.spending_data !== undefined && Object.keys(profile.spending_data).length > 0;
+
       res.json({
         success: true,
         message: 'OTP verified successfully',
@@ -226,6 +252,18 @@ export class AuthController {
             email: user.email,
             mobile_number: user.mobile_number,
             is_mobile_verified: true
+          },
+          profile: profile ? {
+            monthly_salary: profile.monthly_salary,
+            employment_type: profile.employment_type,
+            credit_score: profile.credit_score,
+            age: profile.age,
+            is_eligible: profile.is_eligible,
+            spending_data: profile.spending_data
+          } : null,
+          onboarding: {
+            hasCompletedEligibility,
+            hasCompletedSpending
           },
           token
         }

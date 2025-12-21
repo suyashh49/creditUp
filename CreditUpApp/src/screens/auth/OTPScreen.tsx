@@ -18,6 +18,7 @@ import {
 } from '../../store/services/authService';
 import { useAppDispatch } from '../../hooks/redux';
 import { setCredentials } from '../../store/slices/authSlice';
+import { setEligibilityCompleted, setSpendingCompleted, setUserProfile } from '../../store/slices/userSlice';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
 import Header from '../../components/Header';
@@ -79,7 +80,25 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
         otp: otpCode,
       }).unwrap();
 
-      dispatch(setCredentials(result.data));
+      // Set auth credentials
+      dispatch(setCredentials({ user: result.data.user, token: result.data.token }));
+
+      // Set onboarding status from server
+      if (result.data.onboarding) {
+        dispatch(setEligibilityCompleted(result.data.onboarding.hasCompletedEligibility));
+        dispatch(setSpendingCompleted(result.data.onboarding.hasCompletedSpending));
+      }
+
+      // Set user profile if available
+      if (result.data.profile) {
+        dispatch(setUserProfile({
+          age: result.data.profile.age,
+          monthly_salary: result.data.profile.monthly_salary,
+          employment_type: result.data.profile.employment_type,
+          credit_score: result.data.profile.credit_score,
+          is_eligible: result.data.profile.is_eligible,
+        }));
+      }
     } catch (error: any) {
       Alert.alert('Verification Failed', error?.data?.message || 'Invalid OTP');
     }

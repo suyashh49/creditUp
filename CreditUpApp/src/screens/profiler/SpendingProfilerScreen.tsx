@@ -163,29 +163,29 @@ export default function SpendingProfilerScreen({
       Alert.alert(
         'Success',
         'Spending profile saved! Now let\'s find your perfect credit card.',
-        [{ text: 'Continue', onPress: () => navigation.navigate('Recommendations') }]
+        [{ text: 'Continue', onPress: () => navigation.navigate('MainTabs') }]
       );
     } catch (error: any) {
       Alert.alert('Error', error?.data?.message || 'Failed to save spending data');
     }
   };
 
-  const handleSkip = () => {
-    Alert.alert(
-      'Skip Spending Profile?',
-      'We recommend filling this out for accurate recommendations.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Skip',
-          onPress: () => {
-            dispatch(setSpendingCompleted(true));
-            navigation.navigate('Recommendations');
-          },
-        },
-      ]
-    );
-  };
+  // const handleSkip = () => {
+  //   Alert.alert(
+  //     'Skip Spending Profile?',
+  //     'We recommend filling this out for accurate recommendations.',
+  //     [
+  //       { text: 'Cancel', style: 'cancel' },
+  //       {
+  //         text: 'Skip',
+  //         onPress: () => {
+  //           dispatch(setSpendingCompleted(true));
+  //           navigation.navigate('Recommendations');
+  //         },
+  //       },
+  //     ]
+  //   );
+  // };
 
   const riskScore = getRiskScore();
 
@@ -414,14 +414,14 @@ export default function SpendingProfilerScreen({
             <MaterialIcons name="arrow-forward" size={20} color="#131811" />
           </TouchableOpacity>
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             className="py-2"
             onPress={handleSkip}
           >
             <Text className="text-gray-400 text-sm text-center font-medium">
               Skip for now
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </View>
     </SafeAreaView>

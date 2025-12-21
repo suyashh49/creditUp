@@ -40,6 +40,18 @@ export interface AuthResponse {
       mobile_number?: string;
       is_mobile_verified?: boolean;
     };
+    profile?: {
+      monthly_salary?: number;
+      employment_type?: string;
+      credit_score?: number;
+      age?: number;
+      is_eligible?: boolean;
+      spending_data?: any;
+    };
+    onboarding?: {
+      hasCompletedEligibility: boolean;
+      hasCompletedSpending: boolean;
+    };
     token: string;
   };
 }

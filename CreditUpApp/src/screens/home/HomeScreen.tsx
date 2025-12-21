@@ -1,0 +1,335 @@
+import React from 'react';
+import {
+    View,
+    Text,
+    ScrollView,
+    TouchableOpacity,
+    BackHandler,
+    Alert,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialIcons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../navigation/AppNavigator';
+import Header from '../../components/Header';
+
+export default function HomeScreen() {
+    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+    const formatCurrency = (amount: number) => {
+        return `₹${amount.toLocaleString('en-IN')}`;
+    };
+
+    // Handle back button press - only show exit dialog when on main tab screen
+    React.useEffect(() => {
+        const backAction = () => {
+            const parent = navigation.getParent();
+            const parentState = parent?.getState();
+
+            if (parentState && parentState.routes.length > 1) {
+                parent?.goBack();
+                return true;
+            }
+
+            Alert.alert('Exit App', 'Are you sure you want to exit?', [
+                {
+                    text: 'Cancel',
+                    onPress: () => null,
+                    style: 'cancel',
+                },
+                { text: 'YES', onPress: () => BackHandler.exitApp() },
+            ]);
+            return true;
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction
+        );
+
+        return () => backHandler.remove();
+    }, [navigation]);
+
+    return (
+        <SafeAreaView className="flex-1 bg-background-dark" edges={['top']}>
+            {/* Background Gradient Effects */}
+            <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
+                <LinearGradient
+                    colors={['#46ec13', 'transparent']}
+                    style={{ flex: 1, borderRadius: 150 }}
+                />
+            </View>
+            <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
+                <LinearGradient
+                    colors={['#46ec13', 'transparent']}
+                    style={{ flex: 1, borderRadius: 100 }}
+                />
+            </View>
+
+            <Header />
+
+            <ScrollView
+                contentContainerStyle={{ paddingBottom: 100 }}
+                showsVerticalScrollIndicator={false}
+            >
+                {/* Total Balance Summary */}
+                <View className="px-6 pt-6 pb-8">
+                    <Text className="text-text-secondary text-sm font-medium mb-3">
+                        Total Outstanding Balance
+                    </Text>
+                    <View className="flex-row items-baseline gap-3 mb-2">
+                        <Text className="text-white text-5xl font-extrabold">
+                            {formatCurrency(2450)}
+                        </Text>
+                        <View className="bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/20">
+                            <Text className="text-red-500 text-xs font-bold">+2.4%</Text>
+                        </View>
+                    </View>
+                    <Text className="text-text-secondary text-sm">
+                        Next payment due in 5 days
+                    </Text>
+                </View>
+
+                {/* Cards Carousel */}
+                <View className="mb-8">
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={{ paddingHorizontal: 20 }}
+                        snapToInterval={320}
+                        decelerationRate="fast"
+                    >
+                        {/* Card 1 - Platinum */}
+                        <View style={{ width: 300, marginRight: 16 }}>
+                            <View className="relative overflow-hidden rounded-2xl" style={{ height: 180 }}>
+                                <LinearGradient
+                                    colors={['#2a3528', '#1a2318']}
+                                    style={{ flex: 1, padding: 20 }}
+                                >
+                                    {/* Card Header */}
+                                    <View className="flex-row justify-between items-start mb-3">
+                                        <View className="flex-row items-center" style={{ gap: 8 }}>
+                                            <MaterialIcons name="diamond" size={24} color="#fff" />
+                                            <Text className="text-white font-bold text-lg">Platinum</Text>
+                                        </View>
+                                        <MaterialIcons name="contactless" size={22} color="rgba(255,255,255,0.5)" />
+                                    </View>
+
+                                    {/* Balance Row */}
+                                    <View className="flex-row justify-between items-center mb-2">
+                                        <Text className="text-white/60 text-xs uppercase">Balance</Text>
+                                        <View className="bg-primary/20 px-2 py-1 rounded">
+                                            <Text className="text-primary text-xs font-bold">Due in 5 days</Text>
+                                        </View>
+                                    </View>
+                                    <Text className="text-white text-3xl font-bold mb-3">
+                                        {formatCurrency(1250)}
+                                    </Text>
+
+                                    {/* Card Details */}
+                                    <View className="flex-row justify-between mb-3">
+                                        <Text className="text-white/50 text-xs">**** **** **** 4291</Text>
+                                        <Text className="text-white/50 text-xs">Exp 12/26</Text>
+                                    </View>
+
+                                    {/* Progress Bar */}
+                                    <View className="w-full bg-white/10 rounded-full h-1.5 mb-1">
+                                        <View className="bg-primary h-1.5 rounded-full" style={{ width: '25%' }} />
+                                    </View>
+                                    <View className="flex-row justify-between">
+                                        <Text className="text-white/50 text-[10px]">Limit ₹5,000</Text>
+                                        <Text className="text-white/50 text-[10px]">25% Used</Text>
+                                    </View>
+                                </LinearGradient>
+                            </View>
+                        </View>
+
+                        {/* Card 2 - Gold Travel */}
+                        <View style={{ width: 300, marginRight: 16 }}>
+                            <View className="relative overflow-hidden rounded-2xl" style={{ height: 180 }}>
+                                <LinearGradient
+                                    colors={['#3d3420', '#2c2310']}
+                                    style={{ flex: 1, padding: 20 }}
+                                >
+                                    {/* Card Header */}
+                                    <View className="flex-row justify-between items-start mb-3">
+                                        <View className="flex-row items-center" style={{ gap: 8 }}>
+                                            <MaterialIcons name="flight" size={24} color="#fbbf24" />
+                                            <Text className="text-white font-bold text-lg">Gold Travel</Text>
+                                        </View>
+                                        <MaterialIcons name="contactless" size={22} color="rgba(255,255,255,0.5)" />
+                                    </View>
+
+                                    {/* Balance Row */}
+                                    <View className="flex-row justify-between items-center mb-2">
+                                        <Text className="text-amber-200/60 text-xs uppercase">Balance</Text>
+                                        <View className="bg-amber-400/20 px-2 py-1 rounded">
+                                            <Text className="text-amber-400 text-xs font-bold">Due in 12 days</Text>
+                                        </View>
+                                    </View>
+                                    <Text className="text-white text-3xl font-bold mb-3">
+                                        {formatCurrency(450)}
+                                    </Text>
+
+                                    {/* Card Details */}
+                                    <View className="flex-row justify-between mb-3">
+                                        <Text className="text-white/50 text-xs">**** **** **** 8821</Text>
+                                        <Text className="text-white/50 text-xs">Exp 09/27</Text>
+                                    </View>
+
+                                    {/* Progress Bar */}
+                                    <View className="w-full bg-white/10 rounded-full h-1.5 mb-1">
+                                        <View className="bg-amber-400 h-1.5 rounded-full" style={{ width: '15%' }} />
+                                    </View>
+                                    <View className="flex-row justify-between">
+                                        <Text className="text-amber-200/60 text-[10px]">Limit ₹3,000</Text>
+                                        <Text className="text-amber-200/60 text-[10px]">15% Used</Text>
+                                    </View>
+                                </LinearGradient>
+                            </View>
+                        </View>
+                    </ScrollView>
+
+                    {/* Pagination Dots */}
+                    <View className="flex-row justify-center items-center mt-4" style={{ gap: 6 }}>
+                        <View className="w-6 h-1.5 rounded-full bg-primary" />
+                        <View className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                    </View>
+                </View>
+
+                {/* Quick Actions */}
+                <View className="px-6 mb-10">
+                    <Text className="text-white text-xl font-bold mb-5">Quick Actions</Text>
+                    <View className="flex-row justify-between gap-3">
+                        <TouchableOpacity className="items-center flex-1">
+                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
+                                <MaterialIcons name="payment" size={26} color="#46ec13" />
+                            </View>
+                            <Text className="text-white text-sm font-medium text-center">
+                                Pay Bill
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity className="items-center flex-1">
+                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
+                                <MaterialIcons name="receipt-long" size={26} color="#46ec13" />
+                            </View>
+                            <Text className="text-white text-sm font-medium text-center">
+                                Statement
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity className="items-center flex-1">
+                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
+                                <MaterialIcons name="ac-unit" size={26} color="#46ec13" />
+                            </View>
+                            <Text className="text-white text-sm font-medium text-center">
+                                Freeze
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity className="items-center flex-1">
+                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
+                                <MaterialIcons name="more-horiz" size={26} color="#46ec13" />
+                            </View>
+                            <Text className="text-white text-sm font-medium text-center">
+                                More
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+
+                {/* Spending Analysis Preview */}
+                <View className="px-6 mb-10">
+                    <View className="flex-row justify-between items-center mb-5">
+                        <Text className="text-white text-xl font-bold">Spending Analysis</Text>
+                        <TouchableOpacity>
+                            <Text className="text-primary text-sm font-bold">See All</Text>
+                        </TouchableOpacity>
+                    </View>
+
+                    <View className="bg-surface-dark rounded-3xl p-6 border border-white/5">
+                        <View className="flex-row items-center justify-between mb-5">
+                            <View className="flex-row items-center gap-4 flex-1">
+                                <View className="w-12 h-12 rounded-2xl bg-orange-500/15 items-center justify-center border border-orange-500/20">
+                                    <MaterialIcons name="restaurant" size={22} color="#fb923c" />
+                                </View>
+                                <View className="flex-1">
+                                    <Text className="text-white text-base font-bold mb-1">Food & Dining</Text>
+                                    <Text className="text-text-secondary text-xs">Most frequent category</Text>
+                                </View>
+                            </View>
+                            <Text className="text-white text-xl font-bold">{formatCurrency(840)}</Text>
+                        </View>
+
+                        <View className="w-full bg-white/5 rounded-full h-2.5 mb-3 overflow-hidden">
+                            <View className="bg-orange-400 h-2.5 rounded-full" style={{ width: '70%' }} />
+                        </View>
+
+                        <View className="flex-row justify-between">
+                            <Text className="text-text-secondary text-sm">{formatCurrency(840)} spent</Text>
+                            <Text className="text-white/60 text-sm font-medium">Budget {formatCurrency(1200)}</Text>
+                        </View>
+                    </View>
+                </View>
+
+                {/* Recent Transactions */}
+                <View className="px-6 pb-4">
+                    <Text className="text-white text-xl font-bold mb-5">Recent Transactions</Text>
+
+                    <View className="gap-3">
+                        {/* Transaction 1 */}
+                        <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                            <View className="flex-row items-center justify-between">
+                                <View className="flex-row items-center gap-4 flex-1">
+                                    <View className="w-11 h-11 rounded-xl bg-red-500/15 items-center justify-center border border-red-500/20">
+                                        <MaterialIcons name="restaurant" size={22} color="#ef4444" />
+                                    </View>
+                                    <View className="flex-1">
+                                        <Text className="text-white text-base font-bold mb-1">Uber Eats</Text>
+                                        <Text className="text-text-secondary text-xs">Today, 12:42 PM</Text>
+                                    </View>
+                                </View>
+                                <Text className="text-white text-base font-bold">-₹24.50</Text>
+                            </View>
+                        </View>
+
+                        {/* Transaction 2 */}
+                        <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                            <View className="flex-row items-center justify-between">
+                                <View className="flex-row items-center gap-4 flex-1">
+                                    <View className="w-11 h-11 rounded-xl bg-purple-500/15 items-center justify-center border border-purple-500/20">
+                                        <MaterialIcons name="movie" size={22} color="#a855f7" />
+                                    </View>
+                                    <View className="flex-1">
+                                        <Text className="text-white text-base font-bold mb-1">Netflix Subscription</Text>
+                                        <Text className="text-text-secondary text-xs">Yesterday</Text>
+                                    </View>
+                                </View>
+                                <Text className="text-white text-base font-bold">-₹15.99</Text>
+                            </View>
+                        </View>
+
+                        {/* Transaction 3 */}
+                        <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                            <View className="flex-row items-center justify-between">
+                                <View className="flex-row items-center gap-4 flex-1">
+                                    <View className="w-11 h-11 rounded-xl bg-blue-500/15 items-center justify-center border border-blue-500/20">
+                                        <MaterialIcons name="store" size={22} color="#3b82f6" />
+                                    </View>
+                                    <View className="flex-1">
+                                        <Text className="text-white text-base font-bold mb-1">Apple Store</Text>
+                                        <Text className="text-text-secondary text-xs">Oct 24</Text>
+                                    </View>
+                                </View>
+                                <Text className="text-white text-base font-bold">-₹899.00</Text>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+            </ScrollView>
+        </SafeAreaView>
+    );
+}

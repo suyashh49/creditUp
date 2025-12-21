@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import { RootStackParamList } from '../../navigation/AppNavigator';
@@ -59,22 +60,38 @@ export default function CardDetailsScreen({
 
   return (
     <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
-      <Header />
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
-        {/* Back Button & Share */}
-        <View className="px-4 pt-4 pb-6 flex-row items-center justify-between">
-          <TouchableOpacity
-            className="w-10 h-10 items-center justify-center"
-            onPress={() => navigation.goBack()}
-          >
-            <MaterialIcons name="arrow-back" size={24} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity className="w-10 h-10 items-center justify-center">
-            <MaterialIcons name="share" size={24} color="#fff" />
-          </TouchableOpacity>
-        </View>
+      {/* Background Gradient Effects */}
+      <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 150 }}
+        />
+      </View>
+      <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
+        <LinearGradient
+          colors={['#46ec13', 'transparent']}
+          style={{ flex: 1, borderRadius: 100 }}
+        />
+      </View>
 
-        <View className="px-6">
+      {/* Header with Back Button and Share */}
+      <View className="flex-row items-center justify-between px-4 pt-2 pb-2">
+        <TouchableOpacity
+          className="w-12 h-12 items-center justify-center"
+          onPress={() => navigation.goBack()}
+        >
+          <MaterialIcons name="arrow-back" size={24} color="#fff" />
+        </TouchableOpacity>
+        <View className="items-center flex-1">
+          <Header />
+        </View>
+        <TouchableOpacity className="w-12 h-12 items-center justify-center">
+          <MaterialIcons name="share" size={24} color="#fff" />
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+        <View className="px-6 pt-4">
           {/* Card Title */}
           <Text className="text-white text-3xl font-bold mb-2">
             {card.card_name}
