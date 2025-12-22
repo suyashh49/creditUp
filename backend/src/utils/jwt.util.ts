@@ -5,7 +5,7 @@ const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 
 export const generateToken = (userId: number, email: string): string => {
   const payload = { userId, email };
-  const options: SignOptions = { expiresIn: JWT_EXPIRES_IN };
+  const options: SignOptions = { expiresIn: JWT_EXPIRES_IN as string | number };
 
   return jwt.sign(payload, JWT_SECRET, options);
 };
