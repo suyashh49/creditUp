@@ -19,6 +19,7 @@ import { useLazyGetRecommendationsQuery } from '../../store/services/recommendat
 import Card from '../../components/Card';
 import Button from '../../components/Button';
 import Header from '../../components/Header';
+import { useAppSelector } from '../../hooks/redux';
 
 export default function RecommendationsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -27,6 +28,7 @@ export default function RecommendationsScreen() {
   const [trigger, { data, isLoading, isFetching }] = useLazyGetRecommendationsQuery();
   const [selectedCards, setSelectedCards] = useState<string[]>([]);
   const [selectedFilter, setSelectedFilter] = useState('all');
+  const { user } = useAppSelector((state) => state.auth);
 
   React.useEffect(() => {
     trigger();
@@ -147,7 +149,7 @@ export default function RecommendationsScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={{ paddingBottom: 8 }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -228,6 +230,44 @@ export default function RecommendationsScreen() {
                           <Text className="text-text-secondary text-xs font-medium">
                             High Approval Odds
                           </Text>
+                        </View>
+
+                        {/* Credit Card Visual Mockup */}
+                        <View className="relative w-full rounded-2xl overflow-hidden shadow-2xl mb-5" style={{ aspectRatio: 1.58 }}>
+                          <LinearGradient
+                            colors={['#5d5959ff', '#1a2318']}
+                            style={{ flex: 1, padding: 16 }}
+                          >
+
+                            {/* Card Chip */}
+                            {/* <View className="absolute top-4 left-4 w-10 h-8 rounded bg-primary/20 border border-primary/30" /> */}
+                            <View className="absolute top-6 left-4">
+                              <Text className="text-white text-l font-semibold">{recommendations[0].card_name}</Text>
+                            </View>
+                            {/* Card Number (masked) */}
+                            <View className="absolute bottom-12 left-4">
+                              <Text className="text-white/60 text-xs font-mono tracking-wider">
+                                •••• •••• •••• ••••
+                              </Text>
+                            </View>
+
+                            {/* Card Details */}
+                            <View className="absolute bottom-4 left-4 right-4 flex-row justify-between items-end">
+                              <View>
+                                <Text className="text-white/40 text-[8px] uppercase mb-0.5">Card Holder</Text>
+                                <Text className="text-white text-xs font-semibold">{user?.full_name.toUpperCase()}</Text>
+                              </View>
+                              <View className="items-end">
+                                <Text className="text-white/40 text-[8px] uppercase mb-0.5">Expires</Text>
+                                <Text className="text-white text-xs font-semibold">••/••</Text>
+                              </View>
+                            </View>
+
+                            {/* Bank Logo Area - Top Right */}
+                            <View className="absolute top-4 right-4">
+                              <MaterialIcons name="credit-card" size={28} color="rgba(70, 236, 19, 0.6)" />
+                            </View>
+                          </LinearGradient>
                         </View>
 
                         {/* Card Title & Bank */}

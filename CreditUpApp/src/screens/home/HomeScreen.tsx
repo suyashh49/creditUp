@@ -245,7 +245,7 @@ export default function HomeScreen() {
                 <View className="px-6 mb-10">
                     <View className="flex-row justify-between items-center mb-5">
                         <Text className="text-white text-xl font-bold">Spending Analysis</Text>
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={() => navigation.navigate('Analysis')}>
                             <Text className="text-primary text-sm font-bold">See All</Text>
                         </TouchableOpacity>
                     </View>

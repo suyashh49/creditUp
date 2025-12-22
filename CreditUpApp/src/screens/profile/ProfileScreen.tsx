@@ -96,7 +96,7 @@ export default function ProfileScreen() {
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 120 }}
+        contentContainerStyle={{ paddingBottom: 8 }}
       >
         {/* Profile Header */}
         <View className="items-center pt-6 pb-8">
@@ -125,28 +125,36 @@ export default function ProfileScreen() {
         <View className="px-6 mb-8">
           <View className="bg-surface-dark rounded-3xl p-6 border border-white/5 relative overflow-hidden">
             {/* Decorative Glow */}
-            <View className="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full" style={{ transform: [{ scale: 1.5 }] }} />
+            {/* <View className="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full" style={{ transform: [{ scale: 1.5 }] }} /> */}
 
-            <View className="flex-row justify-between items-start mb-6">
+            {/* Credit Score Label - Top Right Corner */}
+            <View
+              className="absolute top-6 right-4 px-3 py-1 rounded-full border"
+              style={{
+                backgroundColor: `${creditScoreInfo.color}15`,
+                borderColor: `${creditScoreInfo.color}30`
+              }}
+            >
+              <Text className="text-xs font-bold" style={{ color: creditScoreInfo.color }}>
+                {creditScoreInfo.label}
+              </Text>
+            </View>
+
+            <View className="mb-6">
               <View className="flex-1">
-                <Text className="text-text-secondary text-xs uppercase tracking-wider font-semibold mb-2">
-                  Credit Score
-                </Text>
-                <View className="flex-row items-baseline gap-3 mb-1">
+                <View className="flex-row items-center gap-1.5 mb-2">
+                  <Text className="text-text-secondary text-xs uppercase tracking-wider font-semibold">
+                    Credit Score
+                  </Text>
+                  {profile?.is_eligible && (
+                    <MaterialIcons name="verified" size={14} color="#46ec13" />
+                  )}
+                </View>
+                <View className="flex-row items-baseline gap-2 mb-1">
                   <Text className="text-white text-5xl font-extrabold">
                     {profile?.credit_score || 720}
                   </Text>
-                  <View
-                    className="px-3 py-1 rounded-full border"
-                    style={{
-                      backgroundColor: `${creditScoreInfo.color}15`,
-                      borderColor: `${creditScoreInfo.color}30`
-                    }}
-                  >
-                    <Text className="text-sm font-bold" style={{ color: creditScoreInfo.color }}>
-                      {creditScoreInfo.label}
-                    </Text>
-                  </View>
+                  <Text className="text-text-secondary text-lg">/ 900</Text>
                 </View>
                 <Text className="text-text-secondary text-xs">
                   Updated recently
@@ -224,8 +232,8 @@ export default function ProfileScreen() {
                   <MaterialIcons name="verified-user" size={24} color="#46ec13" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-base font-bold mb-0.5">Eligibility Check</Text>
-                  <Text className="text-text-secondary text-xs">Check card eligibility</Text>
+                  <Text className="text-white text-base font-bold mb-0.5">Income and Credit Score</Text>
+                  <Text className="text-text-secondary text-xs">Manage your income and credit score</Text>
                 </View>
               </View>
               <MaterialIcons name="chevron-right" size={24} color="#a3b99d" />

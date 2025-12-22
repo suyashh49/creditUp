@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import CreditCard from '../models/CreditCard.model.ts';
+import CreditCard from '../models/CreditCard.model';
 import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });

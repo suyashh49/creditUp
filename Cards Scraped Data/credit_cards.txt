@@ -1,0 +1,19 @@
+[
+  {
+    "card_name": "SBI Cashback Credit Card",
+    "bank_name": "SBI Card",
+    "card_type": "entry",
+    "min_income": 25000,
+    "min_credit_score": 700,
+    "fees": {
+      "joining": 999,
+      "annual": 999,
+      "waiver_spend": 200000
+    },
+    "features": [
+      "5% Cashback on Online Spends",
+      "1% on Offline"
+    ],
+    "is_active": true
+  }
+]
