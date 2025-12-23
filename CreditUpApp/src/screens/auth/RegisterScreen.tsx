@@ -108,7 +108,7 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
         <View className="flex-row items-center justify-between">
           <TouchableOpacity
             className="w-12 h-12 items-center justify-center rounded-full"
-            onPress={() => navigation.goBack()}
+            onPress={() => navigation.navigate('Login')}
           >
             <MaterialIcons name="arrow-back" size={24} color="#fff" />
           </TouchableOpacity>

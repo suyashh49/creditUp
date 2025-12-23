@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, BackHandler, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -10,28 +10,37 @@ import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { logout } from '../../store/slices/authSlice';
 import { resetUserState } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
+import CustomAlert from '../../components/CustomAlert';
+import { useCustomAlert } from '../../hooks/useCustomAlert';
 
 export default function ProfileScreen() {
   const dispatch = useAppDispatch();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { user } = useAppSelector((state) => state.auth);
   const { profile } = useAppSelector((state) => state.user);
+  const { alertConfig, showAlert, hideAlert } = useCustomAlert();
 
   const handleLogout = () => {
-    Alert.alert('Logout', 'Are you sure you want to logout?', [
-      {
-        text: 'Cancel',
-        style: 'cancel',
-      },
-      {
-        text: 'Yes, Logout',
-        style: 'destructive',
-        onPress: () => {
-          dispatch(resetUserState());
-          dispatch(logout());
+    showAlert({
+      title: 'Logout',
+      message: 'Are you sure you want to logout?',
+      icon: 'logout',
+      iconColor: '#ef4444',
+      buttons: [
+        {
+          text: 'Cancel',
+          style: 'cancel',
         },
-      },
-    ]);
+        {
+          text: 'Yes, Logout',
+          style: 'destructive',
+          onPress: () => {
+            dispatch(resetUserState());
+            dispatch(logout());
+          },
+        },
+      ]
+    });
   };
 
   const parentNavigation = navigation.getParent();
@@ -46,14 +55,24 @@ export default function ProfileScreen() {
         return true;
       }
 
-      Alert.alert('Exit App', 'Are you sure you want to exit?', [
-        {
-          text: 'Cancel',
-          onPress: () => null,
-          style: 'cancel',
-        },
-        { text: 'YES', onPress: () => BackHandler.exitApp() },
-      ]);
+      showAlert({
+        title: 'Exit App',
+        message: 'Are you sure you want to exit?',
+        icon: 'exit-to-app',
+        iconColor: '#ef4444',
+        buttons: [
+          {
+            text: 'Cancel',
+            onPress: () => null,
+            style: 'cancel',
+          },
+          {
+            text: 'YES',
+            onPress: () => BackHandler.exitApp(),
+            style: 'destructive'
+          },
+        ]
+      });
       return true;
     };
 
@@ -307,6 +326,17 @@ export default function ProfileScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      {/* Custom Alert */}
+      <CustomAlert
+        visible={alertConfig.visible}
+        title={alertConfig.title}
+        message={alertConfig.message}
+        buttons={alertConfig.buttons}
+        icon={alertConfig.icon as any}
+        iconColor={alertConfig.iconColor}
+        onClose={hideAlert}
+      />
     </SafeAreaView>
   );
 }

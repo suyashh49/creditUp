@@ -102,7 +102,7 @@ export class AuthController {
       if (!isPasswordValid) {
         return res.status(401).json({
           success: false,
-          message: 'Invalid credentials'
+          message: 'Incorrect Password, Please try again'
         });
       }
 

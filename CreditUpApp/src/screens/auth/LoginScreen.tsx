@@ -5,7 +5,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   TextInput,
@@ -21,6 +20,8 @@ import { setCredentials } from '../../store/slices/authSlice';
 import { setEligibilityCompleted, setSpendingCompleted, setUserProfile } from '../../store/slices/userSlice';
 import Button from '../../components/Button';
 import Header from '../../components/Header';
+import CustomAlert from '../../components/CustomAlert';
+import { useCustomAlert } from '../../hooks/useCustomAlert';
 
 type LoginScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Login'>;
@@ -29,6 +30,7 @@ type LoginScreenProps = {
 export default function LoginScreen({ navigation }: LoginScreenProps) {
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
+  const { alertConfig, showAlert, hideAlert } = useCustomAlert();
 
   const [loginMethod, setLoginMethod] = useState<'email' | 'mobile'>('email');
   const [email, setEmail] = useState('');
@@ -97,7 +99,36 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
         }
       }
     } catch (error: any) {
-      Alert.alert('Login Failed', error?.data?.message || 'An error occurred');
+      const errorMessage = error?.data?.message || 'An error occurred';
+
+      // Check if it's a "user not found" error
+      const isUserNotFound = errorMessage.toLowerCase().includes('not found') ||
+        errorMessage.toLowerCase().includes('does not exist') ||
+        errorMessage.toLowerCase().includes('invalid credentials');
+
+      if (isUserNotFound) {
+        showAlert({
+          title: 'User Not Found',
+          message: 'User not found, please sign up to CreditUp',
+          icon: 'person-off',
+          iconColor: '#ef4444',
+          buttons: [
+            {
+              text: 'Register',
+              onPress: () => navigation.navigate('Register'),
+              style: 'default'
+            }
+          ]
+        });
+      } else {
+        showAlert({
+          title: 'Login Failed',
+          message: errorMessage,
+          icon: 'error-outline',
+          iconColor: '#ef4444',
+          buttons: [{ text: 'OK', style: 'default' }]
+        });
+      }
     }
   };
 
@@ -198,6 +229,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                     onChangeText={loginMethod === 'email' ? setEmail : setMobile}
                     keyboardType={loginMethod === 'email' ? 'email-address' : 'phone-pad'}
                     autoCapitalize="none"
+                    maxLength={loginMethod === 'mobile' ? 10 : undefined}
                   />
                   <View className="absolute right-4 top-0 bottom-0 justify-center">
                     <MaterialIcons
@@ -282,14 +314,24 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
             <View className="flex-row gap-4">
               <TouchableOpacity
                 className="flex-1 h-14 rounded-full border border-[#41543b] bg-[#1e271c] flex-row items-center justify-center gap-3"
-                onPress={() => Alert.alert('Coming Soon', 'Google login will be available soon')}
+                onPress={() => showAlert({
+                  title: 'Coming Soon',
+                  message: 'Google login will be available soon',
+                  icon: 'info-outline',
+                  buttons: [{ text: 'OK', style: 'default' }]
+                })}
               >
                 <MaterialIcons name="login" size={20} color="#fff" />
                 <Text className="text-sm font-bold text-white">Google</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 className="flex-1 h-14 rounded-full border border-[#41543b] bg-[#1e271c] flex-row items-center justify-center gap-3"
-                onPress={() => Alert.alert('Coming Soon', 'Apple login will be available soon')}
+                onPress={() => showAlert({
+                  title: 'Coming Soon',
+                  message: 'Apple login will be available soon',
+                  icon: 'info-outline',
+                  buttons: [{ text: 'OK', style: 'default' }]
+                })}
               >
                 <MaterialIcons name="apple" size={20} color="#fff" />
                 <Text className="text-sm font-bold text-white">Apple</Text>
@@ -311,6 +353,17 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* Custom Alert */}
+      <CustomAlert
+        visible={alertConfig.visible}
+        title={alertConfig.title}
+        message={alertConfig.message}
+        buttons={alertConfig.buttons}
+        icon={alertConfig.icon as any}
+        iconColor={alertConfig.iconColor}
+        onClose={hideAlert}
+      />
     </SafeAreaView>
   );
 }
