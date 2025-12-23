@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   ScrollView,
   TouchableOpacity,
-  Alert,
   TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,9 +13,11 @@ import Slider from '@react-native-community/slider';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useSaveSpendingDataMutation } from '../../store/services/userService';
-import { useAppDispatch } from '../../hooks/redux';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { setSpendingCompleted } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
+import CustomAlert from '../../components/CustomAlert';
+import { useCustomAlert } from '../../hooks/useCustomAlert';
 
 type SpendingProfilerScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'SpendingProfiler'>;
@@ -28,7 +29,8 @@ const SPENDING_CATEGORIES = [
     label: 'Rent / Housing',
     subtitle: 'Monthly rent or mortgage',
     icon: 'home',
-    inputType: 'text',
+    inputType: 'slider',
+    max: 50000,
     section: 'Essentials'
   },
   {
@@ -72,7 +74,8 @@ const SPENDING_CATEGORIES = [
     label: 'Online Shopping',
     subtitle: 'Amazon, Myntra, etc.',
     icon: 'shopping-bag',
-    inputType: 'text',
+    inputType: 'slider',
+    max: 50000,
     section: 'Lifestyle'
   },
   {
@@ -100,18 +103,28 @@ export default function SpendingProfilerScreen({
 }: SpendingProfilerScreenProps) {
   const dispatch = useAppDispatch();
   const [saveSpendingData, { isLoading }] = useSaveSpendingDataMutation();
+  const { alertConfig, showAlert, hideAlert } = useCustomAlert();
+  const { profile } = useAppSelector((state) => state.user);
 
-  const [spending, setSpending] = useState<{ [key: string]: number }>({
-    groceries: 6000,
-    rent: 0,
-    utilities: 2500,
-    fuel: 3200,
-    dining: 4000,
-    travel: 0,
-    entertainment: 2000,
-    online_general: 0,
-    offline_general: 0,
-  });
+  // Calculate smart defaults based on monthly income
+  const calculateSmartDefaults = () => {
+    const monthlyIncome = profile?.monthly_salary || 50000; // Default to 50k if not set
+
+    // Typical Indian spending patterns (as % of monthly income)
+    return {
+      rent: Math.round(monthlyIncome * 0.30),           // 30% - Rent/Housing
+      groceries: Math.round(monthlyIncome * 0.12),      // 12% - Groceries
+      utilities: Math.round(monthlyIncome * 0.06),      // 6% - Utilities & Recharges
+      fuel: Math.round(monthlyIncome * 0.08),           // 8% - Fuel & Commute
+      dining: Math.round(monthlyIncome * 0.08),         // 8% - Dining & Food Delivery
+      online_general: Math.round(monthlyIncome * 0.06), // 6% - Online Shopping
+      entertainment: Math.round(monthlyIncome * 0.04),  // 4% - Entertainment
+      travel: Math.round(monthlyIncome * 0.06),         // 6% - Travel
+      offline_general: 0,                               // Keep offline general at 0
+    };
+  };
+
+  const [spending, setSpending] = useState<{ [key: string]: number }>(calculateSmartDefaults());
 
   // State for temporary text input values (for editable estimate fields)
   const [tempTextValues, setTempTextValues] = useState<{ [key: string]: string }>({});
@@ -123,6 +136,18 @@ export default function SpendingProfilerScreen({
   const updateTempText = (key: string, text: string) => {
     setTempTextValues({ ...tempTextValues, [key]: text });
   };
+
+  // Show info alert on first load
+  useEffect(() => {
+    const monthlyIncome = profile?.monthly_salary || 50000;
+    showAlert({
+      title: 'Smart Predictions',
+      message: `We've prefilled spending estimates based on your monthly income of ₹${monthlyIncome.toLocaleString('en-IN')}. Feel free to adjust these values to match your actual spending.`,
+      icon: 'auto-awesome',
+      iconColor: '#46ec13',
+      buttons: [{ text: 'Got it', style: 'default' }]
+    });
+  }, []); // Empty dependency array ensures this runs only once on mount
 
   const calculateTotal = () => {
     return Object.values(spending).reduce((total, value) => {
@@ -152,7 +177,13 @@ export default function SpendingProfilerScreen({
     });
 
     if (!hasData) {
-      Alert.alert('Error', 'Please enter at least one spending category');
+      showAlert({
+        title: 'Error',
+        message: 'Please enter at least one spending category',
+        icon: 'error-outline',
+        iconColor: '#ef4444',
+        buttons: [{ text: 'OK', style: 'default' }]
+      });
       return;
     }
 
@@ -160,13 +191,21 @@ export default function SpendingProfilerScreen({
       await saveSpendingData({ spending_data: spendingData }).unwrap();
       dispatch(setSpendingCompleted(true));
 
-      Alert.alert(
-        'Success',
-        'Spending profile saved! Now let\'s find your perfect credit card.',
-        [{ text: 'Continue', onPress: () => navigation.navigate('MainTabs') }]
-      );
+      showAlert({
+        title: 'Success',
+        message: "Spending profile saved! Now let's find your perfect credit card.",
+        icon: 'check-circle',
+        iconColor: '#46ec13',
+        buttons: [{ text: 'Continue', onPress: () => navigation.navigate('MainTabs'), style: 'default' }]
+      });
     } catch (error: any) {
-      Alert.alert('Error', error?.data?.message || 'Failed to save spending data');
+      showAlert({
+        title: 'Error',
+        message: error?.data?.message || 'Failed to save spending data',
+        icon: 'error-outline',
+        iconColor: '#ef4444',
+        buttons: [{ text: 'OK', style: 'default' }]
+      });
     }
   };
 
@@ -424,6 +463,17 @@ export default function SpendingProfilerScreen({
           </TouchableOpacity> */}
         </View>
       </View>
+
+      {/* Custom Alert */}
+      <CustomAlert
+        visible={alertConfig.visible}
+        title={alertConfig.title}
+        message={alertConfig.message}
+        buttons={alertConfig.buttons}
+        icon={alertConfig.icon as any}
+        iconColor={alertConfig.iconColor}
+        onClose={hideAlert}
+      />
     </SafeAreaView>
   );
 }
