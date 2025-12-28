@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -14,6 +14,7 @@ import Slider from '@react-native-community/slider';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useCheckEligibilityMutation } from '../../store/services/eligibilityService';
+import { useGetUserProfileQuery } from '../../store/services/userService';
 import { useAppDispatch } from '../../hooks/redux';
 import { setEligibilityCompleted, setUserProfile } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
@@ -34,6 +35,7 @@ export default function EligibilityCheckScreen({
 }: EligibilityCheckScreenProps) {
   const dispatch = useAppDispatch();
   const [checkEligibility, { isLoading }] = useCheckEligibilityMutation();
+  const { data: profileData, isLoading: isProfileLoading } = useGetUserProfileQuery();
 
   const [currentStep, setCurrentStep] = useState(0); // 0 = credit score, 1 = personal details
   const [formData, setFormData] = useState({
@@ -48,6 +50,80 @@ export default function EligibilityCheckScreen({
   const [showEmploymentDropdown, setShowEmploymentDropdown] = useState(false);
   const [ageText, setAgeText] = useState('24'); // Temporary state for age input
   const [creditScoreText, setCreditScoreText] = useState('750'); // Temporary state for credit score input
+  const hasLoadedProfileData = useRef(false);
+
+  // Fetch and populate stored profile data from DB
+  useEffect(() => {
+    // Only load data once when component mounts and profile data is available
+    if (profileData?.data?.profile && !hasLoadedProfileData.current) {
+      try {
+        const profile = profileData.data.profile;
+        const updatedFormData: any = {};
+        let hasStoredData = false;
+
+        // Check and populate credit score - ensure it's a number
+        if (profile.credit_score) {
+          const creditScore = Number(profile.credit_score);
+          if (!isNaN(creditScore) && creditScore >= 300 && creditScore <= 900) {
+            updatedFormData.credit_score = creditScore;
+            hasStoredData = true;
+          }
+        }
+
+        // Check and populate age - ensure it's a number
+        if (profile.age) {
+          const age = Number(profile.age);
+          if (!isNaN(age) && age >= 18 && age <= 80) {
+            updatedFormData.age = age;
+            hasStoredData = true;
+          }
+        }
+
+        // Check and populate monthly salary - ensure it's a number
+        if (profile.monthly_salary) {
+          const salary = Number(profile.monthly_salary);
+          if (!isNaN(salary) && salary > 0) {
+            updatedFormData.monthly_salary = salary;
+            hasStoredData = true;
+          }
+        }
+
+        // Check and populate employment type - ensure it's a string
+        if (profile.employment_type && typeof profile.employment_type === 'string') {
+          const isValidEmploymentType = EMPLOYMENT_TYPES.some(
+            (type) => type.value === profile.employment_type
+          );
+          if (isValidEmploymentType) {
+            updatedFormData.employment_type = profile.employment_type;
+            hasStoredData = true;
+          }
+        }
+
+        // Update formData if we have any stored data
+        if (hasStoredData && Object.keys(updatedFormData).length > 0) {
+          setFormData((prev) => ({
+            ...prev,
+            ...updatedFormData,
+          }));
+
+          // Update text inputs as well
+          if (updatedFormData.credit_score !== undefined) {
+            setCreditScoreText(String(updatedFormData.credit_score));
+          }
+          if (updatedFormData.age !== undefined) {
+            setAgeText(String(updatedFormData.age));
+          }
+
+          // Mark as loaded
+          hasLoadedProfileData.current = true;
+        }
+      } catch (error) {
+        console.error('Error loading profile data:', error);
+        // Don't crash, just use default values
+        hasLoadedProfileData.current = true;
+      }
+    }
+  }, [profileData]);
 
   const validateForm = () => {
     const newErrors: any = {};
@@ -301,11 +377,16 @@ export default function EligibilityCheckScreen({
             {/* Continue Button */}
             <View className="py-6">
               <TouchableOpacity
-                className="w-full h-14 bg-primary rounded-full items-center justify-center flex-row gap-2"
+                className={`w-full h-14 bg-primary rounded-full items-center justify-center flex-row gap-2 ${isProfileLoading ? 'opacity-50' : ''}`}
                 onPress={() => setCurrentStep(1)}
+                disabled={isProfileLoading}
               >
-                <Text className="text-background-dark font-bold text-lg">Continue</Text>
-                <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+                <Text className="text-background-dark font-bold text-lg">
+                  {isProfileLoading ? 'Loading...' : 'Continue'}
+                </Text>
+                {!isProfileLoading && (
+                  <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+                )}
               </TouchableOpacity>
             </View>
           </View>

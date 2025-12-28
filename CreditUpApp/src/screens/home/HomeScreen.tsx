@@ -5,7 +5,6 @@ import {
     ScrollView,
     TouchableOpacity,
     BackHandler,
-    Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -14,9 +13,12 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import Header from '../../components/Header';
+import CustomAlert from '../../components/CustomAlert';
+import { useCustomAlert } from '../../hooks/useCustomAlert';
 
 export default function HomeScreen() {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const { alertConfig, showAlert, hideAlert } = useCustomAlert();
 
     const formatCurrency = (amount: number) => {
         return `₹${amount.toLocaleString('en-IN')}`;
@@ -28,19 +30,29 @@ export default function HomeScreen() {
             const parent = navigation.getParent();
             const parentState = parent?.getState();
 
-            if (parentState && parentState.routes.length > 1) {
-                parent?.goBack();
-                return true;
-            }
+            // if (parentState && parentState.routes.length > 1) {
+            //     parent?.goBack();
+            //     return true;
+            // }
 
-            Alert.alert('Exit App', 'Are you sure you want to exit?', [
-                {
-                    text: 'Cancel',
-                    onPress: () => null,
-                    style: 'cancel',
-                },
-                { text: 'YES', onPress: () => BackHandler.exitApp() },
-            ]);
+            showAlert({
+                title: 'Exit App',
+                message: 'Are you sure you want to exit?',
+                icon: 'exit-to-app',
+                iconColor: '#ef4444',
+                buttons: [
+                    {
+                        text: 'Cancel',
+                        onPress: () => null,
+                        style: 'cancel',
+                    },
+                    {
+                        text: 'YES',
+                        onPress: () => BackHandler.exitApp(),
+                        style: 'destructive'
+                    },
+                ]
+            });
             return true;
         };
 
@@ -330,6 +342,17 @@ export default function HomeScreen() {
                     </View>
                 </View>
             </ScrollView>
+
+            {/* Custom Alert */}
+            <CustomAlert
+                visible={alertConfig.visible}
+                title={alertConfig.title}
+                message={alertConfig.message}
+                buttons={alertConfig.buttons}
+                icon={alertConfig.icon as any}
+                iconColor={alertConfig.iconColor}
+                onClose={hideAlert}
+            />
         </SafeAreaView>
     );
 }

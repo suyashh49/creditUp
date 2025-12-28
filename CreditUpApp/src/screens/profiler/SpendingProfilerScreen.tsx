@@ -12,7 +12,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Slider from '@react-native-community/slider';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
-import { useSaveSpendingDataMutation } from '../../store/services/userService';
+import { useSaveSpendingDataMutation, useGetUserProfileQuery } from '../../store/services/userService';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { setSpendingCompleted } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
@@ -103,6 +103,7 @@ export default function SpendingProfilerScreen({
 }: SpendingProfilerScreenProps) {
   const dispatch = useAppDispatch();
   const [saveSpendingData, { isLoading }] = useSaveSpendingDataMutation();
+  const { data: profileData, isLoading: isProfileLoading } = useGetUserProfileQuery();
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
   const { profile } = useAppSelector((state) => state.user);
 
@@ -112,19 +113,20 @@ export default function SpendingProfilerScreen({
 
     // Typical Indian spending patterns (as % of monthly income)
     return {
-      rent: Math.round(monthlyIncome * 0.30),           // 30% - Rent/Housing
-      groceries: Math.round(monthlyIncome * 0.12),      // 12% - Groceries
-      utilities: Math.round(monthlyIncome * 0.06),      // 6% - Utilities & Recharges
-      fuel: Math.round(monthlyIncome * 0.08),           // 8% - Fuel & Commute
-      dining: Math.round(monthlyIncome * 0.08),         // 8% - Dining & Food Delivery
-      online_general: Math.round(monthlyIncome * 0.06), // 6% - Online Shopping
+      rent: Math.round(monthlyIncome * 0.125),           // 12.5% - Rent/Housing
+      groceries: Math.round(monthlyIncome * 0.05),      // 5% - Groceries
+      utilities: Math.round(monthlyIncome * 0.03),      // 3% - Utilities & Recharges
+      fuel: Math.round(monthlyIncome * 0.04),           // 4% - Fuel & Commute
+      dining: Math.round(monthlyIncome * 0.066),         // 6.6% - Dining & Food Delivery
+      online_general: Math.round(monthlyIncome * 0.066), // 6.6% - Online Shopping
       entertainment: Math.round(monthlyIncome * 0.04),  // 4% - Entertainment
-      travel: Math.round(monthlyIncome * 0.06),         // 6% - Travel
+      travel: Math.round(monthlyIncome * 0.066),         // 6.6% - Travel
       offline_general: 0,                               // Keep offline general at 0
     };
   };
 
   const [spending, setSpending] = useState<{ [key: string]: number }>(calculateSmartDefaults());
+  const [isDataFromDB, setIsDataFromDB] = useState(false);
 
   // State for temporary text input values (for editable estimate fields)
   const [tempTextValues, setTempTextValues] = useState<{ [key: string]: string }>({});
@@ -137,17 +139,56 @@ export default function SpendingProfilerScreen({
     setTempTextValues({ ...tempTextValues, [key]: text });
   };
 
+  // Fetch spending data from DB and populate if available
+  useEffect(() => {
+    if (profileData?.data?.profile?.spending_data) {
+      const storedSpending = profileData.data.profile.spending_data as { [key: string]: number };
+
+      // Check if stored spending has any non-zero values
+      const hasValidData = Object.values(storedSpending).some((val: any) => val > 0);
+
+      if (hasValidData) {
+        // Merge stored data with smart defaults to ensure all categories exist
+        const smartDefaults = calculateSmartDefaults();
+        const mergedSpending: { [key: string]: number } = { ...smartDefaults };
+
+        // Override with stored values
+        Object.keys(storedSpending).forEach((key) => {
+          if (storedSpending[key] !== undefined && storedSpending[key] !== null) {
+            mergedSpending[key] = storedSpending[key];
+          }
+        });
+
+        setSpending(mergedSpending);
+        setIsDataFromDB(true);
+      }
+    }
+  }, [profileData]);
+
   // Show info alert on first load
   useEffect(() => {
-    const monthlyIncome = profile?.monthly_salary || 50000;
-    showAlert({
-      title: 'Smart Predictions',
-      message: `We've prefilled spending estimates based on your monthly income of ₹${monthlyIncome.toLocaleString('en-IN')}. Feel free to adjust these values to match your actual spending.`,
-      icon: 'auto-awesome',
-      iconColor: '#46ec13',
-      buttons: [{ text: 'Got it', style: 'default' }]
-    });
-  }, []); // Empty dependency array ensures this runs only once on mount
+    if (!isProfileLoading) {
+      const monthlyIncome = profile?.monthly_salary || 50000;
+
+      if (isDataFromDB) {
+        showAlert({
+          title: 'Saved Spending Data',
+          message: 'We\'ve loaded your previously saved spending data. Feel free to adjust these values as needed.',
+          icon: 'history',
+          iconColor: '#3b82f6',
+          buttons: [{ text: 'Got it', style: 'default' }]
+        });
+      } else {
+        showAlert({
+          title: 'Smart Predictions',
+          message: `We've prefilled spending estimates based on your monthly income of ₹${monthlyIncome.toLocaleString('en-IN')}. Feel free to adjust these values to match your actual spending.`,
+          icon: 'auto-awesome',
+          iconColor: '#46ec13',
+          buttons: [{ text: 'Got it', style: 'default' }]
+        });
+      }
+    }
+  }, [isProfileLoading, isDataFromDB]); // Trigger when data is loaded
 
   const calculateTotal = () => {
     return Object.values(spending).reduce((total, value) => {

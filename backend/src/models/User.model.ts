@@ -35,7 +35,7 @@ export class UserModel {
       VALUES ($1, $2, $3, $4, $5, $6)
       RETURNING *
     `;
-    
+
     const values = [
       user.full_name,
       user.email,
@@ -44,7 +44,7 @@ export class UserModel {
       user.auth_provider || 'email',
       user.google_id
     ];
-    
+
     const result = await pool.query(query, values);
     return result.rows[0];
   }
@@ -92,7 +92,7 @@ export class UserModel {
         WHERE user_id = $1
         RETURNING *
       `;
-      
+
       const result = await pool.query(updateQuery, [
         userId,
         profile.monthly_salary,
@@ -103,7 +103,7 @@ export class UserModel {
         profile.is_eligible,
         profile.eligibility_checked_at
       ]);
-      
+
       return result.rows[0];
     } else {
       // Create new profile
@@ -115,7 +115,7 @@ export class UserModel {
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         RETURNING *
       `;
-      
+
       const result = await pool.query(insertQuery, [
         userId,
         profile.monthly_salary,
@@ -126,7 +126,7 @@ export class UserModel {
         profile.is_eligible,
         profile.eligibility_checked_at
       ]);
-      
+
       return result.rows[0];
     }
   }
@@ -134,7 +134,22 @@ export class UserModel {
   static async getProfile(userId: number): Promise<UserProfile | null> {
     const query = 'SELECT * FROM user_profiles WHERE user_id = $1';
     const result = await pool.query(query, [userId]);
-    return result.rows[0] || null;
+
+    if (result.rows[0]) {
+      const profile = result.rows[0];
+      // Parse spending_data if it's a string
+      if (profile.spending_data && typeof profile.spending_data === 'string') {
+        try {
+          profile.spending_data = JSON.parse(profile.spending_data);
+        } catch (e) {
+          console.error('Error parsing spending_data:', e);
+          profile.spending_data = null;
+        }
+      }
+      return profile;
+    }
+
+    return null;
   }
 }
 
