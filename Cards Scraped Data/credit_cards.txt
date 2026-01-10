@@ -1,19 +1,1740 @@
 [
   {
-    "card_name": "SBI Cashback Credit Card",
-    "bank_name": "SBI Card",
-    "card_type": "entry",
-    "min_income": 25000,
-    "min_credit_score": 700,
+    "card_name": "Kotak White Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Super Premium",
+    "is_active": true,
     "fees": {
-      "joining": 999,
-      "annual": 999,
-      "waiver_spend": 200000
+      "joining": 3000,
+      "annual": 3000,
+      "waiver_spend": 500000,
+      "late_payment_summary": "Nil <100, Rs 100 for 100-500, Rs 500 for 501-5k, Rs 600 for 5k-10k, Rs 800 for 10k-25k, Rs 1000 for 25k-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 291.67,
+        "threshold_text": "Transactions between Rs. 500 and Rs. 7,500. Maximum waiver of Rs 3,500 per calendar year."
+      }
     },
-    "features": [
-      "5% Cashback on Online Spends",
-      "1% on Offline"
+    "reward_conversion": {
+      "points_name": "White Pass Value",
+      "points_per_100_spent": null,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Luxury Brands",
+        "Flights",
+        "Hotels",
+        "National Geographic Expeditions"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0225,
+      "offline_general": 0.0225,
+      "dining": 0.0225,
+      "fuel": 0.0,
+      "travel": 0.0225,
+      "utilities": 0.0225,
+      "groceries": 0.0225,
+      "rent": 0.0,
+      "entertainment": 0.0225,
+      "welcome_bonus": 1500.0,
+      "accelerated_spend": {
+        "category": "Annual Spends (Milestone Based)",
+        "threshold": 1200000,
+        "boosted_rate": 0.0225
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 2250.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Kotak Domestic Lounge Program"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent (MCC 6513) incurs a 2% fee",
+      "Wallet-load and Online skill-based Gaming Spends > Rs 10,000 per cycle (1% fee from June 2025)",
+      "Fuel spends > Rs 50,000 per cycle (1% fee from June 2025)",
+      "Utility spends > Rs 75,000 per cycle (1% fee from June 2025)",
+      "Education spends via third-party apps (1% fee from June 2025)"
     ],
-    "is_active": true
+    "features": [
+      "Milestone-based rewards program earning 'White Pass Value'",
+      "1% Fuel Surcharge Waiver",
+      "Railway Surcharge Waiver",
+      "Convert purchases over Rs 2500 into EMIs",
+      "Complimentary Add-on Card"
+    ],
+    "min_income": "25 lakh and above per annum",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "High Spenders",
+      "Travel",
+      "Milestone Rewards"
+    ]
+  },
+  {
+    "card_name": "Kotak White Reserve Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Super Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": 0.0,
+      "forex_markup": 0.02,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 375.0,
+        "threshold_text": "Transactions between Rs 400 and Rs 7,500"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "White Pass Value",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Premium Brand Vouchers",
+        "Flights",
+        "Hotels",
+        "Cashback"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 20833.33,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": -1,
+        "program": "Proprietary Program"
+      },
+      "international": {
+        "visits_per_year": -1,
+        "program": "Proprietary Program"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [],
+    "features": [
+      "Milestone-based rewards program (White Pass) with annual earnings up to Rs 2.5 lakh",
+      "Exquisitely crafted Metal Card",
+      "Complimentary Club Marriott Membership",
+      "2 free golf rounds per month",
+      "Concierge Services"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Luxury Lifestyle",
+      "Travel",
+      "Golf"
+    ]
+  },
+  {
+    "card_name": "Kotak Zen Signature Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1500,
+      "annual": 1500,
+      "waiver_spend": 150000,
+      "late_payment_summary": "Nil <100, Rs 100 for 100-500, Rs 500 for 500-5k, Rs 600 for 5k-10k, Rs 800 for 10k-25k, Rs 1000 for 25k-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": -1.0,
+        "threshold_text": "1% waiver on transactions between \u20b9500 and \u20b95000. Max waiver of \u20b93,500 in an anniversary year."
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Zen Points",
+      "points_per_100_spent": 3.33,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0333,
+      "offline_general": 0.0333,
+      "dining": 0.0333,
+      "fuel": 0.0,
+      "travel": 0.0333,
+      "utilities": 0.0333,
+      "groceries": 0.0333,
+      "rent": 0.0,
+      "entertainment": 0.0333,
+      "welcome_bonus": 1500.0,
+      "accelerated_spend": {
+        "category": "Shopping (Apparels, Lifestyle goods, Departmental Stores & Jewellery)",
+        "threshold": 0,
+        "boosted_rate": 0.0667
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 6500.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Kotak Credit Card India Lounge Programme (2 visits per quarter on spends of \u20b975,000 in previous quarter, w.e.f June 2025)"
+      },
+      "international": {
+        "visits_per_year": 3,
+        "program": "Kotak Credit Card"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Wallet Load",
+      "Fuel",
+      "Rent",
+      "Online skill based gaming",
+      "EMI transactions"
+    ],
+    "features": [
+      "Milestone Benefit: Earn 7500 bonus points on annual spends of \u20b93,00,000 and an additional 7500 points on annual spends of \u20b96,00,000.",
+      "Railway Surcharge Waiver: 1.8% on irctc.co.in and 2.5% at booking counters, capped at \u20b9500 per year.",
+      "Priority Attend service"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Travel"
+    ]
+  },
+  {
+    "card_name": "Privy League Signature Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": false,
+    "fees": {
+      "joining": 0,
+      "annual": 2500,
+      "waiver_spend": 500000,
+      "late_payment_summary": "Nil <100, Rs 100 for 100-500, Rs 500 for 501-5k, Rs 600 for 5k-10k, Rs 800 for 10k-25k, Rs 1000 for 25k-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.02,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 300.0,
+        "threshold_text": "Trans between 400-7500"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.2,
+      "redemption_partners": [
+        "Air Tickets",
+        "Merchandise",
+        "Mobile Recharge",
+        "easyrewardz",
+        "Cash Credit"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.004,
+      "offline_general": 0.004,
+      "dining": 0.004,
+      "fuel": 0.0,
+      "travel": 0.01,
+      "utilities": 0.004,
+      "groceries": 0.01,
+      "rent": 0.0,
+      "entertainment": 0.004,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "Choice of Shopper's Plan (Apparel, Grocery, Durables, Online, Departmental Stores) OR Traveller's Plan (Airlines, Hotels, International, Travel Agencies)",
+        "threshold": 0,
+        "boosted_rate": 0.01
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": -1.0,
+        "grocery": -1.0,
+        "utilities": 300.0
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Kotak Bank Program"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent",
+      "Fuel (for milestone benefits)",
+      "Wallet Load (for milestone benefits)",
+      "Utilities (for milestone benefits)",
+      "Education (for milestone benefits)",
+      "Insurance (for milestone benefits)",
+      "Government Spends (for milestone benefits)"
+    ],
+    "features": [
+      "Choice of two reward plans (Shopper's or Traveller's)",
+      "Complimentary Concierge Services",
+      "Railway surcharge waiver up to Rs 500 annually",
+      "Quarterly bonus of 6400 reward points on spending Rs 1000 per month for the quarter"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/privy-league-signature-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Travel"
+    ]
+  },
+  {
+    "card_name": "Kotak Cashback+ Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa, RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 750,
+      "annual": 750,
+      "waiver_spend": 200000,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": 0.0,
+      "forex_markup": -1.0,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 291.67,
+        "threshold_text": "Transactions between \u20b9500 to \u20b94000 (Max waiver \u20b93500 per year)"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.5,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Cashback against statement"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.005,
+      "fuel": 0.03,
+      "travel": 0.005,
+      "utilities": 0.0,
+      "groceries": 0.05,
+      "rent": 0.0,
+      "entertainment": 0.05,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Groceries",
+            "Entertainment",
+            "Fuel"
+          ],
+          "cap_amount": 750.0,
+          "description": "Combined cap of Rs 750 per billing cycle on accelerated cashback categories (5% on Online Food/Grocery/Entertainment and 3% on Fuel). Post capping, no rewards are earned on these categories for the cycle."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent",
+      "B2B transaction",
+      "Utilities",
+      "Insurance",
+      "Education and Government",
+      "Wallet",
+      "Online skill-based gaming",
+      "EMI"
+    ],
+    "features": [
+      "Buy 1 Get 1 free on PVR INOX movie tickets, with a maximum discount of \u20b9250 per transaction, once a month.",
+      "Annual fee waiver on spending \u20b92,00,000 or more in the previous anniversary year.",
+      "For the RuPay variant, UPI on Credit Card spends earn 0.5% unlimited cashback (except on excluded categories)."
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Cashback",
+      "Online Shopping",
+      "Fuel"
+    ]
+  },
+  {
+    "card_name": "Mojo Platinum Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 1000,
+      "annual": 1000,
+      "waiver_spend": 100000,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": 0.0,
+      "forex_markup": 0.0,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 291.67,
+        "threshold_text": "Transactions between Rs 500 and Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Mojo points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {}
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Kotak Domestic Lounge Program"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Cash Withdrawal"
+    ],
+    "features": [
+      "Get 2500 Mojo points every quarter on spending Rs. 75,000 (First year only).",
+      "Railway surcharge waiver up to Rs. 500 annually.",
+      "Add-on Card available for a fee of Rs. 299."
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/mojo-platinum-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Online Shopping",
+      "Domestic Travel"
+    ]
+  },
+  {
+    "card_name": "Myntra Kotak Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 500,
+      "annual": 500,
+      "waiver_spend": -1,
+      "late_payment_summary": "Rs 100 <500, Rs 500 for 500-1k, Rs 750 for 5k-10k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 300.0,
+        "threshold_text": "Transactions between Rs 500 - Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Cashback",
+      "points_per_100_spent": 1.25,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Statement Credit"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0125,
+      "offline_general": 0.0125,
+      "dining": 0.05,
+      "fuel": 0.0,
+      "travel": 0.05,
+      "utilities": 0.0125,
+      "groceries": 0.05,
+      "rent": 0.0,
+      "entertainment": 0.05,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "Myntra",
+        "threshold": 0,
+        "boosted_rate": 0.075
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Myntra"
+          ],
+          "cap_amount": 750.0,
+          "description": "Max discount of Rs 750 per transaction on Myntra."
+        },
+        {
+          "categories": [
+            "Swiggy",
+            "Swiggy Instamart",
+            "PVR",
+            "Cleartrip",
+            "Urban Company"
+          ],
+          "cap_amount": 1000.0,
+          "description": "Max cashback of Rs 1000 per statement cycle on preferred partner spends."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 4,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Wallet Load",
+      "Rent Payments",
+      "EMI transactions"
+    ],
+    "features": [
+      "7.5% instant discount on Myntra",
+      "5% cashback on Swiggy, Swiggy Instamart, PVR, Cleartrip, Urban Company",
+      "Get 2 free PVR tickets every quarter on spending Rs 50,000 in a quarter",
+      "Unlimited 1.25% cashback on all other spends"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/myntra-kotak-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Online Spends"
+    ]
+  },
+  {
+    "card_name": "League Platinum Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": null,
+      "annual": null,
+      "waiver_spend": null,
+      "late_payment_summary": null,
+      "cash_withdrawal_limit": null,
+      "forex_markup": null,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 291.67,
+        "threshold_text": "Transactions between Rs 500 and Rs 4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.66,
+      "monetary_value_per_point": 0.1,
+      "redemption_partners": [
+        "Airtickets",
+        "Movie Tickets",
+        "Mobile Recharge",
+        "Branded Merchandise"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00266,
+      "offline_general": 0.00266,
+      "dining": 0.00266,
+      "fuel": 0.0,
+      "travel": 0.00533,
+      "utilities": 0.00266,
+      "groceries": 0.00266,
+      "rent": 0.00266,
+      "entertainment": 0.00266,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "All Other Categories",
+        "threshold": 200000,
+        "boosted_rate": 0.00533
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": null,
+        "grocery": null,
+        "utilities": 93.33
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Lost or Stolen Fraud Cover available"
+    },
+    "exclusions": [
+      "Fuel",
+      "Railway transactions",
+      "Wallet Load (from June 2025)",
+      "Online skill-based gaming (from June 2025)",
+      "Insurance (from June 2025)",
+      "Government (from June 2025)",
+      "Rent (from June 2025)",
+      "Education Spends (from June 2025)"
+    ],
+    "features": [
+      "Milestone benefit of 4 free PVR tickets or 10000 reward points on spending Rs. 1,25,000 every 6 months",
+      "Railway surcharge waiver up to Rs. 500 annually",
+      "Add-on Card facility"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "Shopping"
+    ]
+  },
+  {
+    "card_name": "Essentia Platinum Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": false,
+    "fees": {
+      "joining": null,
+      "annual": null,
+      "waiver_spend": null,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": null,
+      "forex_markup": null,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": null,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Saving Points",
+      "points_per_100_spent": 0.4,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Cash",
+        "Airtickets",
+        "Movie Tickets",
+        "Mobile Recharge",
+        "Branded Merchandise"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.004,
+      "offline_general": 0.004,
+      "dining": 0.004,
+      "fuel": 0.004,
+      "travel": 0.004,
+      "utilities": 0.004,
+      "groceries": 0.1,
+      "rent": 0.004,
+      "entertainment": 0.004,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": null,
+        "grocery": 500.0,
+        "utilities": null
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [],
+    "features": [
+      "Milestone benefit: Spend Rs. 1,25,000 every 6 months to get 6 free PVR tickets or 1200 Reward Points.",
+      "10% savings on Departmental & Grocery Store spends, on transactions between Rs. 1500 and Rs. 4000.",
+      "Add-on card facility with customizable spend limits.",
+      "Visa payWave for contactless transactions."
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/essentia-platinum-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Groceries",
+      "Shopping"
+    ]
+  },
+  {
+    "card_name": "Urbane Gold Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": 0.0,
+      "forex_markup": 0.0,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": 0.0,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 3.0,
+      "monetary_value_per_point": 0.1,
+      "redemption_partners": [
+        "Airtickets",
+        "Movie Tickets",
+        "Mobile Recharge",
+        "Branded Merchandise"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.003,
+      "offline_general": 0.003,
+      "dining": 0.003,
+      "fuel": 0.003,
+      "travel": 0.003,
+      "utilities": 0.003,
+      "groceries": 0.003,
+      "rent": 0.003,
+      "entertainment": 0.003,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": null,
+        "boosted_rate": null
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Utilities"
+          ],
+          "cap_amount": 105.0,
+          "description": "Effective June 1, 2025, reward points can only be earned on utility spends up to \u20b935,000 per statement cycle. This translates to a max of 1050 points (\u20b9105 value)."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Wallet Load",
+      "Fuel",
+      "Online skill-based gaming",
+      "Insurance",
+      "Government",
+      "Rent",
+      "Education"
+    ],
+    "features": [
+      "Milestone Benefit: Spend Rs. 1,00,000 in a year and get 4 free PVR Tickets or 10,000 reward points (worth Rs 1,000).",
+      "Add-on card available with customizable spend limits.",
+      "Reward point earnings on certain categories (Fuel, Rent, Wallet, etc.) will be discontinued from June 1, 2025."
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/urbane-gold-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Rewards",
+      "Shopping"
+    ]
+  },
+  {
+    "card_name": "Kotak IndiGo 6E Rewards XL Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Premium",
+    "is_active": false,
+    "fees": {
+      "joining": 1500,
+      "annual": 1500,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <=100, Rs 100 for 101-500, Rs 500 for 500-5k, Rs 600 for 5k-10k, Rs 800 for 10k-25k, Rs 1000 for 25k-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": 0.0,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "6E Rewards",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "IndiGo"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.02,
+      "offline_general": 0.02,
+      "dining": 0.03,
+      "fuel": 0.0,
+      "travel": 0.06,
+      "utilities": 0.02,
+      "groceries": 0.03,
+      "rent": 0.0,
+      "entertainment": 0.03,
+      "welcome_bonus": 4099.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Kotak Bank Domestic Lounge Program"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent",
+      "Wallet",
+      "Education",
+      "Government",
+      "Group/Corporate/SME/Agent IndiGo bookings"
+    ],
+    "features": [
+      "Welcome ticket worth \u20b93,000",
+      "Complimentary 6E Prime add-ons worth \u20b91099",
+      "8 complimentary domestic airport lounge accesses per year"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-kotak-xl-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "Flights"
+    ]
+  },
+  {
+    "card_name": "Kotak IndiGo 6E Rewards Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Entry",
+    "is_active": false,
+    "fees": {
+      "joining": null,
+      "annual": null,
+      "waiver_spend": null,
+      "late_payment_summary": null,
+      "cash_withdrawal_limit": null,
+      "forex_markup": null,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": null,
+        "threshold_text": null
+      }
+    },
+    "reward_conversion": {
+      "points_name": "6E Rewards",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "IndiGo"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.01,
+      "offline_general": 0.01,
+      "dining": 0.02,
+      "fuel": 0.0,
+      "travel": 0.03,
+      "utilities": 0.0,
+      "groceries": 0.02,
+      "rent": 0.0,
+      "entertainment": 0.02,
+      "welcome_bonus": 2599.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent",
+      "Wallet",
+      "Education spends",
+      "Government spends",
+      "Utility",
+      "Insurance",
+      "Online skill based gaming spends"
+    ],
+    "features": [
+      "Welcome flight ticket voucher worth \u20b91500",
+      "Complimentary 6E Prime Add-ons including priority check-in, choice of seats, and a complimentary meal",
+      "Unlimited 6E Rewards on all spends"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-kotak-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "IndiGo Flights"
+    ]
+  },
+  {
+    "card_name": "IndianOil Kotak Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 449,
+      "annual": 449,
+      "waiver_spend": 50000,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": null,
+      "forex_markup": null,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": null,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": null,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Cash",
+        "Airline Tickets",
+        "Movie Tickets"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": null,
+      "offline_general": null,
+      "dining": 0.02,
+      "fuel": 0.05,
+      "travel": null,
+      "utilities": null,
+      "groceries": 0.02,
+      "rent": null,
+      "entertainment": null,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": null,
+        "boosted_rate": null
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Available"
+    },
+    "exclusions": [],
+    "features": [
+      "Save 5% on Fuel spends at IndianOil fuel pumps",
+      "Earn 2% back as Reward Points on Grocery and Dining spends",
+      "Annual Fee waiver on retail spends of INR 50,000 in the previous anniversary year",
+      "Up to 48 days of interest-free period"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/fuel-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Fuel",
+      "Groceries",
+      "Dining"
+    ]
+  },
+  {
+    "card_name": "PVR INOX Kotak Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 499,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <100, Rs 100 for 100-500, Rs 500 for 501-5k, Rs 600 for 5k-10k, Rs 800 for 10k-25k, Rs 1000 for 25k-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": 0.0,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "PVR INOX Movie Ticket",
+      "points_per_100_spent": 0.01,
+      "monetary_value_per_point": 300.0,
+      "redemption_partners": [
+        "PVR INOX"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.03,
+      "offline_general": 0.03,
+      "dining": 0.03,
+      "fuel": 0.03,
+      "travel": 0.03,
+      "utilities": 0.03,
+      "groceries": 0.03,
+      "rent": 0.0,
+      "entertainment": 0.03,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": -1,
+        "program": "PVR INOX In-Cinema Lounges"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent Payments",
+      "Wallet funding",
+      "Online-skill based Gaming"
+    ],
+    "features": [
+      "Get 1 PVR INOX Movie Ticket (value capped at Rs. 300) on every spend of \u20b910,000 in a monthly billing cycle",
+      "Get 20% discount on food and beverages at PVR INOX",
+      "Get 5% discount on movie tickets at PVR INOX",
+      "Complimentary access to premium PVR INOX in-cinema lounges"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Movies",
+      "Entertainment"
+    ]
+  },
+  {
+    "card_name": "Kotak811 Dream Different Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 250,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Rs 500 for dues of Rs 100 or more",
+      "cash_withdrawal_limit": 0.01,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 291.67,
+        "threshold_text": "Transactions between Rs 500 - Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {}
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Railway",
+      "Cash Withdrawals",
+      "Rent (MCC 6513)"
+    ],
+    "features": [
+      "Interest free cash withdrawal up to 48 days",
+      "No expiry of reward points",
+      "Credit limit up to 90% of the fixed deposit amount",
+      "UPI enabled Credit Card",
+      "Railway surcharge waiver"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/811-dream-different-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Credit Builders",
+      "Secured Card"
+    ]
+  },
+  {
+    "card_name": "Kotak UPI RuPay Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <100, Rs 100 for 100-500, Rs 500 for 501-5k, Rs 600 for 5001-10k, Rs 800 for 10001-25k, Rs 1000 for 25001-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": null,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": 0.0,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 3.0,
+      "monetary_value_per_point": 0.1,
+      "redemption_partners": [
+        "Mobile Recharge",
+        "Shopping",
+        "E-vouchers",
+        "Movies",
+        "Travel"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.003,
+      "offline_general": 0.003,
+      "dining": 0.003,
+      "fuel": 0.0,
+      "travel": 0.003,
+      "utilities": 0.003,
+      "groceries": 0.003,
+      "rent": 0.0,
+      "entertainment": 0.003,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent",
+      "Fuel",
+      "Railway",
+      "Wallet Loading",
+      "EMI",
+      "Education",
+      "Balance Transfer"
+    ],
+    "features": [
+      "Lifetime Free Card",
+      "Virtual Only Card",
+      "UPI Payments enabled",
+      "Reward points on UPI spends"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-upi-rupay-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "UPI Spends",
+      "Lifetime Free"
+    ]
+  },
+  {
+    "card_name": "Kotak Solitaire Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Super Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <=100, Rs 100 for 101-500, Rs 500 for 501-5k, Rs 600 for 5k-10k, Rs 800 for 10k-25k, Rs 1000 for 25k-50k, Rs 1200 >50k",
+      "cash_withdrawal_limit": 0.01,
+      "forex_markup": 0.0,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 833.33,
+        "threshold_text": "Transactions between \u20b9400-7,500"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Air Miles",
+      "points_per_100_spent": 3.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Etihad Airways",
+        "Qatar Airlines",
+        "British Airways",
+        "United Airlines",
+        "Cathay Pacific",
+        "Air France \u2013 KLM Flying Blue",
+        "Accor Live Limitless Loyalty programme",
+        "Marriott Bonvoy\u00ae",
+        "Air India"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.03,
+      "offline_general": 0.03,
+      "dining": 0.03,
+      "fuel": 0.0,
+      "travel": 0.1,
+      "utilities": 0.0,
+      "groceries": 0.03,
+      "rent": 0.0,
+      "entertainment": 0.03,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "Vouchers on Kotak Unbox",
+        "threshold": 0,
+        "boosted_rate": 0.05
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Travel",
+            "Hotels"
+          ],
+          "cap_amount": 100000.0,
+          "description": "Earnings on travel spends via Kotak Unbox is capped at 1,00,000 Air Miles per statement cycle."
+        },
+        {
+          "categories": [
+            "Vouchers"
+          ],
+          "cap_amount": 10000.0,
+          "description": "Accelerated 7 Air Miles on voucher purchase via Kotak Unbox is capped at 10,000 per calendar month."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": -1,
+        "program": "Kotak Bank Program"
+      },
+      "international": {
+        "visits_per_year": -1,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Rent",
+      "Wallet",
+      "Fuel",
+      "Utility",
+      "Telecom",
+      "Insurance",
+      "Education",
+      "Government",
+      "Digital Gaming",
+      "International spends",
+      "EMI",
+      "Cash Advance"
+    ],
+    "features": [
+      "Crafted in metal",
+      "4 complimentary lounge visits for guests per year (2 domestic and 2 international)",
+      "Flat 20% Off on Dining Bills twice a month (Max discount \u20b95,000 per transaction)",
+      "Zomato Gold Membership at \u20b91",
+      "Buy 1 Get 1 free on PVR movie tickets, up to \u20b91,500 off, twice a month",
+      "Kotak Solitaire Concierge services"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 750,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "International Spends",
+      "Luxury Lifestyle"
+    ]
+  },
+  {
+    "card_name": "NRI Royale Signature Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": null,
+      "forex_markup": null,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": 0.0,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [],
+    "features": [],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/nri/cards/credit-cards/nri-royale-signature-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": []
+  },
+  {
+    "card_name": "Metro Kotak Credit Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "NA",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": null,
+      "forex_markup": null,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": null,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": null,
+      "monetary_value_per_point": null,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": null,
+      "offline_general": null,
+      "dining": null,
+      "fuel": null,
+      "travel": null,
+      "utilities": null,
+      "groceries": null,
+      "rent": null,
+      "entertainment": null,
+      "welcome_bonus": null,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": null,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [],
+    "features": [],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/metro-kotak-credit-card.html",
+    "credit_card_image": "NA",
+    "best_for": []
+  },
+  {
+    "card_name": "Corporate Gold Card",
+    "bank_name": "Kotak Mahindra Bank",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <100, Rs 100 for 100-500, Rs 500 for 500.01-10k, Rs 700 >10k",
+      "cash_withdrawal_limit": 0.0,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 291.67,
+        "threshold_text": "Transactions between Rs 500 - Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Balance Transfer",
+      "EMI on Call",
+      "Merchant EMI",
+      "Add-on Card",
+      "Personal Loan facility"
+    ],
+    "features": [
+      "Consolidated monthly statement for expense management",
+      "Interest free period of up to 48 days",
+      "Free card replacement",
+      "Monitor spending patterns of employees",
+      "Real-time SMS and email alerts on transactions"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/corporate-gold-card.html",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Expense Management"
+    ]
   }
 ]
