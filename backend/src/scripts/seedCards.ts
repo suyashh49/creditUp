@@ -2,372 +2,53 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import CreditCard from '../models/CreditCard.model';
 import path from 'path';
+import fs from 'fs';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
-const sampleCards = [
-  {
-    card_name: 'SBI Cashback Credit Card',
-    bank_name: 'State Bank of India',
-    card_type: 'entry',
-    min_income: 25000,
-    min_credit_score: 650,
-    fees: {
-      joining: 999,
-      annual: 999,
-      waiver_spend: 200000
-    },
-    reward_matrix: {
-      online_general: 0.05,
-      offline_general: 0.01,
-      groceries: 0.01,
-      rent: 0.00,
-      utilities: 0.00,
-      fuel: 0.01,
-      dining: 0.01,
-      travel: 0.01,
-      entertainment: 0.01
-    },
-    features: [
-      '5% cashback on online spends (Amazon, Flipkart, etc.)',
-      '1% cashback on offline spends',
-      'Annual fee waiver on ₹2 lakh spend',
-      'Zero joining fee via referral'
-    ],
-    welcome_bonus: 500,
-    milestone_benefits: [],
-    apply_url: 'https://www.sbicard.com/en/personal/credit-cards/shopping/sbi-cashback-credit-card.page',
-    best_for: ['online_shopping', 'e-commerce'],
-    is_active: true
-  },
-  {
-    card_name: 'HDFC Millennia Credit Card',
-    bank_name: 'HDFC Bank',
-    card_type: 'entry',
-    min_income: 25000,
-    min_credit_score: 700,
-    fees: {
-      joining: 1000,
-      annual: 1000,
-      waiver_spend: 100000
-    },
-    reward_matrix: {
-      online_general: 0.05,
-      offline_general: 0.01,
-      groceries: 0.01,
-      rent: 0.00,
-      utilities: 0.00,
-      fuel: 0.01,
-      dining: 0.025,
-      travel: 0.025,
-      entertainment: 0.025
-    },
-    features: [
-      '5% CashPoints on Amazon, Flipkart, Swiggy, Zomato',
-      '2.5% CashPoints on PayTM, Uber',
-      '1% on other spends',
-      '₹1,000 worth vouchers'
-    ],
-    welcome_bonus: 1000,
-    milestone_benefits: [
-      {
-        spend_amount: 100000,
-        benefit_value: 1000,
-        description: '₹1,000 cashback on ₹1 lakh spend'
-      }
-    ],
-    apply_url: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card',
-    best_for: ['dining', 'travel', 'online_shopping'],
-    is_active: true
-  },
-  {
-    card_name: 'Axis Ace Credit Card',
-    bank_name: 'Axis Bank',
-    card_type: 'entry',
-    min_income: 20000,
-    min_credit_score: 650,
-    fees: {
-      joining: 499,
-      annual: 499,
-      waiver_spend: 200000
-    },
-    reward_matrix: {
-      online_general: 0.02,
-      offline_general: 0.005,
-      groceries: 0.02,
-      rent: 0.00,
-      utilities: 0.05,
-      fuel: 0.01,
-      dining: 0.02,
-      travel: 0.01,
-      entertainment: 0.02
-    },
-    features: [
-      '5% cashback on bill payments (electricity, mobile, etc.)',
-      '4% cashback on Swiggy, Zomato',
-      '2% cashback on online shopping',
-      'No cashback capping'
-    ],
-    welcome_bonus: 500,
-    milestone_benefits: [],
-    apply_url: 'https://www.axisbank.com/retail/cards/credit-card/axis-bank-ace-credit-card',
-    best_for: ['utilities', 'bill_payments', 'food_delivery'],
-    is_active: true
-  },
-  {
-    card_name: 'ICICI Amazon Pay Credit Card',
-    bank_name: 'ICICI Bank',
-    card_type: 'entry',
-    min_income: 20000,
-    min_credit_score: 700,
-    fees: {
-      joining: 0,
-      annual: 0,
-      waiver_spend: 0
-    },
-    reward_matrix: {
-      online_general: 0.01,
-      offline_general: 0.005,
-      groceries: 0.02,
-      rent: 0.00,
-      utilities: 0.01,
-      fuel: 0.01,
-      dining: 0.02,
-      travel: 0.02,
-      entertainment: 0.01
-    },
-    features: [
-      '5% cashback on Amazon for Prime members (2% for non-Prime)',
-      '2% cashback on dining, travel, and groceries',
-      '1% on other categories',
-      'Zero joining and annual fees'
-    ],
-    welcome_bonus: 0,
-    milestone_benefits: [],
-    apply_url: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    best_for: ['amazon_shopping', 'online_shopping'],
-    is_active: true
-  },
-  {
-    card_name: 'IndusInd Bank Platinum Aura Edge Credit Card',
-    bank_name: 'IndusInd Bank',
-    card_type: 'mid-tier',
-    min_income: 35000,
-    min_credit_score: 700,
-    fees: {
-      joining: 999,
-      annual: 999,
-      waiver_spend: 200000
-    },
-    reward_matrix: {
-      online_general: 0.015,
-      offline_general: 0.015,
-      groceries: 0.015,
-      rent: 0.00,
-      utilities: 0.015,
-      fuel: 0.025,
-      dining: 0.015,
-      travel: 0.015,
-      entertainment: 0.015
-    },
-    features: [
-      '2 reward points per ₹100 on all spends',
-      'Fuel surcharge waiver',
-      'Complimentary airport lounge access (4 times per year)',
-      'Zero foreign currency markup'
-    ],
-    welcome_bonus: 2000,
-    milestone_benefits: [
-      {
-        spend_amount: 150000,
-        benefit_value: 1500,
-        description: 'Bonus reward points on ₹1.5 lakh spend'
-      }
-    ],
-    apply_url: 'https://www.indusind.com/in/en/personal/cards/credit-card/platinum-aura-edge-credit-card.html',
-    best_for: ['fuel', 'all_rounder', 'travel'],
-    is_active: true
-  },
-  {
-    card_name: 'Standard Chartered Smart Credit Card',
-    bank_name: 'Standard Chartered',
-    card_type: 'entry',
-    min_income: 25000,
-    min_credit_score: 650,
-    fees: {
-      joining: 0,
-      annual: 999,
-      waiver_spend: 90000
-    },
-    reward_matrix: {
-      online_general: 0.04,
-      offline_general: 0.01,
-      groceries: 0.04,
-      rent: 0.00,
-      utilities: 0.01,
-      fuel: 0.01,
-      dining: 0.04,
-      travel: 0.04,
-      entertainment: 0.04
-    },
-    features: [
-      '5X rewards on top 2 spending categories',
-      '1X rewards on other categories',
-      'Flexible reward redemption',
-      'Low annual fee waiver threshold'
-    ],
-    welcome_bonus: 1000,
-    milestone_benefits: [],
-    apply_url: 'https://www.sc.com/in/credit-cards/smart-credit-card/',
-    best_for: ['flexible_rewards', 'dining', 'entertainment'],
-    is_active: true
-  },
-  {
-    card_name: 'HDFC MoneyBack+ Credit Card',
-    bank_name: 'HDFC Bank',
-    card_type: 'entry',
-    min_income: 20000,
-    min_credit_score: 650,
-    fees: {
-      joining: 500,
-      annual: 500,
-      waiver_spend: 50000
-    },
-    reward_matrix: {
-      online_general: 0.02,
-      offline_general: 0.01,
-      groceries: 0.02,
-      rent: 0.00,
-      utilities: 0.02,
-      fuel: 0.01,
-      dining: 0.02,
-      travel: 0.02,
-      entertainment: 0.02
-    },
-    features: [
-      '2 reward points per ₹150 spent',
-      'Low income requirement',
-      'Easy fee waiver on ₹50k spend',
-      'Good for beginners'
-    ],
-    welcome_bonus: 500,
-    milestone_benefits: [],
-    apply_url: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/moneyback-plus-credit-card',
-    best_for: ['first_card', 'low_income'],
-    is_active: true
-  },
-  {
-    card_name: 'Kotak Mahindra League Platinum Credit Card',
-    bank_name: 'Kotak Mahindra Bank',
-    card_type: 'entry',
-    min_income: 25000,
-    min_credit_score: 700,
-    fees: {
-      joining: 0,
-      annual: 500,
-      waiver_spend: 100000
-    },
-    reward_matrix: {
-      online_general: 0.015,
-      offline_general: 0.01,
-      groceries: 0.015,
-      rent: 0.00,
-      utilities: 0.015,
-      fuel: 0.02,
-      dining: 0.015,
-      travel: 0.015,
-      entertainment: 0.015
-    },
-    features: [
-      'Fuel surcharge waiver up to ₹250 per month',
-      '1% value back on all transactions',
-      'Zero liability on lost card',
-      'Complimentary lounge access'
-    ],
-    welcome_bonus: 500,
-    milestone_benefits: [],
-    apply_url: 'https://www.kotak.com/en/personal-banking/cards/credit-cards/league-platinum-credit-card.html',
-    best_for: ['fuel', 'general_purpose'],
-    is_active: true
-  },
-  {
-    card_name: 'YES Bank Prosperity Rewards Plus Credit Card',
-    bank_name: 'YES Bank',
-    card_type: 'entry',
-    min_income: 25000,
-    min_credit_score: 700,
-    fees: {
-      joining: 499,
-      annual: 499,
-      waiver_spend: 100000
-    },
-    reward_matrix: {
-      online_general: 0.02,
-      offline_general: 0.015,
-      groceries: 0.02,
-      rent: 0.00,
-      utilities: 0.02,
-      fuel: 0.025,
-      dining: 0.03,
-      travel: 0.02,
-      entertainment: 0.02
-    },
-    features: [
-      '6 reward points per ₹200 on dining',
-      '4 reward points per ₹200 on groceries',
-      'Fuel surcharge waiver',
-      'BookMyShow vouchers'
-    ],
-    welcome_bonus: 2000,
-    milestone_benefits: [],
-    apply_url: 'https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards',
-    best_for: ['dining', 'groceries'],
-    is_active: true
-  },
-  {
-    card_name: 'AU Bank LIT Credit Card',
-    bank_name: 'AU Small Finance Bank',
-    card_type: 'entry',
-    min_income: 25000,
-    min_credit_score: 650,
-    fees: {
-      joining: 499,
-      annual: 499,
-      waiver_spend: 200000
-    },
-    reward_matrix: {
-      online_general: 0.015,
-      offline_general: 0.015,
-      groceries: 0.015,
-      rent: 0.00,
-      utilities: 0.015,
-      fuel: 0.015,
-      dining: 0.015,
-      travel: 0.015,
-      entertainment: 0.015
-    },
-    features: [
-      '1 cashpoint = ₹1 on all spends',
-      'Simple and straightforward rewards',
-      'No category restrictions',
-      'Easy redemption'
-    ],
-    welcome_bonus: 1000,
-    milestone_benefits: [],
-    apply_url: 'https://www.aubank.in/credit-card/lit-credit-card',
-    best_for: ['simple_rewards', 'all_rounder'],
-    is_active: true
-  }
-];
+/**
+ * Seed credit cards from JSON file
+ * 
+ * Usage: 
+ *   npx ts-node src/scripts/seedCards.ts                    # Uses default sample data
+ *   npx ts-node src/scripts/seedCards.ts --file <path>      # Uses JSON file
+ * 
+ * Example:
+ *   npx ts-node src/scripts/seedCards.ts --file "../Cards Scraped Data/credit_cards.txt"
+ */
 
 const seedDatabase = async () => {
   try {
     const mongoUri = process.env.MONGODB_URI;
-    
+
     if (!mongoUri) {
-      throw new Error('MONGODB_URI is not defined');
+      throw new Error('MONGODB_URI is not defined in .env file');
     }
 
+    // Parse command line arguments
+    const args = process.argv.slice(2);
+    const fileIndex = args.indexOf('--file');
+    let cardsData: any[] = [];
+
+    if (fileIndex !== -1 && args[fileIndex + 1]) {
+      // Load from file
+      const filePath = path.resolve(process.cwd(), args[fileIndex + 1]);
+      console.log(`📂 Loading cards from: ${filePath}`);
+
+      if (!fs.existsSync(filePath)) {
+        throw new Error(`File not found: ${filePath}`);
+      }
+
+      const fileContent = fs.readFileSync(filePath, 'utf-8');
+      cardsData = JSON.parse(fileContent);
+      console.log(`📊 Found ${cardsData.length} cards in file`);
+    } else {
+      // Use sample data for testing
+      console.log('📊 Using sample data (no --file argument provided)');
+      cardsData = getSampleCards();
+    }
+
+    // Connect to MongoDB
     await mongoose.connect(mongoUri);
     console.log('✅ Connected to MongoDB');
 
@@ -375,17 +56,96 @@ const seedDatabase = async () => {
     await CreditCard.deleteMany({});
     console.log('🗑️  Cleared existing cards');
 
-    // Insert sample cards
-    await CreditCard.insertMany(sampleCards);
-    console.log(`✅ Inserted ${sampleCards.length} credit cards`);
+    // Insert cards directly without validation
+    await CreditCard.insertMany(cardsData);
+    console.log(`✅ Inserted ${cardsData.length} credit cards`);
 
-    console.log('\n📊 Seeding complete!');
+    // Show summary by bank
+    const bankSummary = cardsData.reduce((acc: any, card: any) => {
+      acc[card.bank_name] = (acc[card.bank_name] || 0) + 1;
+      return acc;
+    }, {});
+
+    console.log('\n📊 Cards by Bank:');
+    Object.entries(bankSummary)
+      .sort((a: any, b: any) => b[1] - a[1])
+      .forEach(([bank, count]) => {
+        console.log(`   ${bank}: ${count}`);
+      });
+
+    console.log('\n✅ Seeding complete!');
     process.exit(0);
   } catch (error) {
     console.error('❌ Seeding error:', error);
     process.exit(1);
   }
 };
+
+// Sample cards for testing (new schema format)
+function getSampleCards() {
+  return [
+    {
+      card_name: 'Sample Test Card',
+      bank_name: 'Test Bank',
+      network: 'Visa',
+      card_type: 'Entry',
+      is_active: true,
+      fees: {
+        joining: 500,
+        annual: 500,
+        waiver_spend: 100000,
+        late_payment_summary: 'Rs 100 for <500, Rs 500 for 500-5k',
+        cash_withdrawal_limit: 0.025,
+        forex_markup: 0.035,
+        fuel_surcharge_waiver: {
+          enabled: true,
+          max_waiver_per_month: 250,
+          threshold_text: 'Transactions between Rs 400-5000'
+        }
+      },
+      reward_conversion: {
+        points_name: 'Reward Points',
+        points_per_100_spent: 2,
+        monetary_value_per_point: 0.25,
+        redemption_partners: ['Amazon', 'Flipkart']
+      },
+      reward_matrix: {
+        online_general: 0.01,
+        offline_general: 0.005,
+        dining: 0.02,
+        fuel: 0.01,
+        travel: 0.02,
+        utilities: 0.01,
+        groceries: 0.01,
+        rent: 0,
+        entertainment: 0.02,
+        welcome_bonus: 500,
+        accelerated_spend: null
+      },
+      reward_caps: {
+        overall_monthly_cap: -1,
+        category_caps: {},
+        shared_capping_rules: []
+      },
+      lounge_access: {
+        domestic: { visits_per_year: 4, program: 'Visa' },
+        international: { visits_per_year: 0, program: 'NA' }
+      },
+      insurance_benefits: {
+        air_accident_cover: 'NA',
+        travel_medical_cover: 'NA',
+        lost_card_liability: 'NA'
+      },
+      exclusions: ['Rent', 'Wallet Load'],
+      features: ['5% cashback on online spends', '1% on offline'],
+      min_income: '25000',
+      min_credit_score: 650,
+      apply_url: 'https://example.com/apply',
+      credit_card_image: 'NA',
+      best_for: ['Online Shopping', 'Dining']
+    }
+  ];
+}
 
 seedDatabase();
 

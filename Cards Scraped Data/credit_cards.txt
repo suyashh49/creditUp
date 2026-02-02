@@ -1592,72 +1592,6 @@
     "best_for": []
   },
   {
-    "card_name": "Metro Kotak Credit Card",
-    "bank_name": "Kotak Mahindra Bank",
-    "network": "NA",
-    "card_type": "NA",
-    "is_active": true,
-    "fees": {
-      "joining": 0,
-      "annual": 0,
-      "waiver_spend": 0,
-      "late_payment_summary": "NA",
-      "cash_withdrawal_limit": null,
-      "forex_markup": null,
-      "fuel_surcharge_waiver": {
-        "enabled": false,
-        "max_waiver_per_month": null,
-        "threshold_text": "NA"
-      }
-    },
-    "reward_conversion": {
-      "points_name": "NA",
-      "points_per_100_spent": null,
-      "monetary_value_per_point": null,
-      "redemption_partners": []
-    },
-    "reward_matrix": {
-      "online_general": null,
-      "offline_general": null,
-      "dining": null,
-      "fuel": null,
-      "travel": null,
-      "utilities": null,
-      "groceries": null,
-      "rent": null,
-      "entertainment": null,
-      "welcome_bonus": null,
-      "accelerated_spend": null
-    },
-    "reward_caps": {
-      "overall_monthly_cap": null,
-      "category_caps": {},
-      "shared_capping_rules": []
-    },
-    "lounge_access": {
-      "domestic": {
-        "visits_per_year": 0,
-        "program": "NA"
-      },
-      "international": {
-        "visits_per_year": 0,
-        "program": "NA"
-      }
-    },
-    "insurance_benefits": {
-      "air_accident_cover": "NA",
-      "travel_medical_cover": "NA",
-      "lost_card_liability": "NA"
-    },
-    "exclusions": [],
-    "features": [],
-    "min_income": "NA",
-    "min_credit_score": null,
-    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/metro-kotak-credit-card.html",
-    "credit_card_image": "NA",
-    "best_for": []
-  },
-  {
     "card_name": "Corporate Gold Card",
     "bank_name": "Kotak Mahindra Bank",
     "network": "Visa",
@@ -1735,6 +1669,6446 @@
     "credit_card_image": "NA",
     "best_for": [
       "Corporate Expense Management"
+    ]
+  },
+  {
+    "card_name": "AURUM",
+    "bank_name": "SBI Card",
+    "network": "Visa, Mastercard",
+    "card_type": "Super Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 9999,
+      "annual": 9999,
+      "waiver_spend": 0,
+      "late_payment_summary": "NA",
+      "cash_withdrawal_limit": null,
+      "forex_markup": 0.0199,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Transactions between Rs 500 - Rs 4,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "AURUM Reward Points (ARP)",
+      "points_per_100_spent": 4.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.01,
+      "offline_general": 0.01,
+      "dining": 0.01,
+      "fuel": 0.0,
+      "travel": 0.01,
+      "utilities": 0.01,
+      "groceries": 0.01,
+      "rent": 0.01,
+      "entertainment": 0.01,
+      "welcome_bonus": 10000.0,
+      "accelerated_spend": {}
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 16,
+        "program": "Visa/Mastercard"
+      },
+      "international": {
+        "visits_per_year": -1,
+        "program": "DreamFolks"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "3.50 Crore",
+      "travel_medical_cover": "1 Lakh for flight delay and loss of baggage",
+      "lost_card_liability": "10 Lakhs"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Complimentary 1-year Club Marriott Membership",
+      "Complimentary 1-year digital subscriptions to The Wall Street Journal and Mint",
+      "Complimentary 1-year membership to Inflection Point Venture (IPV)",
+      "16 complimentary golf rounds and 12 lessons per year",
+      "4 free movie tickets worth Rs 1,000 monthly on BookMyShow",
+      "One complimentary Spa access at select airports quarterly",
+      "Milestone voucher of Rs 1,500 on monthly spends of Rs 1 Lakh",
+      "Annual spend milestone vouchers up to Rs 20,000",
+      "AURUM Secretarial Access",
+      "Two complimentary flight cancellation refunds per year"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.aurumcreditcard.com/",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Luxury Lifestyle",
+      "Travel",
+      "Golf"
+    ]
+  },
+  {
+    "card_name": "SBI Card ELITE",
+    "bank_name": "SBI Card",
+    "network": "Visa/Mastercard/American Express",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 4999,
+      "annual": 4999,
+      "waiver_spend": 1000000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.0199,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Yatra",
+        "Hush Puppies/Bata",
+        "Pantaloons",
+        "Aditya Birla Fashion",
+        "Shoppers Stop"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.025,
+      "rent": 0.0,
+      "entertainment": 0.005,
+      "welcome_bonus": 5000.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/Mastercard/American Express"
+      },
+      "international": {
+        "visits_per_year": 6,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "1 Crore (to be discontinued)",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Free Movie Tickets worth Rs. 6,000 every year (Max discount Rs. 250/ticket for 2 tickets per month)",
+      "Earn up to 50,000 Bonus Reward Points annually (10k points on 3L & 4L spends, 15k points on 5L & 8L spends)",
+      "Complimentary Club ITC Silver Tier Membership",
+      "Exclusive Concierge Service"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "Lifestyle",
+      "Dining"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Rs. 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for online utility bill payments via BillDesk",
+      "Consolidated payment option for bills",
+      "Visa Intellilink for spend analysis and management",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Card PULSE",
+    "bank_name": "SBI Card",
+    "network": "Visa/Mastercard",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": 200000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Rewards Catalogue"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.005,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.005,
+      "rent": 0.005,
+      "entertainment": 0.025,
+      "welcome_bonus": 7999.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/Mastercard"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakhs",
+      "travel_medical_cover": "Travel insurance covers loss/delay of baggage, loss of travel documents, and flight delays.",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [],
+    "features": [
+      "Noise ColorFit Pulse 4 Pro Smart Watch worth Rs. 7,999 as welcome gift",
+      "1 year complimentary FITPASS PRO Membership on joining and renewal",
+      "1 year complimentary Netmeds First Membership on joining and renewal",
+      "Renewal fee waiver on annual spends of Rs. 2 Lakhs",
+      "Rs. 1500 E-Voucher on achieving annual spends of Rs. 4 Lakhs",
+      "1% Fuel Surcharge waiver up to Rs. 250 per month"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-pulse.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Health & Wellness",
+      "Lifestyle"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "Spend Analysis with Visa Intellilink",
+      "Chip and Pin security",
+      "Online access via BillDesk BillPay"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "CASHBACK SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 999,
+      "annual": 999,
+      "waiver_spend": 200000,
+      "late_payment_summary": "Nil for <Rs 500, Rs 400 for Rs 501-1k, Rs 750 for Rs 1k-10k, Rs 950 for Rs 10k-25k, Rs 1100 for Rs 25k-50k, Rs 1300 for >Rs 50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Cashback",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.05,
+      "offline_general": 0.01,
+      "dining": 0.01,
+      "fuel": 0.0,
+      "travel": 0.01,
+      "utilities": 0.0,
+      "groceries": 0.01,
+      "rent": 0.0,
+      "entertainment": 0.01,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {}
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "online_general"
+          ],
+          "cap_amount": 5000.0,
+          "description": "Maximum cashback of Rs. 5000 per billing cycle on 5% online spends."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Merchant EMI",
+      "Flexipay EMI",
+      "Utility",
+      "Insurance",
+      "Fuel",
+      "Rent",
+      "Wallet",
+      "School & Educational Services",
+      "Jewelry",
+      "Railways"
+    ],
+    "features": [
+      "1% Fuel Surcharge Waiver",
+      "Renewal fee waiver on annual spends of Rs. 2,00,000",
+      "Contactless Payments",
+      "Cashback auto-credited to account"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Online Shopping"
+    ]
+  },
+  {
+    "card_name": "SimplyCLICK SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Apollo 24x7",
+        "BookMyShow",
+        "Cleartrip",
+        "Dominos",
+        "IGP",
+        "Myntra",
+        "Netmeds",
+        "Yatra",
+        "GyFTR"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0125,
+      "offline_general": 0.0025,
+      "dining": 0.0025,
+      "fuel": 0.0,
+      "travel": 0.025,
+      "utilities": 0.0025,
+      "groceries": 0.0025,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": -1.0,
+        "grocery": -1.0,
+        "utilities": -1.0
+      },
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Online General"
+          ],
+          "cap_amount": 2500.0,
+          "description": "5X Reward Points on all non-partner online spends are capped at 10,000 Reward Points per calendar month (equivalent to Rs 2500)."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "e-Wallet loading (MCC 6540, 6541)",
+      "Cash Advance",
+      "Balance Transfer",
+      "Encash",
+      "Flexipay",
+      "Offline Fuel (MCC 5172, 5541, 5983, 5542)",
+      "Rent Payment (MCC 6513)",
+      "Government Related (MCC 9399, 9311)",
+      "Digital Gaming (MCC 5816, 7993, 7994)"
+    ],
+    "features": [
+      "Milestone Benefit: e-Vouchers worth Rs. 2,000 each on annual online spends of 1 Lakh and 2 Lakh.",
+      "10X Reward Points on partner spends (Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Yatra)",
+      "5X Reward Points on all other online spends",
+      "Contactless Technology"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Online Shopping",
+      "E-commerce"
+    ]
+  },
+  {
+    "card_name": "SimplySAVE SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact an amount between Rs. 500 to Rs. 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Gift Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00167,
+      "offline_general": 0.00167,
+      "dining": 0.0167,
+      "fuel": 0.0,
+      "travel": 0.00167,
+      "utilities": 0.00167,
+      "groceries": 0.0167,
+      "rent": 0.0,
+      "entertainment": 0.0167,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent",
+      "Wallet Loads"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Utility Bill Pay Facility",
+      "Flexipay EMI Conversion",
+      "Balance Transfer on EMI"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Offline Shopping",
+      "Dining"
+    ]
+  },
+  {
+    "card_name": "SimplyCLICK Advantage SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Amazon",
+        "Cleartrip",
+        "Yatra"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0125,
+      "offline_general": 0.0025,
+      "dining": 0.0025,
+      "fuel": 0.0,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0025,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "Online Partner Spends (Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Yatra)",
+        "threshold": 1,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": -1.0,
+        "grocery": -1.0,
+        "utilities": -1.0
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Wallet Loads",
+      "Rent"
+    ],
+    "features": [
+      "e-Voucher worth Rs 2,000 on annual online spends of Rs 1,00,000.",
+      "Additional e-Voucher worth Rs 2,000 on annual online spends of Rs 2,00,000.",
+      "Contactless transactions enabled."
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-advantage-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Online Shopping",
+      "E-commerce"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Specifically designed for utility bill payments via BillDesk",
+      "Consolidated Payment Option for billers",
+      "Chip and Pin security",
+      "Spend analysis through Visa Intellilink"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Rs 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for Utility Bill Payments via BillDesk",
+      "Consolidated Payment Option for multiple bills",
+      "Chip and Pin security",
+      "Spend analysis through Visa Intellilink"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": null,
+        "boosted_rate": null
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Dedicated platform for corporate utility bill payments (BillDesk BillPay)",
+      "Consolidated payment option for bills",
+      "Spend analysis through Visa Intellilink",
+      "Chip and Pin enabled security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "No joining or annual fees",
+      "Consolidated payment option for utility bills",
+      "Flexible bill payments via BillDesk BillPay portal",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporates",
+      "Consolidated Payment Option",
+      "Chip and Pin Security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated bill payment through BillDesk",
+      "Single consolidated payment for bills towards a particular biller",
+      "Visa Intellilink Spend Management for expense analysis",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Bill Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "KrisFlyer SBI Card Apex",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Super Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 9999,
+      "annual": 9999,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "KrisFlyer miles",
+      "points_per_100_spent": 3.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Singapore Airlines"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.03,
+      "offline_general": 0.03,
+      "dining": 0.03,
+      "fuel": 0.0,
+      "travel": 0.05,
+      "utilities": 0.0,
+      "groceries": 0.03,
+      "rent": 0.0,
+      "entertainment": 0.03,
+      "welcome_bonus": 10000.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/Mastercard"
+      },
+      "international": {
+        "visits_per_year": 8,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "3.5 Crore",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "10 Lakh"
+    },
+    "exclusions": [
+      "Property Rental",
+      "Fuel",
+      "Wallet Upload",
+      "Utility Bills",
+      "Government transactions",
+      "Cash withdrawals",
+      "Balance Transfers",
+      "Flexipay",
+      "Encash"
+    ],
+    "features": [
+      "10,000 bonus KrisFlyer miles on annual spends of Rs. 5 Lakhs",
+      "Tier upgrade to KrisFlyer Elite Gold on spends of Rs. 7.5 lakhs on Singapore Airlines",
+      "3,000 bonus KrisFlyer miles on cumulative spend of Rs. 10 lakhs",
+      "Baggage loss/delay cover of Rs. 1 lac"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/krisflyer-sbi-card-apex.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "International Travel",
+      "Frequent Flyers"
+    ]
+  },
+  {
+    "card_name": "KrisFlyer SBI Card",
+    "bank_name": "SBI Card",
+    "network": "NA",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "on fuel transaction amount ranging from Rs. 500 to Rs. 4,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "KrisFlyer miles",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Singapore Airlines"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.01,
+      "offline_general": 0.01,
+      "dining": 0.01,
+      "fuel": 0.0,
+      "travel": 0.025,
+      "utilities": 0.0,
+      "groceries": 0.01,
+      "rent": 0.0,
+      "entertainment": 0.01,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": {
+        "category": "Singapore Airlines Group Spends & International Spends",
+        "threshold": 0,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 4,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "1 Crore",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Property Rental",
+      "Fuel",
+      "Wallet Upload",
+      "Cash Withdrawals",
+      "Balance Transfers",
+      "Flexipay",
+      "Encash",
+      "Utility Bills",
+      "Govt Transactions"
+    ],
+    "features": [
+      "Milestone Benefit: Additional 3,000 KrisFlyer miles on Annual Spends of Rs. 3 Lacs",
+      "Tier upgrade to KrisFlyer Elite Silver membership on Spends of Rs. 2.5 lacs on Singapore Airlines",
+      "Contactless Payments"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/krisflyer-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "International Travel",
+      "Airline Miles"
+    ]
+  },
+  {
+    "card_name": "Air India SBI Signature Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 4999,
+      "annual": 4999,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 4.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Air India",
+        "Statement Credit"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.04,
+      "offline_general": 0.04,
+      "dining": 0.04,
+      "fuel": 0.0,
+      "travel": 0.1,
+      "utilities": 0.04,
+      "groceries": 0.04,
+      "rent": 0.04,
+      "entertainment": 0.04,
+      "welcome_bonus": 20000.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Anniversary gift of 5,000 Reward points every year",
+      "Milestone bonus up to 1,00,000 Reward Points annually (20k on 5L, 30k on 10L, 50k on 20L spends)",
+      "Complimentary Air India Maharaja Club membership",
+      "Complimentary Priority Pass membership (visits are chargeable at $27 per visit)"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-signature-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Air India Travel",
+      "Frequent Flyers"
+    ]
+  },
+  {
+    "card_name": "Air India SBI Platinum Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Air India Maharaja Club"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.02,
+      "offline_general": 0.02,
+      "dining": 0.02,
+      "fuel": 0.0,
+      "travel": 0.05,
+      "utilities": 0.02,
+      "groceries": 0.02,
+      "rent": 0.0,
+      "entertainment": 0.02,
+      "welcome_bonus": 5000.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": null,
+        "boosted_rate": null
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Welcome gift of 5,000 Reward points",
+      "Anniversary gift of 2,000 Reward points",
+      "Bonus of up to 15,000 Reward Points on annual spends",
+      "Complimentary membership to the Air India Maharaja Club"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-platinum-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "Air India Flyers"
+    ]
+  },
+  {
+    "card_name": "Club Vistara SBI Card PRIME",
+    "bank_name": "SBI Card",
+    "network": "Visa/Mastercard",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil for outstanding < Rs 500; Rs 400 for Rs 500-1k; Rs 750 for Rs 1k-10k; Rs 950 for Rs 10k-25k; Rs 1100 for Rs 25k-50k; Rs 1300 for > Rs 50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": 0.0,
+        "threshold_text": "NA"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "CV Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": -1.0,
+      "redemption_partners": [
+        "Air Vistara",
+        "Partner Airlines"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": -1.0,
+      "offline_general": -1.0,
+      "dining": -1.0,
+      "fuel": -1.0,
+      "travel": -1.0,
+      "utilities": -1.0,
+      "groceries": -1.0,
+      "rent": -1.0,
+      "entertainment": -1.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/Mastercard"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [],
+    "features": [
+      "Milestone benefit of 1 Premium Economy Ticket on annual spends of Rs. 1.5 Lakh, Rs. 3 Lakh, Rs. 4.5 Lakh and Rs. 8 Lakh each.",
+      "Get 1 Hotel E-Voucher from Yatra worth Rs. 10,000 on reaching annual spends of Rs. 8 lakhs.",
+      "Up to 6 flight cancellations cover per year, each limited to Rs. 3,500.",
+      "Complimentary Priority Pass Membership worth $99.",
+      "Note: Ticket-based Renewal and Milestone benefits will be discontinued for cards due for renewal after 01 April 2025."
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/club-vistara-sbi-card-prime.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "Vistara Loyalists"
+    ]
+  },
+  {
+    "card_name": "Club Vistara SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa/Mastercard",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": null,
+      "late_payment_summary": "Nil for 0-500, Rs 400 for 501-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 for >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": false,
+        "max_waiver_per_month": null,
+        "threshold_text": null
+      }
+    },
+    "reward_conversion": {
+      "points_name": "CV Points",
+      "points_per_100_spent": 1.5,
+      "monetary_value_per_point": null,
+      "redemption_partners": [
+        "Air Vistara",
+        "Partner Airlines"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": null,
+      "offline_general": null,
+      "dining": null,
+      "fuel": null,
+      "travel": null,
+      "utilities": null,
+      "groceries": null,
+      "rent": null,
+      "entertainment": null,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 4,
+        "program": "Visa/Mastercard"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [],
+    "features": [
+      "Milestone Benefit: 1 Economy Ticket on spends of Rs. 1.25 Lakhs, Rs. 2.5 Lakhs and Rs. 5 Lakhs annually (Discontinued for renewals after 01 April 2025)",
+      "Milestone Benefit: 1 Yatra Hotel E-Voucher worth Rs. 5000 on annual spends of Rs. 5 lakhs",
+      "Comprehensive Travel Insurance including flight cancellation cover up to Rs. 3,500 (4 times a year), and coverage for baggage loss/delay.",
+      "Complimentary Priority Pass Membership for 24 months (lounge visits are chargeable)"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/club-vistara-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Vistara Flyers",
+      "Travel Rewards"
+    ]
+  },
+  {
+    "card_name": "Etihad Guest SBI Premier Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 4999,
+      "annual": 4999,
+      "waiver_spend": 500000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Etihad Guest Miles",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.5,
+      "redemption_partners": [
+        "Etihad Airways",
+        "Hotels",
+        "Car Rentals",
+        "etihadguest.com products"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.01,
+      "offline_general": 0.01,
+      "dining": 0.01,
+      "fuel": 0.0,
+      "travel": 0.06,
+      "utilities": 0.01,
+      "groceries": 0.01,
+      "rent": 0.01,
+      "entertainment": 0.01,
+      "welcome_bonus": 2500.0,
+      "accelerated_spend": {
+        "category": "Etihad.com",
+        "threshold": 0,
+        "boosted_rate": 0.06
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakh",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Complimentary Etihad Guest Gold tier status post first card transaction",
+      "1,500 Etihad Guest miles on achieving spends of Rs. 150,000 in a calendar quarter",
+      "1 companion voucher on achieving annual spends of Rs. 8,00,000",
+      "Complimentary Lost baggage allowance of up to USD 1000",
+      "Contactless transactions"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/etihad-guest-sbi-premier-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "International Travel",
+      "Airline Miles"
+    ]
+  },
+  {
+    "card_name": "Etihad Guest SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Etihad Guest Miles",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "Etihad Airways",
+        "Hotels",
+        "Car Rentals",
+        "etihadguest.com products"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.01,
+      "offline_general": 0.01,
+      "dining": 0.01,
+      "fuel": 0.0,
+      "travel": 0.03,
+      "utilities": 0.01,
+      "groceries": 0.01,
+      "rent": 0.0,
+      "entertainment": 0.01,
+      "welcome_bonus": 2500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "Rs. 50 lakh",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Rs. 1 lakh"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Complimentary Etihad Guest Silver tier status after the first transaction",
+      "Earn 5,000 Etihad Guest miles on annual spends of Rs 5 lakhs",
+      "Receive 1 companion voucher on achieving spends of Rs 10 lakhs",
+      "1 Free Wifi voucher on your first Etihad Airways booking",
+      "Complimentary Lost baggage allowance of up to USD 1000"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/etihad-guest-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel",
+      "Airline Co-brand"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": null,
+        "boosted_rate": null
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "BillDesk BillPay Corporate access",
+      "Chip and Pin security",
+      "Spend Analysis via Visa Intellilink"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "IRCTC SBI Platinum Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 500,
+      "annual": 500,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.8,
+      "monetary_value_per_point": 1.0,
+      "redemption_partners": [
+        "IRCTC"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.008,
+      "offline_general": 0.008,
+      "dining": 0.008,
+      "fuel": 0.0,
+      "travel": 0.1,
+      "utilities": 0.008,
+      "groceries": 0.008,
+      "rent": 0.0,
+      "entertainment": 0.008,
+      "welcome_bonus": 350.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": -1,
+        "boosted_rate": -1.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 4,
+        "program": "Railway Lounge Program"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Cash Withdrawals",
+      "Voucher Transactions",
+      "3E and SL Class train tickets"
+    ],
+    "features": [
+      "1% transaction charge waiver on irctc.co.in",
+      "Contactless Payments",
+      "Flexipay for converting transactions to EMIs",
+      "Easy Bill Pay Facility"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/irctc-sbi-platinum-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Train Travel",
+      "IRCTC Bookings"
+    ]
+  },
+  {
+    "card_name": "Yatra SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Mastercard",
+    "card_type": "Entry",
+    "is_active": false,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Yatra.com Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.015,
+      "fuel": 0.0,
+      "travel": 0.015,
+      "utilities": 0.0025,
+      "groceries": 0.015,
+      "rent": 0.0025,
+      "entertainment": 0.015,
+      "welcome_bonus": 8250.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Departmental Stores",
+            "Groceries",
+            "Dining",
+            "Entertainment"
+          ],
+          "cap_amount": 1250.0,
+          "description": "Maximum 5000 Reward Points per month on combined spends across Departmental Stores, Grocery, Dining, Movies, and Entertainment."
+        },
+        {
+          "categories": [
+            "International"
+          ],
+          "cap_amount": 1250.0,
+          "description": "Maximum 5000 Reward Points per month on International spends."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakh",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Covered as per T&C"
+    },
+    "exclusions": [
+      "Cash Withdrawal",
+      "Fuel (MCC 5712, 5541, 5983, 5542)"
+    ],
+    "features": [
+      "Card issuance is discontinued w.e.f 28th March 2025.",
+      "Rs. 1,000 off on domestic flight bookings on Yatra (Min. trxn Rs. 5,000).",
+      "Rs. 4,000 off on international flight bookings on Yatra (Min. trxn Rs. 40,000).",
+      "20% off on domestic hotels on Yatra (Min. trxn Rs. 3,000, Max discount Rs. 2,000).",
+      "Milestone benefit of Rs. 500 Yatra voucher on every Rs. 30,000 spent.",
+      "Balance Transfer on EMI facility available."
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/yatra-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Travel on Yatra.com",
+      "Reward Points on Select Categories"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": null,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for online Utility bill payments via BillDesk",
+      "Consolidated Payment Option for corporate billing",
+      "Spend Analysis with Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": -1,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": null,
+      "monetary_value_per_point": null,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": null,
+      "offline_general": null,
+      "dining": null,
+      "fuel": 0.0,
+      "travel": null,
+      "utilities": null,
+      "groceries": null,
+      "rent": null,
+      "entertainment": null,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporates",
+      "Consolidated Payment Option for utility bills",
+      "Spend Analysis with Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Bill Payments",
+      "Utility Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 0.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 lakh"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "Designed for Corporate Utility bill payments via BillDesk",
+      "Visa Intellilink Spend Management for expense analysis",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Payments"
+    ]
+  },
+  {
+    "card_name": "BPCL SBI Card OCTANE",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": 200000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transactions up to Rs 4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "BPCL",
+        "Shop & Smile Catalogue"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.025,
+      "fuel": 0.0625,
+      "travel": 0.0025,
+      "utilities": 0.0625,
+      "groceries": 0.025,
+      "rent": 0.0025,
+      "entertainment": 0.025,
+      "welcome_bonus": 1500.0,
+      "accelerated_spend": {
+        "category": "Annual Spends",
+        "threshold": 300000,
+        "boosted_rate": 0.00667
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "fuel": 625.0,
+        "utilities": 125.0,
+        "dining": null,
+        "grocery": null
+      },
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Dining",
+            "Groceries",
+            "Entertainment",
+            "Departmental Stores"
+          ],
+          "cap_amount": 1875.0,
+          "description": "Maximum 7500 Reward Points per month combined on Dining, Departmental Stores, Grocery & Movies."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 4,
+        "program": "Visa"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Mobile wallet upload",
+      "Non BPCL fuel spends"
+    ],
+    "features": [
+      "Annual fee waiver on spends of Rs 2 Lakh",
+      "Instant redemption of reward points at BPCL pumps",
+      "Contactless transactions"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/bpcl-sbi-card-octane.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Fuel",
+      "Dining",
+      "Groceries"
+    ]
+  },
+  {
+    "card_name": "BPCL SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 50000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Upto Rs. 4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "BPCL Outlets",
+        "Shop n Smile Catalogue"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.0125,
+      "fuel": 0.0325,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0125,
+      "rent": 0.0,
+      "entertainment": 0.0125,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Fuel"
+          ],
+          "cap_amount": 325.0,
+          "description": "Maximum 1300 Reward Points per billing cycle on fuel purchases at BPCL petrol pumps"
+        },
+        {
+          "categories": [
+            "Dining",
+            "Groceries",
+            "Entertainment",
+            "Departmental Stores"
+          ],
+          "cap_amount": 1250.0,
+          "description": "Maximum 5000 Reward Points per month combined on Dining, Departmental stores, Grocery & Movies"
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Mobile Wallet Upload",
+      "Non-BPCL Fuel Spends",
+      "Rent Payments"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Utility Bill Payment facility",
+      "Balance Transfer on EMI",
+      "Flexipay",
+      "Add-on Cards"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/travel/bpcl-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Fuel",
+      "Value Back"
+    ]
+  },
+  {
+    "card_name": "Reliance SBI Card PRIME",
+    "bank_name": "SBI Card",
+    "network": "Mastercard, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Reliance Retail Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.0125,
+      "fuel": 0.0,
+      "travel": 0.0125,
+      "utilities": 0.005,
+      "groceries": 0.005,
+      "rent": 0.0,
+      "entertainment": 0.0125,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": {
+        "category": "AJIO & JioMart Online Stores",
+        "threshold": 0,
+        "boosted_rate": 0.05
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Mastercard/RuPay Network Program"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Property Rental",
+      "Wallet Upload"
+    ],
+    "features": [
+      "1 free movie ticket (up to Rs. 250) per month",
+      "Milestone vouchers on annual spends at Reliance stores",
+      "Contactless Payments"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/reliance-sbi-card-prime.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping at Reliance Brands",
+      "Dining & Entertainment"
+    ]
+  },
+  {
+    "card_name": "Reliance SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Mastercard, RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Reliance Digital",
+        "Fashion Factory",
+        "Reliance Jewels",
+        "Trends",
+        "Smart Bazaar",
+        "JioMart"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.0125,
+      "fuel": 0.0,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0125,
+      "rent": 0.0,
+      "entertainment": 0.0125,
+      "welcome_bonus": 3700.0,
+      "accelerated_spend": {
+        "category": "AJIO & JioMart Online Stores",
+        "threshold": 0,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent",
+      "Wallet Upload"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Milestone benefits with Reliance Retail Vouchers on annual spends",
+      "Renewal fee waiver on annual spends of Rs 1 Lakh"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/reliance-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping at Reliance Stores",
+      "Co-branded Benefits"
+    ]
+  },
+  {
+    "card_name": "Titan SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transactions between Rs 500 and Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 6.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Titan Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.015,
+      "offline_general": 0.015,
+      "dining": 0.015,
+      "fuel": 0.0,
+      "travel": 0.015,
+      "utilities": 0.0,
+      "groceries": 0.015,
+      "rent": 0.0,
+      "entertainment": 0.015,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": {
+        "category": "Select Titan Brands (World of Titan, Taneira, Titan Eye+, etc.)",
+        "threshold": 0,
+        "boosted_rate": 0.075
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "World of Titan",
+            "Taneira",
+            "Titan Eye+",
+            "Helios",
+            "Fastrack",
+            "Skinn",
+            "Irth",
+            "Sonata"
+          ],
+          "cap_amount": 10000.0,
+          "description": "Quarterly cap of Rs 10,000 on 7.5% cashback brands."
+        },
+        {
+          "categories": [
+            "Mia",
+            "Caratlane",
+            "Zoya"
+          ],
+          "cap_amount": 10000.0,
+          "description": "Quarterly cap of Rs 10,000 on 5% cashback brands."
+        },
+        {
+          "categories": [
+            "Tanishq"
+          ],
+          "cap_amount": 25000.0,
+          "description": "Quarterly cap of Rs 25,000 on 3% value back as Gift Vouchers."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/RuPay Domestic Lounge Program"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Wallet upload",
+      "Property Rental",
+      "Utilities"
+    ],
+    "features": [
+      "Milestone benefit of Rs 5,000 gift voucher on annual spends of Rs 5 lakh",
+      "Milestone benefit of Rs 10,000 gift voucher on annual spends of Rs 10 lakh",
+      "Annual fee reversal on spends of Rs 3 lakh",
+      "Contactless Payments"
+    ],
+    "min_income": "Not Mentioned",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/titan-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Jewellery & Lifestyle"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil for <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 0.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "24x7 online bill payment via BillDesk",
+      "Chip and Pin security",
+      "Spend analysis through Visa Intellilink"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "Integration with BillDesk BillPay - Corporate",
+      "Spend analysis through Visa Intellilink Spend Management",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments",
+      "Business Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Centralized utility bill payments via BillDesk",
+      "Consolidated payment option for multiple bills",
+      "Chip and Pin security",
+      "Spend analysis with Visa Intellilink"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil up to 200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for Corporate Utility Bill Payments via BillDesk",
+      "Consolidated Payment Option for bills",
+      "Spend analysis via Visa Intellilink Spend Management",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for online utility bill payments via BillDesk",
+      "Consolidated payment option for multiple bills",
+      "Spend analysis via Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": null,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 0.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "Integration with BillDesk BillPay for Corporates",
+      "Visa Intellilink Spend Management for spend analysis",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil up to Rs 200, Rs 100 for >200-500, Rs 400 for >500-1k, Rs 500 for >1k-10k, Rs 750 for >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Spends between Rs 500 and Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporate",
+      "Consolidated Payment Option",
+      "Visa Intellilink Spend Management",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporates",
+      "Consolidated Payment Option",
+      "Spend Analysis via Visa Intellilink",
+      "Chip and Pin Security",
+      "Flexible Reporting"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "Lifestyle Home Centre SBI Card SELECT",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Lifestyle",
+        "Home Centre",
+        "Spar",
+        "Max"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.005,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 1500.0,
+      "accelerated_spend": {
+        "category": "Landmark Stores (Lifestyle, Home Centre, Max, Spar)",
+        "threshold": 0,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Milestone Benefits up to 34,400 RP",
+      "Utility Bill Payment Facility",
+      "Balance Transfer on EMI",
+      "Flexipay"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/lifestyle-hc-sbi-card-select.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping at Landmark Stores",
+      "Dining",
+      "Movies"
+    ]
+  },
+  {
+    "card_name": "Lifestyle HC SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Lifestyle",
+        "Home Centre",
+        "Spar",
+        "Max"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.0125,
+      "fuel": 0.0,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0025,
+      "rent": 0.0,
+      "entertainment": 0.0125,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "Landmark Stores (Lifestyle, Home Centre, Max, Spar)",
+        "threshold": 0,
+        "boosted_rate": 0.0125
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Milestone benefits up to 16,000 Reward Points worth Rs 4,000 annually",
+      "Easy Bill Pay for utilities"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/lifestyle-hc-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping at Landmark Stores",
+      "Dining",
+      "Movies"
+    ]
+  },
+  {
+    "card_name": "Max SBI Card SELECT",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Lifestyle",
+        "Home Centre",
+        "Spar",
+        "Max"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.005,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 1500.0,
+      "accelerated_spend": {
+        "category": "Online & Retail Landmark Stores (Lifestyle, Home Centre, Max, Spar), Dining & Movies",
+        "threshold": 0,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Flexipay (Convert spends to EMI)",
+      "Balance Transfer on EMI",
+      "Multiple Milestone Benefits up to 34,400 Reward Points annually"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/max-sbi-card-select.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Dining",
+      "Entertainment"
+    ]
+  },
+  {
+    "card_name": "Max SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Lifestyle",
+        "Home Centre",
+        "Spar",
+        "Max"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.0125,
+      "fuel": 0.0,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0125,
+      "rent": 0.0,
+      "entertainment": 0.0125,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "Landmark Stores (Lifestyle, Home Centre, Max, Spar), Dining, Movies",
+        "threshold": 0,
+        "boosted_rate": 0.0125
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": -1.0,
+        "grocery": -1.0,
+        "utilities": -1.0
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Utility Bill Payment Facility",
+      "Flexipay EMI",
+      "Balance Transfer on EMI"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/max-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Dining"
+    ]
+  },
+  {
+    "card_name": "Spar SBI Card SELECT",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 1499,
+      "annual": 1499,
+      "waiver_spend": null,
+      "late_payment_summary": "Nil for 0-500, Rs 400 for 501-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Lifestyle",
+        "Home Centre",
+        "Spar",
+        "Max"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.025,
+      "rent": 0.005,
+      "entertainment": 0.025,
+      "welcome_bonus": 1500.0,
+      "accelerated_spend": {
+        "category": "Online & Retail Landmark Stores (Lifestyle, Home Centre, Max and Spar), Dining & Movies",
+        "threshold": 0,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Annual milestone bonus of 12,000 Reward Points on spends of Rs 3,00,000",
+      "Landmark stores milestone bonus up to 22,400 points annually",
+      "Contactless Payments",
+      "Flexipay EMI conversion"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/spar-sbi-card-select.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping at Landmark Group Stores",
+      "Dining",
+      "Movies"
+    ]
+  },
+  {
+    "card_name": "Spar SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Lifestyle",
+        "Home Centre",
+        "Spar",
+        "Max"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.0125,
+      "fuel": 0.0,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0125,
+      "rent": 0.0025,
+      "entertainment": 0.0125,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "Landmark Stores, Dining & Movies",
+        "threshold": 0,
+        "boosted_rate": 0.0125
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Milestone Benefits",
+      "Contactless Payments",
+      "Flexipay EMI",
+      "Balance Transfer on EMI",
+      "Utility Bill Payments"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/spar-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Dining"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay - Corporate",
+      "Consolidated Payment Option for utility bills",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Utility Bill Payments",
+      "Corporate Expenses"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporates",
+      "Consolidated Payment Option",
+      "Chip and Pin security",
+      "Spend Analysis with Visa Intellilink"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Utility Bill Payments",
+      "Corporate Expenses"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil for 0-200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Dedicated platform for utility bill payments (BillDesk BillPay)",
+      "Consolidated payment option for bills",
+      "Spend analysis through Visa Intellilink",
+      "Flexible reporting for expense management",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Utility Bill Payments",
+      "Corporate Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": -1,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for corporate utility bill payments",
+      "Consolidated Payment Option",
+      "Visa Intellilink for spend management and analysis",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": null,
+        "boosted_rate": null
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for online utility bill payments via BillDesk BillPay",
+      "Consolidated payment option for bills",
+      "Spend analysis through Visa Intellilink Spend Management",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil for 0-200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporate",
+      "Consolidated Payment Option",
+      "Spend Analysis with Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for 24x7 online utility payments",
+      "Consolidated Payment Option for bills",
+      "Spend analysis through Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil for 0-200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Fast and secure bill payment via BillDesk",
+      "Consolidated Payment Option for utility bills",
+      "Chip and Pin security",
+      "Visa Intellilink Spend Management for expense analysis"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Utility Bill Payments",
+      "Corporate Expenses"
+    ]
+  },
+  {
+    "card_name": "South Indian Bank SimplySAVE SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact between Rs 500 - Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Rewards Catalogue"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00167,
+      "offline_general": 0.00167,
+      "dining": 0.0167,
+      "fuel": 0.0,
+      "travel": 0.00167,
+      "utilities": 0.00167,
+      "groceries": 0.0167,
+      "rent": 0.0,
+      "entertainment": 0.0167,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Add-on Cards",
+      "Flexipay",
+      "Utility Bill Payment Facility",
+      "Balance Transfer on EMI"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/south-indian-bank-simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Groceries",
+      "Movies",
+      "Departmental Stores"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil up to Rs 200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {
+        "category": null,
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "Integration with BillDesk BillPay for corporates",
+      "Spend analysis via Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Spends between Rs 500 - Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs. 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Online Utility Bill Payment via BillDesk",
+      "Consolidated Payment Option",
+      "Chip and Pin security",
+      "Visa Intellilink Spend Management"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "City Union Bank SBI Card PRIME",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Bata/Hush Puppies",
+        "Aditya Birla Fashion",
+        "Pantaloons",
+        "Shoppers Stop",
+        "Yatra.com"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.05,
+      "groceries": 0.025,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": {
+        "category": "Birthday Spends (one day before, on birthday and one day after)",
+        "threshold": 0,
+        "boosted_rate": 0.05
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Birthday Spends"
+          ],
+          "cap_amount": 2000.0,
+          "description": "Reward points on Birthday spends (one day before, on birthday and one day after) is capped at 2000 Reward points per calendar year."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/RuPay"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakhs",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Milestone Benefit: Rs. 1000 Pizza Hut e-Voucher on quarterly spends of Rs. 50,000",
+      "Milestone Benefit: Rs. 7000 Yatra.com/Pantaloons e-Gift Voucher on annual spends of Rs. 5 Lakhs",
+      "Renewal fee waiver on annual spends of Rs. 3 Lakhs",
+      "Contactless Payments",
+      "Easy Bill Pay"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/city-union-bank-sbi-card-prime.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Utilities",
+      "Groceries"
+    ]
+  },
+  {
+    "card_name": "City Union Bank SimplySAVE SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact between Rs 500 to Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Gift Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00167,
+      "offline_general": 0.00167,
+      "dining": 0.01667,
+      "fuel": 0.0,
+      "travel": 0.00167,
+      "utilities": 0.00167,
+      "groceries": 0.01667,
+      "rent": 0.0,
+      "entertainment": 0.01667,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "NA",
+        "threshold": 0,
+        "boosted_rate": 0.0
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent Payments",
+      "Wallet Loads"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Easy Bill Pay for utilities",
+      "Flexipay to convert transactions to EMIs",
+      "Balance Transfer on EMI"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/city-union-bank-simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Everyday Spends",
+      "Dining & Entertainment"
+    ]
+  },
+  {
+    "card_name": "Karnataka Bank SBI Card PRIME",
+    "bank_name": "SBI Card",
+    "network": "VISA, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil for outstanding < Rs 500, Rs 400 for Rs 500-1k, Rs 750 for Rs 1k-10k, Rs 950 for Rs 10k-25k, Rs 1100 for Rs 25k-50k, Rs 1300 for > Rs 50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "on transaction amount ranging from Rs.500-Rs.4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Bata",
+        "Hush Puppies",
+        "Aditya Birla Fashion",
+        "Pantaloons",
+        "Shoppers Stop",
+        "Yatra.com",
+        "Pizza Hut"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.05,
+      "groceries": 0.025,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": {
+        "category": "Birthday Spends",
+        "threshold": 0,
+        "boosted_rate": 0.05
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Birthday Spends"
+          ],
+          "cap_amount": 500.0,
+          "description": "Reward points on Birthday spends (one day before, on birthday and one day after) is capped at 2000 Reward points (Rs. 500) per calendar year."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "VISA/RuPay"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakhs",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel Spends",
+      "Rent Payments",
+      "Wallet Loads"
+    ],
+    "features": [
+      "Milestone benefit: Rs. 1000 Pizza Hut e-voucher on quarterly spends of Rs. 50,000",
+      "Milestone benefit: Rs. 7000 Yatra/Pantaloons e-voucher on annual spends of Rs. 5,00,000",
+      "Renewal fee waiver on annual spends of Rs. 3,00,000"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/karnataka-bank-sbi-card-prime.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Utility Bill Payments",
+      "Groceries"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "NA",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil up to 200; Rs 100 for 201-500; Rs 400 for 501-1k; Rs 500 for 1k-10k; Rs 750 for >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 0.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Pay utility bills via BillDesk BillPay - Corporate",
+      "Consolidated Payment Option for billers",
+      "Fraud related insurance cover",
+      "Visa Intellilink Spend Management for spend analysis"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "Karnataka Bank SBI SimplySAVE Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact between Rs 500 to Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Gift Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00167,
+      "offline_general": 0.00167,
+      "dining": 0.0167,
+      "fuel": 0.0,
+      "travel": 0.00167,
+      "utilities": 0.00167,
+      "groceries": 0.0167,
+      "rent": 0.0,
+      "entertainment": 0.0167,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent",
+      "Wallet"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Flexipay EMI Conversion",
+      "Balance Transfer on EMI",
+      "Utility Bill Payment"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/karnataka-bank-simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Groceries",
+      "Movies"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": null,
+      "late_payment_summary": "Nil for <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": null,
+        "grocery": null,
+        "utilities": null
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for paying utility bills online via BillDesk",
+      "Consolidated payment option for bills",
+      "Spend analysis via Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil up to 200, 100 for 200-500, 400 for 500-1k, 500 for 1k-10k, 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transactions between Rs 500 - 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "BillDesk BillPay for Corporate",
+      "Consolidated Payment Option",
+      "Chip and Pin Security",
+      "Spend Analysis via Visa Intellilink"
+    ],
+    "min_income": "Corporate Only",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Bill Payments",
+      "Utility Payments"
+    ]
+  },
+  {
+    "card_name": "Central Bank of India SimplySAVE SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Entry",
+    "is_active": false,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact between Rs 500 to Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Gift Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00167,
+      "offline_general": 0.00167,
+      "dining": 0.0167,
+      "fuel": 0.0,
+      "travel": 0.00167,
+      "utilities": 0.00167,
+      "groceries": 0.0167,
+      "rent": 0.0,
+      "entertainment": 0.0167,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Balance Transfer on EMI",
+      "Flexipay Installment Plan",
+      "Utility Bill Payment Facility",
+      "Add-on Cards"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/central-bank-of-india-simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Groceries",
+      "Departmental Store Shopping"
+    ]
+  },
+  {
+    "card_name": "PSB SBI Card ELITE",
+    "bank_name": "SBI Card",
+    "network": "VISA, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 4999,
+      "annual": 4999,
+      "waiver_spend": 1000000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.0199,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Bata/Hush Puppies",
+        "Aditya Birla Fashion",
+        "Pantaloons",
+        "Shoppers Stop",
+        "Yatra.com"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.025,
+      "rent": 0.005,
+      "entertainment": 0.005,
+      "welcome_bonus": 5000.0,
+      "accelerated_spend": {
+        "category": "Dining, Groceries, Departmental Stores",
+        "threshold": 0,
+        "boosted_rate": 0.025
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "VISA/RuPay Network"
+      },
+      "international": {
+        "visits_per_year": 6,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "1 Crore",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Free movie tickets worth Rs. 6,000 annually (capped at Rs. 250/ticket for 2 tickets/month)",
+      "Earn 10,000 bonus Reward Points on achieving annual spends of Rs. 3 lakhs and 4 lakhs",
+      "Earn 15,000 bonus Reward Points on achieving annual spends of Rs. 5 lakhs and 8 lakhs",
+      "Exclusive Concierge Service"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/psb-sbi-card-elite.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Shopping",
+      "Travel"
+    ]
+  },
+  {
+    "card_name": "PSB SBI CARD PRIME",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.005,
+      "travel": 0.005,
+      "utilities": 0.05,
+      "groceries": 0.025,
+      "rent": 0.0,
+      "entertainment": 0.025,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": {
+        "category": "Birthday Spends",
+        "threshold": 0,
+        "boosted_rate": 0.05
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": [
+        {
+          "categories": [
+            "Birthday Spends"
+          ],
+          "cap_amount": 2000,
+          "description": "Reward points on Birthday spends (one day before, on birthday and one day after) is capped at 2000 Reward points per calendar year."
+        }
+      ]
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/RuPay"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakhs",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Pizza Hut e-voucher worth Rs. 1,000 on quarterly spends of Rs. 50,000.",
+      "e-Gift Voucher worth Rs. 7,000 from Yatra.com/Pantaloons on achieving annual spends of Rs. 5 Lakhs.",
+      "Renewal fee waiver on annual spends of Rs. 3 Lakhs."
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/psb-sbi-card-prime.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Utilities",
+      "Shopping"
+    ]
+  },
+  {
+    "card_name": "PSB SimplySAVE SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact between Rs 500 and Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Rewards Catalogue"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00166,
+      "offline_general": 0.00166,
+      "dining": 0.0166,
+      "fuel": 0.0,
+      "travel": 0.00166,
+      "utilities": 0.00166,
+      "groceries": 0.0166,
+      "rent": 0.0,
+      "entertainment": 0.0166,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": {
+        "category": "Dining, Movies, Departmental Stores and Grocery",
+        "threshold": 0,
+        "boosted_rate": 0.0166
+      }
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {
+        "dining": -1.0,
+        "grocery": -1.0,
+        "utilities": -1.0
+      },
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Fuel Surcharge Waiver",
+      "Flexipay EMI option"
+    ],
+    "min_income": "NA",
+    "min_credit_score": -1,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/psb-simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Shopping",
+      "Dining",
+      "Groceries"
+    ]
+  },
+  {
+    "card_name": "UCO Bank SBI Card ELITE",
+    "bank_name": "SBI Card",
+    "network": "Visa / RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 4999,
+      "annual": 4999,
+      "waiver_spend": 1000000,
+      "late_payment_summary": "Nil for <Rs 500, Rs 400 for Rs 500-1k, Rs 750 for Rs 1k-10k, Rs 950 for Rs 10k-25k, Rs 1100 for Rs 25k-50k, Rs 1300 for >Rs 50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.0199,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Bata/Hush Puppies",
+        "Aditya Birla Fashion",
+        "Pantaloons",
+        "Shoppers Stop",
+        "Yatra.com"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.0,
+      "travel": 0.005,
+      "utilities": 0.005,
+      "groceries": 0.025,
+      "rent": 0.005,
+      "entertainment": 0.0,
+      "welcome_bonus": 5000.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa / RuPay"
+      },
+      "international": {
+        "visits_per_year": 6,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "1 Crore",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Fuel"
+    ],
+    "features": [
+      "Free movie tickets worth Rs. 6,000 annually (Max Rs. 250/ticket for 2 tickets per month)",
+      "Earn 10,000 bonus Reward Points on achieving annual spends of Rs. 3 lakhs and 4 lakhs",
+      "Earn 15,000 bonus Reward Points on achieving annual spends of Rs. 5 lakhs and 8 lakhs",
+      "5X Reward Points on Dining, Departmental stores and Grocery Spends",
+      "Complimentary Priority Pass membership worth $99"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/uco-bank-sbi-card-elite.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Shopping",
+      "Travel"
+    ]
+  },
+  {
+    "card_name": "UCO Bank SBI Card PRIME",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 2999,
+      "annual": 2999,
+      "waiver_spend": 300000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 2.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Bata/Hush Puppies",
+        "Aditya Birla Fashion",
+        "Pantaloons",
+        "Shoppers Stop",
+        "Yatra.com",
+        "Pizza Hut"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.005,
+      "offline_general": 0.005,
+      "dining": 0.025,
+      "fuel": 0.005,
+      "travel": 0.005,
+      "utilities": 0.05,
+      "groceries": 0.025,
+      "rent": 0.005,
+      "entertainment": 0.025,
+      "welcome_bonus": 3000.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa / RuPay"
+      },
+      "international": {
+        "visits_per_year": 4,
+        "program": "Priority Pass"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "50 Lakhs",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "1 Lakh"
+    },
+    "exclusions": [
+      "Wallet loads",
+      "EMI transactions"
+    ],
+    "features": [
+      "Milestone: Pizza Hut e-Voucher worth Rs. 1,000 on quarterly spends of Rs. 50,000.",
+      "Milestone: e-Gift Voucher worth Rs. 7,000 from Yatra.com/Pantaloons on annual spends of Rs. 5 Lakhs.",
+      "Birthday Benefit: 20 RP per Rs. 100 on spends on birthday, day before, and day after (capped at 2000 RP annually).",
+      "Contactless Payments"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/uco-bank-sbi-card-prime.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Utilities Bill Payment",
+      "Groceries"
+    ]
+  },
+  {
+    "card_name": "UCO Bank SimplySAVE SBI Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, RuPay",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 499,
+      "annual": 499,
+      "waiver_spend": 100000,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transact between Rs 500 to Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Points",
+      "points_per_100_spent": 0.67,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Statement Credit",
+        "Gift Vouchers"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.00167,
+      "offline_general": 0.00167,
+      "dining": 0.0167,
+      "fuel": 0.0,
+      "travel": 0.00167,
+      "utilities": 0.00167,
+      "groceries": 0.0167,
+      "rent": 0.0,
+      "entertainment": 0.0167,
+      "welcome_bonus": 500.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Fuel",
+      "Rent"
+    ],
+    "features": [
+      "Contactless Payments",
+      "Utility Bill Payment Facility",
+      "Flexipay EMI",
+      "Balance Transfer on EMI"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/uco-bank-simplysave-sbi-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Dining",
+      "Groceries",
+      "Movies"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Trans between 500-3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto 2 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Designed for online utility bill payments via BillDesk portal",
+      "Consolidated Payment Option for corporate entities",
+      "Spend Analysis with Visa Intellilink",
+      "Chip and Pin enabled card"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/business/sbi-card-elite-business.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Business Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Business",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "1% waiver on transactions between Rs 500 and Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 2 lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Centralized bill payments via BillDesk BillPay - Corporate",
+      "Consolidated payment option for utility bills",
+      "Spend analysis through Visa Intellilink",
+      "Chip and Pin security"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Business Utility Bill Payments"
+    ]
+  },
+  {
+    "card_name": "SBI Signature Corporate Card",
+    "bank_name": "SBI Card",
+    "network": "Visa, Mastercard",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <=200, Rs 100 for 201-500, Rs 400 for 501-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Trans between 500-4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa/Mastercard Network Program"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "Priority Pass (Membership only, visits are chargeable at $27+tax)"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "1 Crore",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "3 Lakhs"
+    },
+    "exclusions": [
+      "jewelry",
+      "casinos"
+    ],
+    "features": [
+      "Complimentary Priority Pass Membership",
+      "Concierge Service",
+      "Spend analysis tools (Visa Intellink / SmartData Gen2)",
+      "Travel Insurance (Baggage Loss/Delay, Flight Delay)"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/travel-entertainment-cards/sbi-signature-corporate-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Travel",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Platinum Corporate Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Premium",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil for <=200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 for >10k",
+      "cash_withdrawal_limit": 0.03,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 250.0,
+        "threshold_text": "Spends between Rs 500 - Rs 4000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": 0.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 8,
+        "program": "Visa Lounge Access Program"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "Priority Pass (Paid Membership & Usage Fee applies)"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "Rs 50 Lakhs",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Up to Rs 3 Lakhs"
+    },
+    "exclusions": [
+      "Jewelry (Can be restricted by corporation)",
+      "Casinos (Can be restricted by corporation)"
+    ],
+    "features": [
+      "Visa Intellilink spend management tool",
+      "Multi-layer spend control (Category and Limit control)",
+      "Emergency Card Replacement worldwide",
+      "Fraud Related Insurance for corporate liability"
+    ],
+    "min_income": "NA",
+    "min_credit_score": 0,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/travel-entertainment-cards/sbi-platinum-corporate-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Travel",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Corporate Utility Card",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 0,
+      "waiver_spend": null,
+      "late_payment_summary": "Nil up to 200, Rs 100 for 200-500, Rs 400 for 500-1k, Rs 500 for 1k-10k, Rs 750 >10k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "1% waiver on transactions between Rs 500 - Rs 3,000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "NA",
+      "points_per_100_spent": 0.0,
+      "monetary_value_per_point": 0.0,
+      "redemption_partners": []
+    },
+    "reward_matrix": {
+      "online_general": 0.0,
+      "offline_general": 0.0,
+      "dining": 0.0,
+      "fuel": 0.0,
+      "travel": 0.0,
+      "utilities": 0.0,
+      "groceries": 0.0,
+      "rent": 0.0,
+      "entertainment": 0.0,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": null
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "1 Crore",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "Upto Rs 3 Lakhs"
+    },
+    "exclusions": [],
+    "features": [
+      "Consolidated Payment Option for utility bills",
+      "Spend Analysis through Visa Intellilink Spend Management",
+      "Chip and Pin Security",
+      "24x7 dedicated support for corporates"
+    ],
+    "min_income": "NA",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/corporate/credit-cards/utility-cards/sbi-corporate-utility-card.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Corporate Utility Bill Payments",
+      "Expense Management"
+    ]
+  },
+  {
+    "card_name": "SBI Card Unnati",
+    "bank_name": "SBI Card",
+    "network": "Visa",
+    "card_type": "Entry",
+    "is_active": true,
+    "fees": {
+      "joining": 0,
+      "annual": 499,
+      "waiver_spend": 0,
+      "late_payment_summary": "Nil <500, Rs 400 for 500-1k, Rs 750 for 1k-10k, Rs 950 for 10k-25k, Rs 1100 for 25k-50k, Rs 1300 >50k",
+      "cash_withdrawal_limit": 0.025,
+      "forex_markup": 0.035,
+      "fuel_surcharge_waiver": {
+        "enabled": true,
+        "max_waiver_per_month": 100.0,
+        "threshold_text": "Transactions between Rs 500 & Rs 3000"
+      }
+    },
+    "reward_conversion": {
+      "points_name": "Reward Point",
+      "points_per_100_spent": 1.0,
+      "monetary_value_per_point": 0.25,
+      "redemption_partners": [
+        "Rewards Catalogue"
+      ]
+    },
+    "reward_matrix": {
+      "online_general": 0.0025,
+      "offline_general": 0.0025,
+      "dining": 0.0025,
+      "fuel": 0.0,
+      "travel": 0.0025,
+      "utilities": 0.0025,
+      "groceries": 0.0025,
+      "rent": 0.0025,
+      "entertainment": 0.0025,
+      "welcome_bonus": 0.0,
+      "accelerated_spend": {}
+    },
+    "reward_caps": {
+      "overall_monthly_cap": -1.0,
+      "category_caps": {},
+      "shared_capping_rules": []
+    },
+    "lounge_access": {
+      "domestic": {
+        "visits_per_year": 0,
+        "program": "NA"
+      },
+      "international": {
+        "visits_per_year": 0,
+        "program": "NA"
+      }
+    },
+    "insurance_benefits": {
+      "air_accident_cover": "NA",
+      "travel_medical_cover": "NA",
+      "lost_card_liability": "NA"
+    },
+    "exclusions": [
+      "Cash Advance",
+      "Balance Transfer",
+      "Encash",
+      "Flexipay",
+      "Fuel"
+    ],
+    "features": [
+      "Secured card against a fixed deposit of Rs 25,000 or more",
+      "Annual fee of Rs 499 is waived for the first 4 years",
+      "Milestone benefit of Rs 500 cashback on achieving annual spends of Rs 50,000",
+      "Contactless Transactions"
+    ],
+    "min_income": "Issued against a fixed deposit of Rs 25,000 or more",
+    "min_credit_score": null,
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards/shopping/sbi-card-unnati.page",
+    "credit_card_image": "NA",
+    "best_for": [
+      "Credit Score Building",
+      "First Credit Card"
     ]
   }
 ]
