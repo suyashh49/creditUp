@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -23,6 +23,14 @@ import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
 import { useTheme } from '../../context/ThemeContext';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withTiming,
+  interpolate,
+  Extrapolate,
+} from 'react-native-reanimated';
 
 type LoginScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Login'>;
@@ -40,6 +48,51 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; mobile?: string }>({});
+
+  // Tab animation values
+  const tabPosition = useSharedValue(0); // 0 = email, 1 = mobile
+  const contentOpacity = useSharedValue(1);
+
+  useEffect(() => {
+    // Animate tab indicator
+    tabPosition.value = withSpring(loginMethod === 'email' ? 0 : 1, {
+      damping: 38,
+      stiffness: 150,
+    });
+
+    // Quick fade out and in for content
+    contentOpacity.value = withTiming(1, { duration: 100 }, () => {
+      contentOpacity.value = withTiming(1, { duration: 150 });
+    });
+  }, [loginMethod]);
+
+  // Animated style for sliding indicator
+  const indicatorStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{
+        translateX: interpolate(
+          tabPosition.value,
+          [0, 1],
+          [0, 1], // Will be multiplied by tab width
+          Extrapolate.CLAMP
+        ) * 100 + '%' as any, // Percentage-based positioning
+      }],
+    };
+  });
+
+  // Simplified indicator style with percentage
+  const tabIndicatorStyle = useAnimatedStyle(() => {
+    return {
+      left: `${tabPosition.value * 50}%`,
+    };
+  });
+
+  // Content fade animation
+  const contentAnimatedStyle = useAnimatedStyle(() => {
+    return {
+      opacity: contentOpacity.value,
+    };
+  });
 
   const validateForm = () => {
     const newErrors: { email?: string; password?: string; mobile?: string } = {};
@@ -178,14 +231,21 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
               </Text>
             </View>
 
-            {/* Tab Selector */}
+            {/* Tab Selector - Animated */}
             <View
-              className="mb-8 p-1.5 rounded-full flex-row gap-1"
+              className="mb-8 p-1.5 rounded-full flex-row relative"
               style={{ backgroundColor: tabBgColor, borderWidth: 1, borderColor: tabBorderColor }}
             >
+              {/* Animated sliding indicator */}
+              <Animated.View
+                className="absolute top-1.5 bottom-1.5 rounded-full bg-primary"
+                style={[{ width: '48%' }, tabIndicatorStyle]}
+              />
+
               <TouchableOpacity
-                className={`flex-1 py-2.5 rounded-full ${loginMethod === 'email' ? 'bg-primary' : ''}`}
+                className="flex-1 py-2.5 rounded-full z-10"
                 onPress={() => setLoginMethod('email')}
+                activeOpacity={0.8}
               >
                 <Text
                   style={{ color: loginMethod === 'email' ? colors.primaryDark : colors.textSecondary }}
@@ -195,8 +255,9 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                className={`flex-1 py-2.5 rounded-full ${loginMethod === 'mobile' ? 'bg-primary' : ''}`}
+                className="flex-1 py-2.5 rounded-full z-10"
                 onPress={() => setLoginMethod('mobile')}
+                activeOpacity={0.8}
               >
                 <Text
                   style={{ color: loginMethod === 'mobile' ? colors.primaryDark : colors.textSecondary }}
@@ -207,8 +268,8 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
               </TouchableOpacity>
             </View>
 
-            {/* Form */}
-            <View className="gap-5">
+            {/* Form - Animated content */}
+            <Animated.View style={contentAnimatedStyle} className="gap-5">
               {/* Email/Mobile Input */}
               <View className="gap-2">
                 <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold pl-2">
@@ -302,7 +363,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                   }
                 </Text>
               </TouchableOpacity>
-            </View>
+            </Animated.View>
 
             {/* Divider */}
             <View className="relative my-8">
@@ -372,7 +433,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
         iconColor={alertConfig.iconColor}
         onClose={hideAlert}
       />
-    </SafeAreaView>
+    </SafeAreaView >
   );
 }
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,8 @@ import {
   RefreshControl,
   BackHandler,
   Alert,
+  Modal,
+  Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -21,6 +23,17 @@ import Button from '../../components/Button';
 import Header from '../../components/Header';
 import { useAppSelector } from '../../hooks/redux';
 import { useTheme } from '../../context/ThemeContext';
+import CreditCardLoader from '../../components/animations/CreditCardLoader';
+import AnimatedCounter from '../../components/animations/AnimatedCounter';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withDelay,
+  withTiming,
+  withSequence,
+  Easing,
+} from 'react-native-reanimated';
 
 export default function RecommendationsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -30,11 +43,44 @@ export default function RecommendationsScreen() {
   const [trigger, { data, isLoading, isFetching }] = useLazyGetRecommendationsQuery();
   const [selectedCards, setSelectedCards] = useState<string[]>([]);
   const [selectedFilter, setSelectedFilter] = useState('all');
+  const [showTopPickHighlight, setShowTopPickHighlight] = useState(false);
   const { user } = useAppSelector((state) => state.auth);
+
+  // Animation values for top pick highlight
+  const topPickScale = useSharedValue(1);
+  const topPickOpacity = useSharedValue(0);
+  const savingsScale = useSharedValue(0);
+  const savingsOpacity = useSharedValue(0);
 
   React.useEffect(() => {
     trigger();
   }, []);
+
+  // Trigger top pick highlight when data loads
+  useEffect(() => {
+    if ((data?.data?.recommendations?.length ?? 0) > 0 && !showTopPickHighlight) {
+      // Delay to let screen render first
+      const timer = setTimeout(() => {
+        setShowTopPickHighlight(true);
+        // Animate card pop
+        topPickScale.value = withSequence(
+          withTiming(1.05, { duration: 300 }),
+          withSpring(1, { damping: 12 })
+        );
+        topPickOpacity.value = withTiming(1, { duration: 300 });
+        // Animate savings pop after card
+        savingsScale.value = withDelay(
+          400,
+          withSequence(
+            withTiming(0, { duration: 0 }),
+            withSpring(1, { damping: 10, stiffness: 200 })
+          )
+        );
+        savingsOpacity.value = withDelay(400, withTiming(1, { duration: 200 }));
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [data]);
 
   // Handle back button press - only show exit dialog when on main tab screen
   React.useEffect(() => {
@@ -89,10 +135,12 @@ export default function RecommendationsScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={{ color: colors.textPrimary, marginTop: 16 }}>Analyzing your profile...</Text>
-      </SafeAreaView>
+      <CreditCardLoader
+        message="Analyzing your profile..."
+        primaryColor={colors.primary}
+        backgroundColor={colors.background}
+        textColor={colors.textPrimary}
+      />
     );
   }
 
@@ -190,18 +238,25 @@ export default function RecommendationsScreen() {
                   style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
                 >
                   <Text style={{ color: colors.textSecondary }} className="text-xs mb-2 uppercase tracking-wider font-semibold">Annual Spend</Text>
-                  <Text style={{ color: colors.textPrimary }} className="text-2xl font-extrabold">
-                    {formatCurrency(data?.data?.total_annual_spend || 0)}
-                  </Text>
+                  <AnimatedCounter
+                    value={data?.data?.total_annual_spend || 0}
+                    delay={300}
+                    duration={2000}
+                    textStyle={{ color: colors.textPrimary, fontSize: 24, fontWeight: '800' }}
+                  />
                 </View>
                 <View
                   className="flex-1 p-5 rounded-3xl"
                   style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
                 >
                   <Text style={{ color: colors.textSecondary }} className="text-xs mb-2 uppercase tracking-wider font-semibold">Cards Analyzed</Text>
-                  <Text style={{ color: colors.textPrimary }} className="text-2xl font-extrabold">
-                    {data?.data?.total_cards_analyzed || 0}
-                  </Text>
+                  <AnimatedCounter
+                    value={data?.data?.total_cards_analyzed || 0}
+                    prefix=""
+                    delay={500}
+                    duration={1500}
+                    textStyle={{ color: colors.textPrimary, fontSize: 24, fontWeight: '800' }}
+                  />
                 </View>
               </View>
 
@@ -468,6 +523,117 @@ export default function RecommendationsScreen() {
           )}
         </View>
       </ScrollView>
+
+      {/* Top Pick Highlight Overlay Modal - Premium Design */}
+      <Modal
+        visible={showTopPickHighlight}
+        transparent={true}
+        animationType="none"
+        statusBarTranslucent
+      >
+        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.92)' }}>
+          {/* Decorative Glow Effects */}
+          <View style={{ position: 'absolute', top: '20%', left: '10%', width: 200, height: 200, borderRadius: 100, backgroundColor: colors.primary, opacity: 0.08 }} />
+          <View style={{ position: 'absolute', bottom: '25%', right: '5%', width: 150, height: 150, borderRadius: 75, backgroundColor: colors.primary, opacity: 0.05 }} />
+
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+            {recommendations.length > 0 && (
+              <Animated.View style={{ width: '100%', maxWidth: 340 }}>
+                {/* Header Badge */}
+                <View style={{ alignItems: 'center', marginBottom: 20 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(70, 236, 19, 0.15)', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(70, 236, 19, 0.3)' }}>
+                    <MaterialIcons name="auto-awesome" size={18} color={colors.primary} />
+                    <Text style={{ color: colors.primary, fontSize: 14, fontWeight: '700', letterSpacing: 1 }}>YOUR TOP PICK</Text>
+                    <MaterialIcons name="auto-awesome" size={18} color={colors.primary} />
+                  </View>
+                </View>
+
+                {/* Floating Card with Glow */}
+                <View style={{ alignItems: 'center', marginBottom: 24 }}>
+                  {/* Card Glow Effect */}
+                  <View style={{ position: 'absolute', top: 20, left: 20, right: 20, bottom: -10, backgroundColor: colors.primary, opacity: 0.15, borderRadius: 24, transform: [{ scale: 0.95 }] }} />
+
+                  {/* Credit Card */}
+                  <View style={{ width: '100%', aspectRatio: 1.58, borderRadius: 20, overflow: 'hidden', shadowColor: colors.primary, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.4, shadowRadius: 30, elevation: 20 }}>
+                    <LinearGradient
+                      colors={['#2a2a2a', '#1a1a1a', '#0f0f0f']}
+                      style={{ flex: 1, padding: 20 }}
+                    >
+                      {/* Shimmer Overlay */}
+                      <View style={{ position: 'absolute', top: 0, right: 0, width: 150, height: 150, backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: 75, transform: [{ translateX: 50 }, { translateY: -50 }] }} />
+
+                      {/* Bank Logo Area */}
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 'auto' }}>
+                        <View>
+                          <Text style={{ color: 'white', fontSize: 16, fontWeight: '700' }}>{recommendations[0].card_name}</Text>
+                          <Text style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11, marginTop: 2 }}>{recommendations[0].bank_name}</Text>
+                        </View>
+                        <View style={{ backgroundColor: 'rgba(70, 236, 19, 0.2)', padding: 8, borderRadius: 10 }}>
+                          <MaterialIcons name="credit-card" size={24} color={colors.primary} />
+                        </View>
+                      </View>
+
+                      {/* Chip */}
+                      <View style={{ width: 40, height: 30, backgroundColor: 'rgba(255,215,0,0.4)', borderRadius: 6, marginVertical: 16, justifyContent: 'center', paddingHorizontal: 4 }}>
+                        <View style={{ height: 4, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2, marginBottom: 3 }} />
+                        <View style={{ height: 4, backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: 2 }} />
+                      </View>
+
+                      {/* Card Number */}
+                      <Text style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, letterSpacing: 3, fontFamily: 'monospace', marginBottom: 12 }}>
+                        ••••  ••••  ••••  ••••
+                      </Text>
+
+                      {/* Card Details */}
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                        <View>
+                          <Text style={{ color: 'rgba(255,255,255,0.4)', fontSize: 8, textTransform: 'uppercase', marginBottom: 2 }}>Card Holder</Text>
+                          <Text style={{ color: 'white', fontSize: 12, fontWeight: '600' }}>{user?.full_name?.toUpperCase()}</Text>
+                        </View>
+                        <View style={{ alignItems: 'flex-end' }}>
+                          <Text style={{ color: 'rgba(255,255,255,0.4)', fontSize: 8, textTransform: 'uppercase', marginBottom: 2 }}>Match</Text>
+                          <Text style={{ color: colors.primary, fontSize: 14, fontWeight: '800' }}>98%</Text>
+                        </View>
+                      </View>
+                    </LinearGradient>
+                  </View>
+                </View>
+
+                {/* Savings Highlight - Premium Style */}
+                <View style={{ alignItems: 'center', marginBottom: 32 }}>
+                  <Text style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12, textTransform: 'uppercase', letterSpacing: 2, marginBottom: 8 }}>
+                    Est. Annual Savings
+                  </Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ color: colors.primary, fontSize: 48, fontWeight: '800' }}>
+                      {formatCurrency(recommendations[0].net_annual_value)}
+                    </Text>
+                  </View>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8, gap: 6 }}>
+                    <MaterialIcons name="trending-up" size={16} color={colors.primary} />
+                    <Text style={{ color: colors.primary, fontSize: 12, fontWeight: '600' }}>Based on your spending profile</Text>
+                  </View>
+                </View>
+
+                {/* Continue Button - Premium */}
+                <TouchableOpacity
+                  style={{ backgroundColor: colors.primary, borderRadius: 16, paddingVertical: 18, alignItems: 'center', shadowColor: colors.primary, shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.4, shadowRadius: 16, elevation: 10 }}
+                  onPress={() => setShowTopPickHighlight(false)}
+                >
+                  <Text style={{ color: '#0a0f0a', fontSize: 16, fontWeight: '700' }}>Continue to Explore</Text>
+                </TouchableOpacity>
+
+                {/* Skip Text */}
+                <TouchableOpacity
+                  style={{ alignItems: 'center', marginTop: 16 }}
+                  onPress={() => setShowTopPickHighlight(false)}
+                >
+                </TouchableOpacity>
+              </Animated.View>
+            )}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }

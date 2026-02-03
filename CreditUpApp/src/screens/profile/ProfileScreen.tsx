@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, BackHandler, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -13,6 +13,13 @@ import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
 import { useTheme, ThemeMode } from '../../context/ThemeContext';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
 
 export default function ProfileScreen() {
   const dispatch = useAppDispatch();
@@ -21,6 +28,36 @@ export default function ProfileScreen() {
   const { profile } = useAppSelector((state) => state.user);
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
   const { colors, isDark, themeMode, setThemeMode } = useTheme();
+
+  // Animation values
+  const headerOpacity = useSharedValue(0);
+  const headerTranslateY = useSharedValue(20);
+  const cardOpacity = useSharedValue(0);
+  const cardScale = useSharedValue(0.95);
+  const menuOpacity = useSharedValue(0);
+
+  useEffect(() => {
+    // Staggered entrance animations
+    headerOpacity.value = withDelay(100, withTiming(1, { duration: 400 }));
+    headerTranslateY.value = withDelay(100, withSpring(0, { damping: 20, stiffness: 150 }));
+    cardOpacity.value = withDelay(200, withTiming(1, { duration: 400 }));
+    cardScale.value = withDelay(200, withSpring(1, { damping: 15, stiffness: 150 }));
+    menuOpacity.value = withDelay(350, withTiming(1, { duration: 400 }));
+  }, []);
+
+  const headerStyle = useAnimatedStyle(() => ({
+    opacity: headerOpacity.value,
+    transform: [{ translateY: headerTranslateY.value }],
+  }));
+
+  const cardStyle = useAnimatedStyle(() => ({
+    opacity: cardOpacity.value,
+    transform: [{ scale: cardScale.value }],
+  }));
+
+  const menuStyle = useAnimatedStyle(() => ({
+    opacity: menuOpacity.value,
+  }));
 
   const handleLogout = () => {
     showAlert({
@@ -125,8 +162,8 @@ export default function ProfileScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 8 }}
       >
-        {/* Profile Header */}
-        <View className="items-center pt-6 pb-8">
+        {/* Profile Header - Animated */}
+        <Animated.View style={headerStyle} className="items-center pt-6 pb-8">
           {/* Avatar */}
           <View className="relative mb-5">
             <View
@@ -149,10 +186,10 @@ export default function ProfileScreen() {
           <Text style={{ color: colors.textSecondary }} className="text-sm">
             Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
           </Text>
-        </View>
+        </Animated.View>
 
-        {/* Credit Score Card */}
-        <View className="px-6 mb-8">
+        {/* Credit Score Card - Animated */}
+        <Animated.View style={cardStyle} className="px-6 mb-8">
           <View
             className="rounded-3xl p-6 relative overflow-hidden"
             style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
@@ -204,9 +241,7 @@ export default function ProfileScreen() {
               <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">View Detailed Report</Text>
             </TouchableOpacity>
           </View>
-        </View>
-
-        {/* Personal Information Card */}
+        </Animated.View>
         <View className="px-6 mb-8">
           <Text style={{ color: colors.textPrimary }} className="text-xl font-bold mb-4">Personal Information</Text>
 

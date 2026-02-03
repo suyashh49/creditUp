@@ -15,6 +15,9 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import Header from '../../components/Header';
 import { useTheme } from '../../context/ThemeContext';
+import AnimatedBar from '../../components/animations/AnimatedBar';
+import AnimatedCounter from '../../components/animations/AnimatedCounter';
+import AnimatedProgressBar from '../../components/animations/AnimatedProgressBar';
 
 export default function AnalysisScreen() {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -109,14 +112,22 @@ export default function AnalysisScreen() {
                             style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
                         >
                             <Text style={{ color: colors.textSecondary }} className="text-xs mb-1">This Month</Text>
-                            <Text style={{ color: colors.textPrimary }} className="text-2xl font-bold">{formatCurrency(2450)}</Text>
+                            <AnimatedCounter
+                                value={2450}
+                                delay={200}
+                                textStyle={{ color: colors.textPrimary, fontSize: 24, fontWeight: 'bold' }}
+                            />
                         </View>
                         <View
                             className="flex-1 p-4 rounded-2xl"
                             style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
                         >
                             <Text style={{ color: colors.textSecondary }} className="text-xs mb-1">Budget</Text>
-                            <Text style={{ color: colors.textPrimary }} className="text-2xl font-bold">{formatCurrency(3500)}</Text>
+                            <AnimatedCounter
+                                value={3500}
+                                delay={200}
+                                textStyle={{ color: colors.textPrimary, fontSize: 24, fontWeight: 'bold' }}
+                            />
                         </View>
                     </View>
                 </View>
@@ -144,12 +155,14 @@ export default function AnalysisScreen() {
 
                         <View className="flex-row items-end justify-between h-32 gap-2">
                             {[60, 75, 55, 80, 70, 90, 65].map((height, index) => (
-                                <View key={index} className="flex-1 justify-end">
-                                    <View
-                                        className="bg-primary/20 rounded-t-lg border-t-2 border-primary"
-                                        style={{ height: `${height}%` }}
-                                    />
-                                </View>
+                                <AnimatedBar
+                                    key={index}
+                                    height={height}
+                                    index={index}
+                                    color="rgba(70, 236, 19, 0.2)"
+                                    borderColor={colors.primary}
+                                    delay={120}
+                                />
                             ))}
                         </View>
 
@@ -216,16 +229,14 @@ export default function AnalysisScreen() {
                                         </View>
                                     </View>
 
-                                    <View
-                                        className="w-full rounded-full h-2 overflow-hidden"
-                                        style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }}
-                                    >
-                                        <View
-                                            className={`h-2 rounded-full ${isOverBudget ? 'bg-red-500' : 'bg-primary'
-                                                }`}
-                                            style={{ width: `${Math.min(percentage, 100)}%` }}
-                                        />
-                                    </View>
+                                    <AnimatedProgressBar
+                                        progress={percentage}
+                                        color={isOverBudget ? '#ef4444' : colors.primary}
+                                        backgroundColor={isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}
+                                        height={8}
+                                        delay={300 + index * 150}
+                                        duration={1500}
+                                    />
 
                                     {isOverBudget && (
                                         <View className="mt-2 flex-row items-center gap-1">

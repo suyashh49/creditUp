@@ -130,6 +130,8 @@ export default function AppNavigator() {
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
+          animation: 'slide_from_right',
+          animationDuration: 250,
         }}
       >
         {!isAuthenticated ? (

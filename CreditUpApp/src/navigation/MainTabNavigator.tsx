@@ -3,6 +3,13 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialIcons } from '@expo/vector-icons';
 import { View, Platform } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import Animated, {
+    useAnimatedStyle,
+    withSpring,
+    useSharedValue,
+    withTiming,
+} from 'react-native-reanimated';
+import { useEffect } from 'react';
 
 // Import screens
 import HomeScreen from '../screens/home/HomeScreen';
@@ -11,6 +18,41 @@ import RecommendationsScreen from '../screens/recommendations/RecommendationsScr
 import ProfileScreen from '../screens/profile/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
+
+// Animated Tab Icon Component
+function AnimatedTabIcon({ name, color, size, focused }: {
+    name: keyof typeof MaterialIcons.glyphMap;
+    color: string;
+    size: number;
+    focused: boolean;
+}) {
+    const scale = useSharedValue(1);
+    const translateY = useSharedValue(0);
+
+    useEffect(() => {
+        if (focused) {
+            // Pop up and scale when focused
+            scale.value = withSpring(1.15, { damping: 12, stiffness: 200 });
+            translateY.value = withSpring(-2, { damping: 12, stiffness: 200 });
+        } else {
+            scale.value = withSpring(1, { damping: 15, stiffness: 200 });
+            translateY.value = withSpring(0, { damping: 15, stiffness: 200 });
+        }
+    }, [focused]);
+
+    const animatedStyle = useAnimatedStyle(() => ({
+        transform: [
+            { scale: scale.value },
+            { translateY: translateY.value },
+        ],
+    }));
+
+    return (
+        <Animated.View style={[{ alignItems: 'center', justifyContent: 'center' }, animatedStyle]}>
+            <MaterialIcons name={name} size={size} color={color} />
+        </Animated.View>
+    );
+}
 
 export default function MainTabNavigator() {
     const { colors } = useTheme();
@@ -33,6 +75,9 @@ export default function MainTabNavigator() {
                     fontSize: 10,
                     fontWeight: '500',
                 },
+                // Disabled screen animation to prevent flash in dark mode
+                // Tab icons still animate with spring scale effect
+                animation: 'none',
             }}
         >
             <Tab.Screen
@@ -40,13 +85,12 @@ export default function MainTabNavigator() {
                 component={HomeScreen}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                            <MaterialIcons
-                                name="home"
-                                size={size}
-                                color={color}
-                            />
-                        </View>
+                        <AnimatedTabIcon
+                            name="home"
+                            size={size}
+                            color={color}
+                            focused={focused}
+                        />
                     ),
                     tabBarLabel: 'Home',
                 }}
@@ -56,13 +100,12 @@ export default function MainTabNavigator() {
                 component={AnalysisScreen}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                            <MaterialIcons
-                                name="pie-chart"
-                                size={size}
-                                color={color}
-                            />
-                        </View>
+                        <AnimatedTabIcon
+                            name="pie-chart"
+                            size={size}
+                            color={color}
+                            focused={focused}
+                        />
                     ),
                     tabBarLabel: 'Analysis',
                 }}
@@ -72,13 +115,12 @@ export default function MainTabNavigator() {
                 component={RecommendationsScreen}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                            <MaterialIcons
-                                name="credit-card"
-                                size={size}
-                                color={color}
-                            />
-                        </View>
+                        <AnimatedTabIcon
+                            name="credit-card"
+                            size={size}
+                            color={color}
+                            focused={focused}
+                        />
                     ),
                     tabBarLabel: 'Cards',
                 }}
@@ -88,13 +130,12 @@ export default function MainTabNavigator() {
                 component={ProfileScreen}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                            <MaterialIcons
-                                name="person"
-                                size={size}
-                                color={color}
-                            />
-                        </View>
+                        <AnimatedTabIcon
+                            name="person"
+                            size={size}
+                            color={color}
+                            focused={focused}
+                        />
                     ),
                     tabBarLabel: 'Profile',
                 }}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
     View,
     Text,
@@ -16,11 +16,53 @@ import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
 import { useTheme } from '../../context/ThemeContext';
+import AnimatedCounter from '../../components/animations/AnimatedCounter';
+import AnimatedProgressBar from '../../components/animations/AnimatedProgressBar';
+import Animated, {
+    useSharedValue,
+    useAnimatedStyle,
+    withSpring,
+    withDelay,
+    withTiming,
+} from 'react-native-reanimated';
 
 export default function HomeScreen() {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
     const { alertConfig, showAlert, hideAlert } = useCustomAlert();
     const { colors, isDark } = useTheme();
+
+    // Animation values
+    const balanceOpacity = useSharedValue(0);
+    const balanceTranslateY = useSharedValue(20);
+    const cardsOpacity = useSharedValue(0);
+    const cardsTranslateX = useSharedValue(30);
+    const actionsOpacity = useSharedValue(0);
+    const actionsScale = useSharedValue(0.95);
+
+    useEffect(() => {
+        // Staggered entrance animations
+        balanceOpacity.value = withDelay(100, withTiming(1, { duration: 400 }));
+        balanceTranslateY.value = withDelay(100, withSpring(0, { damping: 20 }));
+        cardsOpacity.value = withDelay(250, withTiming(1, { duration: 400 }));
+        cardsTranslateX.value = withDelay(250, withSpring(0, { damping: 18 }));
+        actionsOpacity.value = withDelay(400, withTiming(1, { duration: 400 }));
+        actionsScale.value = withDelay(400, withSpring(1, { damping: 15 }));
+    }, []);
+
+    const balanceStyle = useAnimatedStyle(() => ({
+        opacity: balanceOpacity.value,
+        transform: [{ translateY: balanceTranslateY.value }],
+    }));
+
+    const cardsStyle = useAnimatedStyle(() => ({
+        opacity: cardsOpacity.value,
+        transform: [{ translateX: cardsTranslateX.value }],
+    }));
+
+    const actionsStyle = useAnimatedStyle(() => ({
+        opacity: actionsOpacity.value,
+        transform: [{ scale: actionsScale.value }],
+    }));
 
     const formatCurrency = (amount: number) => {
         return `₹${amount.toLocaleString('en-IN')}`;
@@ -83,15 +125,17 @@ export default function HomeScreen() {
                 contentContainerStyle={{ paddingBottom: 100 }}
                 showsVerticalScrollIndicator={false}
             >
-                {/* Total Balance Summary */}
-                <View className="px-6 pt-6 pb-8">
+                {/* Total Balance Summary - Animated */}
+                <Animated.View style={balanceStyle} className="px-6 pt-6 pb-8">
                     <Text style={{ color: colors.textSecondary }} className="text-sm font-medium mb-3">
                         Total Outstanding Balance
                     </Text>
                     <View className="flex-row items-baseline gap-3 mb-2">
-                        <Text style={{ color: colors.textPrimary }} className="text-5xl font-extrabold">
-                            {formatCurrency(2450)}
-                        </Text>
+                        <AnimatedCounter
+                            value={2450}
+                            delay={200}
+                            textStyle={{ color: colors.textPrimary, fontSize: 48, fontWeight: '800' }}
+                        />
                         <View className="bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/20">
                             <Text className="text-red-500 text-xs font-bold">+2.4%</Text>
                         </View>
@@ -99,10 +143,10 @@ export default function HomeScreen() {
                     <Text style={{ color: colors.textSecondary }} className="text-sm">
                         Next payment due in 5 days
                     </Text>
-                </View>
+                </Animated.View>
 
-                {/* Cards Carousel */}
-                <View className="mb-8">
+                {/* Cards Carousel - Animated */}
+                <Animated.View style={cardsStyle} className="mb-8">
                     <ScrollView
                         horizontal
                         showsHorizontalScrollIndicator={false}
@@ -143,11 +187,16 @@ export default function HomeScreen() {
                                         <Text className="text-white/50 text-xs">Exp 12/26</Text>
                                     </View>
 
-                                    {/* Progress Bar */}
-                                    <View className="w-full bg-white/10 rounded-full h-1.5 mb-1">
-                                        <View className="bg-primary h-1.5 rounded-full" style={{ width: '25%' }} />
-                                    </View>
-                                    <View className="flex-row justify-between">
+                                    {/* Progress Bar - Animated */}
+                                    <AnimatedProgressBar
+                                        progress={25}
+                                        color="#46ec13"
+                                        backgroundColor="rgba(255,255,255,0.1)"
+                                        height={6}
+                                        delay={400}
+                                        duration={1200}
+                                    />
+                                    <View className="flex-row justify-between mt-1">
                                         <Text className="text-white/50 text-[10px]">Limit ₹5,000</Text>
                                         <Text className="text-white/50 text-[10px]">25% Used</Text>
                                     </View>
@@ -188,11 +237,16 @@ export default function HomeScreen() {
                                         <Text className="text-white/50 text-xs">Exp 09/27</Text>
                                     </View>
 
-                                    {/* Progress Bar */}
-                                    <View className="w-full bg-white/10 rounded-full h-1.5 mb-1">
-                                        <View className="bg-amber-400 h-1.5 rounded-full" style={{ width: '15%' }} />
-                                    </View>
-                                    <View className="flex-row justify-between">
+                                    {/* Progress Bar - Animated */}
+                                    <AnimatedProgressBar
+                                        progress={15}
+                                        color="#fbbf24"
+                                        backgroundColor="rgba(255,255,255,0.1)"
+                                        height={6}
+                                        delay={600}
+                                        duration={1200}
+                                    />
+                                    <View className="flex-row justify-between mt-1">
                                         <Text className="text-amber-200/60 text-[10px]">Limit ₹3,000</Text>
                                         <Text className="text-amber-200/60 text-[10px]">15% Used</Text>
                                     </View>
@@ -206,10 +260,10 @@ export default function HomeScreen() {
                         <View className="w-6 h-1.5 rounded-full bg-primary" />
                         <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }} />
                     </View>
-                </View>
+                </Animated.View>
 
-                {/* Quick Actions */}
-                <View className="px-6 mb-10">
+                {/* Quick Actions - Animated */}
+                <Animated.View style={actionsStyle} className="px-6 mb-10">
                     <Text style={{ color: colors.textPrimary }} className="text-xl font-bold mb-5">Quick Actions</Text>
                     <View className="flex-row justify-between gap-3">
                         <TouchableOpacity className="items-center flex-1">
@@ -260,7 +314,7 @@ export default function HomeScreen() {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                </View>
+                </Animated.View>
 
                 {/* Spending Analysis Preview */}
                 <View className="px-6 mb-10">
@@ -288,14 +342,17 @@ export default function HomeScreen() {
                             <Text style={{ color: colors.textPrimary }} className="text-xl font-bold">{formatCurrency(840)}</Text>
                         </View>
 
-                        <View
-                            className="w-full rounded-full h-2.5 mb-3 overflow-hidden"
-                            style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }}
-                        >
-                            <View className="bg-orange-400 h-2.5 rounded-full" style={{ width: '70%' }} />
-                        </View>
+                        {/* Progress Bar - Animated */}
+                        <AnimatedProgressBar
+                            progress={70}
+                            color="#fb923c"
+                            backgroundColor={isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}
+                            height={10}
+                            delay={500}
+                            duration={1500}
+                        />
 
-                        <View className="flex-row justify-between">
+                        <View className="flex-row justify-between mt-3">
                             <Text style={{ color: colors.textSecondary }} className="text-sm">{formatCurrency(840)} spent</Text>
                             <Text style={{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }} className="text-sm font-medium">Budget {formatCurrency(1200)}</Text>
                         </View>
