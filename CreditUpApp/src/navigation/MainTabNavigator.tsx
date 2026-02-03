@@ -58,89 +58,91 @@ export default function MainTabNavigator() {
     const { colors } = useTheme();
 
     return (
-        <Tab.Navigator
-            screenOptions={{
-                headerShown: false,
-                tabBarStyle: {
-                    backgroundColor: colors.tabBarBackground,
-                    borderTopColor: colors.tabBarBorder,
-                    borderTopWidth: 1,
-                    height: Platform.OS === 'ios' ? 88 : 68,
-                    paddingBottom: Platform.OS === 'ios' ? 24 : 8,
-                    paddingTop: 8,
-                },
-                tabBarActiveTintColor: colors.primary,
-                tabBarInactiveTintColor: colors.tabBarInactive,
-                tabBarLabelStyle: {
-                    fontSize: 10,
-                    fontWeight: '500',
-                },
-                // Disabled screen animation to prevent flash in dark mode
-                // Tab icons still animate with spring scale effect
-                animation: 'none',
-            }}
-        >
-            <Tab.Screen
-                name="Home"
-                component={HomeScreen}
-                options={{
-                    tabBarIcon: ({ color, size, focused }) => (
-                        <AnimatedTabIcon
-                            name="home"
-                            size={size}
-                            color={color}
-                            focused={focused}
-                        />
-                    ),
-                    tabBarLabel: 'Home',
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+            <Tab.Navigator
+                screenOptions={{
+                    headerShown: false,
+                    tabBarStyle: {
+                        backgroundColor: colors.tabBarBackground,
+                        borderTopColor: colors.tabBarBorder,
+                        borderTopWidth: 1,
+                        height: Platform.OS === 'ios' ? 88 : 68,
+                        paddingBottom: Platform.OS === 'ios' ? 24 : 8,
+                        paddingTop: 8,
+                    },
+                    tabBarActiveTintColor: colors.primary,
+                    tabBarInactiveTintColor: colors.tabBarInactive,
+                    tabBarLabelStyle: {
+                        fontSize: 10,
+                        fontWeight: '500',
+                    },
+                    // Disabled screen animation to prevent flash in dark mode
+                    // Tab icons still animate with spring scale effect
+                    animation: 'fade',
                 }}
-            />
-            <Tab.Screen
-                name="Analysis"
-                component={AnalysisScreen}
-                options={{
-                    tabBarIcon: ({ color, size, focused }) => (
-                        <AnimatedTabIcon
-                            name="pie-chart"
-                            size={size}
-                            color={color}
-                            focused={focused}
-                        />
-                    ),
-                    tabBarLabel: 'Analysis',
-                }}
-            />
-            <Tab.Screen
-                name="Cards"
-                component={RecommendationsScreen}
-                options={{
-                    tabBarIcon: ({ color, size, focused }) => (
-                        <AnimatedTabIcon
-                            name="credit-card"
-                            size={size}
-                            color={color}
-                            focused={focused}
-                        />
-                    ),
-                    tabBarLabel: 'Cards',
-                }}
-            />
-            <Tab.Screen
-                name="Profile"
-                component={ProfileScreen}
-                options={{
-                    tabBarIcon: ({ color, size, focused }) => (
-                        <AnimatedTabIcon
-                            name="person"
-                            size={size}
-                            color={color}
-                            focused={focused}
-                        />
-                    ),
-                    tabBarLabel: 'Profile',
-                }}
-            />
-        </Tab.Navigator>
+            >
+                <Tab.Screen
+                    name="Home"
+                    component={HomeScreen}
+                    options={{
+                        tabBarIcon: ({ color, size, focused }) => (
+                            <AnimatedTabIcon
+                                name="home"
+                                size={size}
+                                color={color}
+                                focused={focused}
+                            />
+                        ),
+                        tabBarLabel: 'Home',
+                    }}
+                />
+                <Tab.Screen
+                    name="Analysis"
+                    component={AnalysisScreen}
+                    options={{
+                        tabBarIcon: ({ color, size, focused }) => (
+                            <AnimatedTabIcon
+                                name="pie-chart"
+                                size={size}
+                                color={color}
+                                focused={focused}
+                            />
+                        ),
+                        tabBarLabel: 'Analysis',
+                    }}
+                />
+                <Tab.Screen
+                    name="Cards"
+                    component={RecommendationsScreen}
+                    options={{
+                        tabBarIcon: ({ color, size, focused }) => (
+                            <AnimatedTabIcon
+                                name="credit-card"
+                                size={size}
+                                color={color}
+                                focused={focused}
+                            />
+                        ),
+                        tabBarLabel: 'Cards',
+                    }}
+                />
+                <Tab.Screen
+                    name="Profile"
+                    component={ProfileScreen}
+                    options={{
+                        tabBarIcon: ({ color, size, focused }) => (
+                            <AnimatedTabIcon
+                                name="person"
+                                size={size}
+                                color={color}
+                                focused={focused}
+                            />
+                        ),
+                        tabBarLabel: 'Profile',
+                    }}
+                />
+            </Tab.Navigator>
+        </View>
     );
 }
 

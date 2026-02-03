@@ -32,6 +32,7 @@ import Animated, {
   withDelay,
   withTiming,
   withSequence,
+  withRepeat,
   Easing,
 } from 'react-native-reanimated';
 
@@ -44,6 +45,7 @@ export default function RecommendationsScreen() {
   const [selectedCards, setSelectedCards] = useState<string[]>([]);
   const [selectedFilter, setSelectedFilter] = useState('all');
   const [showTopPickHighlight, setShowTopPickHighlight] = useState(false);
+  const [showRefreshLoader, setShowRefreshLoader] = useState(false);
   const { user } = useAppSelector((state) => state.auth);
 
   // Animation values for top pick highlight
@@ -52,9 +54,27 @@ export default function RecommendationsScreen() {
   const savingsScale = useSharedValue(0);
   const savingsOpacity = useSharedValue(0);
 
+  // 3D Card flip animation values
+  const cardRotateY = useSharedValue(0);
+  const cardScale = useSharedValue(0.3);
+  const cardTranslateY = useSharedValue(-200);
+  const cardOpacity = useSharedValue(0);
+  const floatOffset = useSharedValue(0);
+  const backdropOpacity = useSharedValue(0);
+
   React.useEffect(() => {
     trigger();
   }, []);
+
+  // Handle pull-to-refresh with loader animation
+  const handleRefresh = () => {
+    setShowRefreshLoader(true);
+    trigger();
+    // Show loader for minimum 1.5 seconds for visual effect
+    setTimeout(() => {
+      setShowRefreshLoader(false);
+    }, 2000);
+  };
 
   // Trigger top pick highlight when data loads
   useEffect(() => {
@@ -62,18 +82,43 @@ export default function RecommendationsScreen() {
       // Delay to let screen render first
       const timer = setTimeout(() => {
         setShowTopPickHighlight(true);
-        // Animate card pop
-        topPickScale.value = withSequence(
-          withTiming(1.05, { duration: 300 }),
-          withSpring(1, { damping: 12 })
+
+        // Phase 1: Fade in backdrop
+        backdropOpacity.value = withTiming(1, { duration: 300 });
+
+        // Phase 2: Card pops out from top (small to normal) with fade in
+        cardOpacity.value = withTiming(1, { duration: 400 });
+        cardTranslateY.value = withTiming(0, { duration: 600, easing: Easing.bezier(0.25, 0.1, 0.25, 1) });
+        cardScale.value = withTiming(1, { duration: 600, easing: Easing.bezier(0.25, 0.1, 0.25, 1) });
+
+        // Phase 3: Card flips horizontally 3 times (after initial pop)
+        cardRotateY.value = withDelay(
+          600,
+          withSequence(
+            withTiming(180, { duration: 400, easing: Easing.bezier(0.4, 0, 0.6, 1) }),
+            withTiming(360, { duration: 400, easing: Easing.bezier(0.4, 0, 0.6, 1) })
+          )
         );
-        topPickOpacity.value = withTiming(1, { duration: 300 });
-        // Animate savings pop after card
+
+        // Phase 4: Start floating animation after flips (continuous)
+        floatOffset.value = withDelay(
+          2300,
+          withRepeat(
+            withSequence(
+              withTiming(8, { duration: 1500, easing: Easing.bezier(0.4, 0, 0.6, 1) }),
+              withTiming(-8, { duration: 1500, easing: Easing.bezier(0.4, 0, 0.6, 1) })
+            ),
+            -1,
+            true
+          )
+        );
+
+        // Phase 5: Savings amount pops after flips complete
         savingsScale.value = withDelay(
-          400,
+          1200,
           withSequence(
             withTiming(0, { duration: 0 }),
-            withSpring(1, { damping: 10, stiffness: 200 })
+            withSpring(1, { damping: 40, stiffness: 200 })
           )
         );
         savingsOpacity.value = withDelay(400, withTiming(1, { duration: 200 }));
@@ -81,6 +126,26 @@ export default function RecommendationsScreen() {
       return () => clearTimeout(timer);
     }
   }, [data]);
+
+  // Animated styles for 3D card flip
+  const cardAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: cardOpacity.value,
+    transform: [
+      { perspective: 1000 },
+      { translateY: cardTranslateY.value + floatOffset.value },
+      { scale: cardScale.value },
+      { rotateY: `${cardRotateY.value}deg` },
+    ],
+  }));
+
+  const savingsAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: savingsOpacity.value,
+    transform: [{ scale: savingsScale.value }],
+  }));
+
+  const backdropAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: backdropOpacity.value,
+  }));
 
   // Handle back button press - only show exit dialog when on main tab screen
   React.useEffect(() => {
@@ -169,6 +234,18 @@ export default function RecommendationsScreen() {
 
       <Header />
 
+      {/* Pull-to-Refresh Loader Overlay */}
+      {showRefreshLoader && (
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100 }}>
+          <CreditCardLoader
+            message="Refreshing cards..."
+            primaryColor={colors.primary}
+            backgroundColor={colors.background}
+            textColor={colors.textPrimary}
+          />
+        </View>
+      )}
+
       {/* Filter Chips */}
       <View className="pt-2 pb-4">
         <ScrollView
@@ -206,7 +283,7 @@ export default function RecommendationsScreen() {
         refreshControl={
           <RefreshControl
             refreshing={isFetching}
-            onRefresh={() => trigger()}
+            onRefresh={handleRefresh}
             tintColor={colors.primary}
           />
         }
@@ -531,7 +608,7 @@ export default function RecommendationsScreen() {
         animationType="none"
         statusBarTranslucent
       >
-        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.92)' }}>
+        <Animated.View style={[{ flex: 1, backgroundColor: 'rgba(0,0,0,0.92)' }, backdropAnimatedStyle]}>
           {/* Decorative Glow Effects */}
           <View style={{ position: 'absolute', top: '20%', left: '10%', width: 200, height: 200, borderRadius: 100, backgroundColor: colors.primary, opacity: 0.08 }} />
           <View style={{ position: 'absolute', bottom: '25%', right: '5%', width: 150, height: 150, borderRadius: 75, backgroundColor: colors.primary, opacity: 0.05 }} />
@@ -554,7 +631,7 @@ export default function RecommendationsScreen() {
                   <View style={{ position: 'absolute', top: 20, left: 20, right: 20, bottom: -10, backgroundColor: colors.primary, opacity: 0.15, borderRadius: 24, transform: [{ scale: 0.95 }] }} />
 
                   {/* Credit Card */}
-                  <View style={{ width: '100%', aspectRatio: 1.58, borderRadius: 20, overflow: 'hidden', shadowColor: colors.primary, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.4, shadowRadius: 30, elevation: 20 }}>
+                  <Animated.View style={[{ width: '100%', aspectRatio: 1.58, borderRadius: 20, overflow: 'hidden', shadowColor: colors.primary, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.4, shadowRadius: 30, elevation: 20 }, cardAnimatedStyle]}>
                     <LinearGradient
                       colors={['#2a2a2a', '#1a1a1a', '#0f0f0f']}
                       style={{ flex: 1, padding: 20 }}
@@ -596,11 +673,11 @@ export default function RecommendationsScreen() {
                         </View>
                       </View>
                     </LinearGradient>
-                  </View>
+                  </Animated.View>
                 </View>
 
                 {/* Savings Highlight - Premium Style */}
-                <View style={{ alignItems: 'center', marginBottom: 32 }}>
+                <Animated.View style={[{ alignItems: 'center', marginBottom: 32 }, savingsAnimatedStyle]}>
                   <Text style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12, textTransform: 'uppercase', letterSpacing: 2, marginBottom: 8 }}>
                     Est. Annual Savings
                   </Text>
@@ -613,7 +690,7 @@ export default function RecommendationsScreen() {
                     <MaterialIcons name="trending-up" size={16} color={colors.primary} />
                     <Text style={{ color: colors.primary, fontSize: 12, fontWeight: '600' }}>Based on your spending profile</Text>
                   </View>
-                </View>
+                </Animated.View>
 
                 {/* Continue Button - Premium */}
                 <TouchableOpacity
@@ -632,9 +709,9 @@ export default function RecommendationsScreen() {
               </Animated.View>
             )}
           </View>
-        </View>
-      </Modal>
-    </SafeAreaView>
+        </Animated.View>
+      </Modal >
+    </SafeAreaView >
   );
 }
 
