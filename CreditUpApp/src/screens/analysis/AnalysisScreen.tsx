@@ -14,9 +14,11 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function AnalysisScreen() {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const { colors, isDark } = useTheme();
 
     const categories = [
         { name: 'Food & Dining', amount: 840, budget: 1200, color: '#fb923c', icon: 'restaurant' },
@@ -68,17 +70,17 @@ export default function AnalysisScreen() {
     }, [navigation]);
 
     return (
-        <SafeAreaView className="flex-1 bg-background-dark" edges={['top']}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
             {/* Background Gradient Effects */}
             <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
                 <LinearGradient
-                    colors={['#46ec13', 'transparent']}
+                    colors={[colors.primary, 'transparent']}
                     style={{ flex: 1, borderRadius: 150 }}
                 />
             </View>
             <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
                 <LinearGradient
-                    colors={['#46ec13', 'transparent']}
+                    colors={[colors.primary, 'transparent']}
                     style={{ flex: 1, borderRadius: 100 }}
                 />
             </View>
@@ -91,10 +93,10 @@ export default function AnalysisScreen() {
             >
                 {/* Header */}
                 <View className="px-5 pt-4 pb-6">
-                    <Text className="text-white text-3xl font-bold mb-2">
+                    <Text style={{ color: colors.textPrimary }} className="text-3xl font-bold mb-2">
                         Spending Analysis
                     </Text>
-                    <Text className="text-text-secondary text-base">
+                    <Text style={{ color: colors.textSecondary }} className="text-base">
                         Track your expenses and stay within budget
                     </Text>
                 </View>
@@ -102,13 +104,19 @@ export default function AnalysisScreen() {
                 {/* Summary Cards */}
                 <View className="px-5 mb-8">
                     <View className="flex-row gap-3">
-                        <View className="flex-1 bg-surface-dark border border-white/10 p-4 rounded-2xl">
-                            <Text className="text-text-secondary text-xs mb-1">This Month</Text>
-                            <Text className="text-white text-2xl font-bold">{formatCurrency(2450)}</Text>
+                        <View
+                            className="flex-1 p-4 rounded-2xl"
+                            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                        >
+                            <Text style={{ color: colors.textSecondary }} className="text-xs mb-1">This Month</Text>
+                            <Text style={{ color: colors.textPrimary }} className="text-2xl font-bold">{formatCurrency(2450)}</Text>
                         </View>
-                        <View className="flex-1 bg-surface-dark border border-white/10 p-4 rounded-2xl">
-                            <Text className="text-text-secondary text-xs mb-1">Budget</Text>
-                            <Text className="text-white text-2xl font-bold">{formatCurrency(3500)}</Text>
+                        <View
+                            className="flex-1 p-4 rounded-2xl"
+                            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                        >
+                            <Text style={{ color: colors.textSecondary }} className="text-xs mb-1">Budget</Text>
+                            <Text style={{ color: colors.textPrimary }} className="text-2xl font-bold">{formatCurrency(3500)}</Text>
                         </View>
                     </View>
                 </View>
@@ -116,17 +124,20 @@ export default function AnalysisScreen() {
                 {/* Monthly Trend */}
                 <View className="px-5 mb-8">
                     <View className="flex-row justify-between items-center mb-4">
-                        <Text className="text-white text-lg font-bold">Monthly Trend</Text>
+                        <Text style={{ color: colors.textPrimary }} className="text-lg font-bold">Monthly Trend</Text>
                         <TouchableOpacity>
                             <Text className="text-primary text-sm font-semibold">View Chart</Text>
                         </TouchableOpacity>
                     </View>
 
-                    <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                    <View
+                        className="rounded-2xl p-4"
+                        style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                    >
                         <View className="flex-row justify-between mb-3">
-                            <Text className="text-text-secondary text-sm">Compared to last month</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-sm">Compared to last month</Text>
                             <View className="flex-row items-center gap-1">
-                                <MaterialIcons name="trending-down" size={16} color="#46ec13" />
+                                <MaterialIcons name="trending-down" size={16} color={colors.primary} />
                                 <Text className="text-primary text-sm font-bold">-12%</Text>
                             </View>
                         </View>
@@ -143,13 +154,13 @@ export default function AnalysisScreen() {
                         </View>
 
                         <View className="flex-row justify-between mt-3">
-                            <Text className="text-text-secondary text-xs">Mon</Text>
-                            <Text className="text-text-secondary text-xs">Tue</Text>
-                            <Text className="text-text-secondary text-xs">Wed</Text>
-                            <Text className="text-text-secondary text-xs">Thu</Text>
-                            <Text className="text-text-secondary text-xs">Fri</Text>
-                            <Text className="text-text-secondary text-xs">Sat</Text>
-                            <Text className="text-text-secondary text-xs">Sun</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Mon</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Tue</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Wed</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Thu</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Fri</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Sat</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-xs">Sun</Text>
                         </View>
                     </View>
                 </View>
@@ -157,7 +168,7 @@ export default function AnalysisScreen() {
                 {/* Category Breakdown */}
                 <View className="px-5 mb-8">
                     <View className="flex-row justify-between items-center mb-4">
-                        <Text className="text-white text-lg font-bold">Category Breakdown</Text>
+                        <Text style={{ color: colors.textPrimary }} className="text-lg font-bold">Category Breakdown</Text>
                     </View>
 
                     <View className="gap-4">
@@ -168,7 +179,8 @@ export default function AnalysisScreen() {
                             return (
                                 <TouchableOpacity
                                     key={index}
-                                    className="bg-surface-dark rounded-2xl p-4 border border-white/5"
+                                    className="rounded-2xl p-4"
+                                    style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
                                 >
                                     <View className="flex-row items-center justify-between mb-3">
                                         <View className="flex-row items-center gap-3 flex-1">
@@ -183,16 +195,16 @@ export default function AnalysisScreen() {
                                                 />
                                             </View>
                                             <View className="flex-1">
-                                                <Text className="text-white text-sm font-bold">
+                                                <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">
                                                     {category.name}
                                                 </Text>
-                                                <Text className="text-text-secondary text-xs">
+                                                <Text style={{ color: colors.textSecondary }} className="text-xs">
                                                     {formatCurrency(category.amount)} of {formatCurrency(category.budget)}
                                                 </Text>
                                             </View>
                                         </View>
                                         <View className="items-end">
-                                            <Text className="text-white text-base font-bold">
+                                            <Text style={{ color: colors.textPrimary }} className="text-base font-bold">
                                                 {formatCurrency(category.amount)}
                                             </Text>
                                             <Text
@@ -204,7 +216,10 @@ export default function AnalysisScreen() {
                                         </View>
                                     </View>
 
-                                    <View className="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                                    <View
+                                        className="w-full rounded-full h-2 overflow-hidden"
+                                        style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }}
+                                    >
                                         <View
                                             className={`h-2 rounded-full ${isOverBudget ? 'bg-red-500' : 'bg-primary'
                                                 }`}
@@ -228,17 +243,17 @@ export default function AnalysisScreen() {
 
                 {/* Insights */}
                 <View className="px-5 mb-8">
-                    <Text className="text-white text-lg font-bold mb-4">Insights & Tips</Text>
+                    <Text style={{ color: colors.textPrimary }} className="text-lg font-bold mb-4">Insights & Tips</Text>
 
                     <View className="gap-3">
                         <View className="bg-primary/10 border border-primary/20 rounded-2xl p-4">
                             <View className="flex-row items-start gap-3">
-                                <MaterialIcons name="lightbulb" size={20} color="#46ec13" />
+                                <MaterialIcons name="lightbulb" size={20} color={colors.primary} />
                                 <View className="flex-1">
-                                    <Text className="text-white text-sm font-bold mb-1">
+                                    <Text style={{ color: colors.textPrimary }} className="text-sm font-bold mb-1">
                                         Great Progress!
                                     </Text>
-                                    <Text className="text-text-secondary text-xs">
+                                    <Text style={{ color: colors.textSecondary }} className="text-xs">
                                         You've spent 12% less than last month. Keep it up!
                                     </Text>
                                 </View>
@@ -249,10 +264,10 @@ export default function AnalysisScreen() {
                             <View className="flex-row items-start gap-3">
                                 <MaterialIcons name="trending-up" size={20} color="#fb923c" />
                                 <View className="flex-1">
-                                    <Text className="text-white text-sm font-bold mb-1">
+                                    <Text style={{ color: colors.textPrimary }} className="text-sm font-bold mb-1">
                                         Food Spending Alert
                                     </Text>
-                                    <Text className="text-text-secondary text-xs">
+                                    <Text style={{ color: colors.textSecondary }} className="text-xs">
                                         You're at 70% of your food budget. Consider cooking at home more often.
                                     </Text>
                                 </View>
@@ -264,3 +279,4 @@ export default function AnalysisScreen() {
         </SafeAreaView>
     );
 }
+

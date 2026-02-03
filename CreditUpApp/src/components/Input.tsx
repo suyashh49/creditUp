@@ -8,6 +8,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useTheme } from '../context/ThemeContext';
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -23,39 +24,48 @@ export default function Input({
   containerStyle,
   ...props
 }: InputProps) {
+  const { colors } = useTheme();
+
   return (
     <View style={containerStyle}>
       {label && (
-        <Text className="text-white text-sm font-semibold mb-2">
+        <Text
+          style={{ color: colors.textPrimary }}
+          className="text-sm font-semibold mb-2"
+        >
           {label}
         </Text>
       )}
       <View
-        className={`flex-row items-center bg-surface-dark border rounded-xl px-4 ${
-          error ? 'border-red-500' : 'border-white/10'
-        }`}
+        className="flex-row items-center rounded-xl px-4"
+        style={{
+          backgroundColor: colors.surface,
+          borderWidth: 1,
+          borderColor: error ? colors.error : colors.border,
+        }}
       >
         {icon && (
           <MaterialIcons
             name={icon}
             size={20}
-            color="#a3b99d"
+            color={colors.textSecondary}
             style={{ marginRight: 12 }}
           />
         )}
         <TextInput
-          className="text-white text-base py-4"
-          style={{ flex: 1 }}
-          placeholderTextColor="#a3b99d"
+          className="text-base py-4"
+          style={{ flex: 1, color: colors.textPrimary }}
+          placeholderTextColor={colors.textSecondary}
           {...props}
         />
       </View>
       {error && (
-        <Text className="text-red-500 text-xs mt-1 ml-1">
+        <Text style={{ color: colors.error }} className="text-xs mt-1 ml-1">
           {error}
         </Text>
       )}
     </View>
   );
 }
+
 

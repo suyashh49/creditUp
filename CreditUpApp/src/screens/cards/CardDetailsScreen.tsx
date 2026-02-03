@@ -17,6 +17,7 @@ import { useGetCardByIdQuery } from '../../store/services/cardService';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 type CardDetailsScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'CardDetails'>;
@@ -29,6 +30,7 @@ export default function CardDetailsScreen({
 }: CardDetailsScreenProps) {
   const { cardId } = route.params;
   const { data, isLoading } = useGetCardByIdQuery(cardId);
+  const { colors, isDark } = useTheme();
 
   const formatCurrency = (amount: number) => {
     return `₹${amount.toLocaleString('en-IN')}`;
@@ -40,10 +42,13 @@ export default function CardDetailsScreen({
     }
   };
 
+  // Theme-aware card styles
+  const milestoneCardBg = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)';
+
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 bg-background-dark items-center justify-center">
-        <ActivityIndicator size="large" color="#46ec13" />
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </SafeAreaView>
     );
   }
@@ -52,24 +57,24 @@ export default function CardDetailsScreen({
 
   if (!card) {
     return (
-      <SafeAreaView className="flex-1 bg-background-dark items-center justify-center">
-        <Text className="text-white">Card not found</Text>
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: colors.textPrimary }}>Card not found</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
@@ -80,23 +85,23 @@ export default function CardDetailsScreen({
           className="w-12 h-12 items-center justify-center"
           onPress={() => navigation.goBack()}
         >
-          <MaterialIcons name="arrow-back" size={24} color="#fff" />
+          <MaterialIcons name="arrow-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
         <View className="items-center flex-1">
           <Header />
         </View>
         <TouchableOpacity className="w-12 h-12 items-center justify-center">
-          <MaterialIcons name="share" size={24} color="#fff" />
+          <MaterialIcons name="share" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
         <View className="px-6 pt-4">
           {/* Card Title */}
-          <Text className="text-white text-3xl font-bold mb-2">
+          <Text style={{ color: colors.textPrimary }} className="text-3xl font-bold mb-2">
             {card.card_name}
           </Text>
-          <Text className="text-text-secondary text-lg mb-6">
+          <Text style={{ color: colors.textSecondary }} className="text-lg mb-6">
             {card.bank_name}
           </Text>
 
@@ -104,20 +109,20 @@ export default function CardDetailsScreen({
           <Card title="Fees & Charges" icon="account-balance-wallet" style={{ marginBottom: 20 }}>
             <View className="space-y-3">
               <View className="flex-row justify-between items-center">
-                <Text className="text-text-secondary">Joining Fee</Text>
-                <Text className="text-white font-bold">
+                <Text style={{ color: colors.textSecondary }}>Joining Fee</Text>
+                <Text style={{ color: colors.textPrimary }} className="font-bold">
                   {formatCurrency(card.fees.joining)}
                 </Text>
               </View>
               <View className="flex-row justify-between items-center">
-                <Text className="text-text-secondary">Annual Fee</Text>
-                <Text className="text-white font-bold">
+                <Text style={{ color: colors.textSecondary }}>Annual Fee</Text>
+                <Text style={{ color: colors.textPrimary }} className="font-bold">
                   {formatCurrency(card.fees.annual)}
                 </Text>
               </View>
               {card.fees.waiver_spend > 0 && (
                 <View className="bg-primary/10 border border-primary/20 p-3 rounded-lg mt-2">
-                  <Text className="text-text-secondary text-sm">
+                  <Text style={{ color: colors.textSecondary }} className="text-sm">
                     Fee waiver on annual spend of{' '}
                     <Text className="text-primary font-bold">
                       {formatCurrency(card.fees.waiver_spend)}
@@ -132,14 +137,14 @@ export default function CardDetailsScreen({
           <Card title="Eligibility" icon="person" style={{ marginBottom: 20 }}>
             <View className="space-y-3">
               <View className="flex-row items-start">
-                <MaterialIcons name="check-circle" size={18} color="#46ec13" style={{ marginRight: 8, marginTop: 2 }} />
-                <Text className="flex-1 text-text-secondary">
+                <MaterialIcons name="check-circle" size={18} color={colors.primary} style={{ marginRight: 8, marginTop: 2 }} />
+                <Text style={{ color: colors.textSecondary }} className="flex-1">
                   Minimum Income: {formatCurrency(card.min_income)}/month
                 </Text>
               </View>
               <View className="flex-row items-start">
-                <MaterialIcons name="check-circle" size={18} color="#46ec13" style={{ marginRight: 8, marginTop: 2 }} />
-                <Text className="flex-1 text-text-secondary">
+                <MaterialIcons name="check-circle" size={18} color={colors.primary} style={{ marginRight: 8, marginTop: 2 }} />
+                <Text style={{ color: colors.textSecondary }} className="flex-1">
                   Minimum Credit Score: {card.min_credit_score}
                 </Text>
               </View>
@@ -154,10 +159,10 @@ export default function CardDetailsScreen({
                   <MaterialIcons
                     name="check-circle"
                     size={18}
-                    color="#46ec13"
+                    color={colors.primary}
                     style={{ marginRight: 8, marginTop: 2 }}
                   />
-                  <Text className="flex-1 text-text-secondary">{feature}</Text>
+                  <Text style={{ color: colors.textSecondary }} className="flex-1">{feature}</Text>
                 </View>
               ))}
             </View>
@@ -170,7 +175,7 @@ export default function CardDetailsScreen({
                 if (value > 0) {
                   return (
                     <View key={key} className="flex-row justify-between items-center py-2">
-                      <Text className="text-text-secondary capitalize">
+                      <Text style={{ color: colors.textSecondary }} className="capitalize">
                         {key.replace(/_/g, ' ')}
                       </Text>
                       <Text className="text-primary font-bold">
@@ -188,11 +193,11 @@ export default function CardDetailsScreen({
           {card.milestone_benefits && card.milestone_benefits.length > 0 && (
             <Card title="Milestone Benefits" icon="flag" style={{ marginBottom: 20 }}>
               {card.milestone_benefits.map((milestone: any, index: number) => (
-                <View key={index} className="bg-white/5 p-4 rounded-xl mb-3">
-                  <Text className="text-white font-bold mb-1">
+                <View key={index} className="p-4 rounded-xl mb-3" style={{ backgroundColor: milestoneCardBg }}>
+                  <Text style={{ color: colors.textPrimary }} className="font-bold mb-1">
                     Spend {formatCurrency(milestone.spend_amount)}
                   </Text>
-                  <Text className="text-text-secondary text-sm mb-2">
+                  <Text style={{ color: colors.textSecondary }} className="text-sm mb-2">
                     {milestone.description}
                   </Text>
                   <Text className="text-primary font-bold">
@@ -231,4 +236,3 @@ export default function CardDetailsScreen({
     </SafeAreaView>
   );
 }
-

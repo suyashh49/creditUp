@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   ImageBackground,
-  StatusBar,
   Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,26 +12,27 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import Header from '../components/Header';
+import { useTheme } from '../context/ThemeContext';
 
 type WelcomeScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Welcome'>;
 };
 
 export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
-  return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
-      <StatusBar barStyle="light-content" backgroundColor="#131811" />
+  const { colors, isDark } = useTheme();
 
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
@@ -49,12 +49,12 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
             <View className="w-full mb-6">
 
               <Animated.View
-                className="relative w-full rounded-[32px] bg-surface-dark"
+                className="relative w-full rounded-[32px]"
                 style={{
                   aspectRatio: 4 / 4,
                   maxHeight: 420,
                   padding: 4,
-
+                  backgroundColor: colors.surface,
                 }}
               >
                 {/* Card image wrapper so the image fully covers this area only */}
@@ -77,10 +77,14 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
 
                     {/* Gradient Overlay to blend into background */}
                     <LinearGradient
-                      colors={[
+                      colors={isDark ? [
                         'rgba(19,24,17,0.0)',
                         'rgba(19,24,17,0.4)',
                         '#131811',
+                      ] : [
+                        'rgba(255,255,255,0.0)',
+                        'rgba(255,255,255,0.4)',
+                        '#ffffff',
                       ]}
                       locations={[0, 0.45, 1]}
                       style={{
@@ -97,15 +101,22 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
                 </View>
 
                 {/* Security Badge */}
-                <View className="absolute bottom-6 left-6 right-6 bg-white/10 border border-white/10 p-4 rounded-2xl flex flex-row items-center gap-3">
+                <View
+                  className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl flex flex-row items-center gap-3"
+                  style={{
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
+                    borderWidth: 1,
+                    borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'
+                  }}
+                >
                   <View className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-                    <MaterialIcons name="verified-user" size={20} color="#46ec13" />
+                    <MaterialIcons name="verified-user" size={20} color={colors.primary} />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-white text-xs font-bold uppercase opacity-80 mb-1">
+                    <Text style={{ color: colors.textPrimary, opacity: 0.8 }} className="text-xs font-bold uppercase mb-1">
                       BANK LEVEL SECURITY
                     </Text>
-                    <Text className="text-white text-sm font-medium">
+                    <Text style={{ color: colors.textPrimary }} className="text-sm font-medium">
                       AES-256 Bit Encryption
                     </Text>
                   </View>
@@ -115,13 +126,13 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
 
             {/* Text Content */}
             <View className="w-full px-6 items-center">
-              <Text className="text-white text-[32px] font-extrabold text-center mb-4">
+              <Text style={{ color: colors.textPrimary }} className="text-[32px] font-extrabold text-center mb-4">
                 Your First Salary,{'\n'}
                 <Text className="text-primary">Maximized.</Text>
               </Text>
               <Text
-                className="text-[#a3b99d] text-base font-medium text-center"
-                style={{ lineHeight: 24, maxWidth: 320 }}
+                style={{ color: colors.textSecondary, lineHeight: 24, maxWidth: 320 }}
+                className="text-base font-medium text-center"
               >
                 CreditUp analyzes your spending to find the perfect credit card
                 match. Build credit smart, right from day one.
@@ -130,7 +141,7 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
           </View>
 
           {/* Footer */}
-          <View className="w-full px-4 pt-6 pb-6 bg-background-dark">
+          <View style={{ backgroundColor: colors.background }} className="w-full px-4 pt-6 pb-6">
             <View className="flex flex-col gap-4 items-center">
               <TouchableOpacity
                 className="w-full h-14 items-center justify-center rounded-full bg-primary px-8 active:opacity-90"
@@ -138,16 +149,16 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
                 onPress={() => navigation.navigate('Login')}
               >
                 <View className="flex flex-row items-center justify-center gap-2">
-                  <Text className="text-background-dark font-bold text-lg">
+                  <Text style={{ color: colors.primaryDark }} className="font-bold text-lg">
                     Get Started
                   </Text>
-                  <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+                  <MaterialIcons name="arrow-forward" size={20} color={colors.primaryDark} />
                 </View>
               </TouchableOpacity>
 
               <View className="flex flex-row items-center gap-2 opacity-60">
-                <MaterialIcons name="check-circle" size={14} color="#a3b99d" />
-                <Text className="text-[#a3b99d] text-xs font-medium">
+                <MaterialIcons name="check-circle" size={14} color={colors.textSecondary} />
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-medium">
                   No impact on credit score to check
                 </Text>
               </View>
@@ -158,4 +169,5 @@ export default function WelcomeScreen({ navigation }: WelcomeScreenProps) {
     </SafeAreaView>
   );
 }
+
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialIcons } from '@expo/vector-icons';
 import { View, Platform } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 
 // Import screens
 import HomeScreen from '../screens/home/HomeScreen';
@@ -12,20 +13,22 @@ import ProfileScreen from '../screens/profile/ProfileScreen';
 const Tab = createBottomTabNavigator();
 
 export default function MainTabNavigator() {
+    const { colors } = useTheme();
+
     return (
         <Tab.Navigator
             screenOptions={{
                 headerShown: false,
                 tabBarStyle: {
-                    backgroundColor: '#131811',
-                    borderTopColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: colors.tabBarBackground,
+                    borderTopColor: colors.tabBarBorder,
                     borderTopWidth: 1,
                     height: Platform.OS === 'ios' ? 88 : 68,
                     paddingBottom: Platform.OS === 'ios' ? 24 : 8,
                     paddingTop: 8,
                 },
-                tabBarActiveTintColor: '#46ec13',
-                tabBarInactiveTintColor: '#a3b99d',
+                tabBarActiveTintColor: colors.primary,
+                tabBarInactiveTintColor: colors.tabBarInactive,
                 tabBarLabelStyle: {
                     fontSize: 10,
                     fontWeight: '500',
@@ -99,3 +102,4 @@ export default function MainTabNavigator() {
         </Tab.Navigator>
     );
 }
+

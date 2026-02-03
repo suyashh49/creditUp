@@ -18,6 +18,7 @@ import { setSpendingCompleted } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
+import { useTheme } from '../../context/ThemeContext';
 
 type SpendingProfilerScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'SpendingProfiler'>;
@@ -106,6 +107,7 @@ export default function SpendingProfilerScreen({
   const { data: profileData, isLoading: isProfileLoading } = useGetUserProfileQuery();
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
   const { profile } = useAppSelector((state) => state.user);
+  const { colors, isDark } = useTheme();
 
   // Calculate smart defaults based on monthly income
   const calculateSmartDefaults = () => {
@@ -130,6 +132,14 @@ export default function SpendingProfilerScreen({
 
   // State for temporary text input values (for editable estimate fields)
   const [tempTextValues, setTempTextValues] = useState<{ [key: string]: string }>({});
+
+  // Theme-aware card styles
+  const cardBgColor = isDark ? '#1e271c' : '#ffffff';
+  const cardBorderColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)';
+  const footerBgColor = isDark ? '#1e271c' : '#ffffff';
+  const footerGradient = isDark
+    ? ['transparent', '#142210', '#142210'] as const
+    : ['transparent', '#ffffff', '#ffffff'] as const;
 
   const updateSpending = (key: string, value: number) => {
     setSpending({ ...spending, [key]: Math.round(value) });
@@ -183,7 +193,7 @@ export default function SpendingProfilerScreen({
           title: 'Smart Predictions',
           message: `We've prefilled spending estimates based on your monthly income of ₹${monthlyIncome.toLocaleString('en-IN')}. Feel free to adjust these values to match your actual spending.`,
           icon: 'auto-awesome',
-          iconColor: '#46ec13',
+          iconColor: colors.primary,
           buttons: [{ text: 'Got it', style: 'default' }]
         });
       }
@@ -198,7 +208,7 @@ export default function SpendingProfilerScreen({
 
   const getRiskScore = () => {
     const total = calculateTotal();
-    if (total < 20000) return { text: 'Low Risk', color: '#46ec13', icon: 'verified-user' };
+    if (total < 20000) return { text: 'Low Risk', color: colors.primary, icon: 'verified-user' };
     if (total < 50000) return { text: 'Medium Risk', color: '#3b82f6', icon: 'shield' };
     return { text: 'High Risk', color: '#f59e0b', icon: 'warning' };
   };
@@ -236,7 +246,7 @@ export default function SpendingProfilerScreen({
         title: 'Success',
         message: "Spending profile saved! Now let's find your perfect credit card.",
         icon: 'check-circle',
-        iconColor: '#46ec13',
+        iconColor: colors.primary,
         buttons: [{ text: 'Continue', onPress: () => navigation.navigate('MainTabs'), style: 'default' }]
       });
     } catch (error: any) {
@@ -250,23 +260,6 @@ export default function SpendingProfilerScreen({
     }
   };
 
-  // const handleSkip = () => {
-  //   Alert.alert(
-  //     'Skip Spending Profile?',
-  //     'We recommend filling this out for accurate recommendations.',
-  //     [
-  //       { text: 'Cancel', style: 'cancel' },
-  //       {
-  //         text: 'Skip',
-  //         onPress: () => {
-  //           dispatch(setSpendingCompleted(true));
-  //           navigation.navigate('Recommendations');
-  //         },
-  //       },
-  //     ]
-  //   );
-  // };
-
   const riskScore = getRiskScore();
 
   // Group categories by section
@@ -278,17 +271,17 @@ export default function SpendingProfilerScreen({
   }));
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
@@ -301,14 +294,14 @@ export default function SpendingProfilerScreen({
       <View className="px-6 pt-2 pb-4">
         <View className="flex-row justify-between items-end mb-2">
           <View className="flex-1">
-            <Text className="text-white text-[32px] font-extrabold leading-tight">
+            <Text style={{ color: colors.textPrimary }} className="text-[32px] font-extrabold leading-tight">
               Calibrate{'\t'}
               <Text className="text-primary">Your Spend</Text>
             </Text>
           </View>
-          <MaterialIcons name="equalizer" size={32} color="#46ec13" style={{ opacity: 0.8 }} />
+          <MaterialIcons name="equalizer" size={32} color={colors.primary} style={{ opacity: 0.8 }} />
         </View>
-        <Text className="text-gray-400 text-sm font-medium leading-normal">
+        <Text style={{ color: colors.textSecondary }} className="text-sm font-medium leading-normal">
           Tell us where your money goes to find your perfect card match.
         </Text>
       </View>
@@ -323,30 +316,31 @@ export default function SpendingProfilerScreen({
           <View key={section.title} className={sectionIdx > 0 ? 'mt-6' : ''}>
             {/* Section Header */}
             <View className="flex-row items-center gap-2 px-2 mb-4">
-              <MaterialIcons name={section.icon as any} size={20} color="#46ec13" />
-              <Text className="text-white text-lg font-bold">{section.title}</Text>
+              <MaterialIcons name={section.icon as any} size={20} color={colors.primary} />
+              <Text style={{ color: colors.textPrimary }} className="text-lg font-bold">{section.title}</Text>
             </View>
 
             {/* Category Cards */}
             {section.categories.map((category) => (
               <View
                 key={category.key}
-                className="bg-[#1e271c] rounded-2xl p-5 mb-4 border border-white/5"
+                className="rounded-2xl p-5 mb-4"
+                style={{ backgroundColor: cardBgColor, borderWidth: 1, borderColor: cardBorderColor }}
               >
                 {/* Card Header */}
                 <View className="flex-row justify-between items-start mb-4">
                   <View className="flex-1">
-                    <Text className="text-white text-base font-bold mb-1">
+                    <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-1">
                       {category.label}
                     </Text>
-                    <Text className="text-gray-400 text-xs">
+                    <Text style={{ color: colors.textSecondary }} className="text-xs">
                       {category.subtitle}
                     </Text>
                   </View>
                   <MaterialIcons
                     name={category.icon as any}
                     size={24}
-                    color="#9ca3af"
+                    color={colors.textSecondary}
                   />
                 </View>
 
@@ -354,14 +348,15 @@ export default function SpendingProfilerScreen({
                 {category.inputType === 'text' ? (
                   <View className="relative">
                     <View className="absolute left-4 top-0 bottom-0 justify-center z-10">
-                      <Text className="text-gray-500 font-bold text-xl">
+                      <Text style={{ color: colors.textSecondary }} className="font-bold text-xl">
                         ₹
                       </Text>
                     </View>
                     <TextInput
-                      className="w-full bg-black/20 text-white font-bold text-xl rounded-lg py-3 pl-10 pr-4 border-2 border-transparent focus:border-primary"
+                      className="w-full font-bold text-xl rounded-lg py-3 pl-10 pr-4 border-2 border-transparent focus:border-primary"
+                      style={{ backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.03)', color: colors.textPrimary }}
                       placeholder="0"
-                      placeholderTextColor="#ffffff20"
+                      placeholderTextColor={colors.textSecondary}
                       value={spending[category.key] ? spending[category.key].toString() : ''}
                       onChangeText={(text) => {
                         const numValue = parseInt(text.replace(/[^0-9]/g, '')) || 0;
@@ -373,7 +368,7 @@ export default function SpendingProfilerScreen({
                 ) : (
                   <View>
                     <View className="flex-row justify-between items-end mb-2">
-                      <Text className="text-xs text-gray-400 font-mono tracking-wide">
+                      <Text style={{ color: colors.textSecondary }} className="text-xs font-mono tracking-wide">
                         ESTIMATE
                       </Text>
                       <View className="flex-row items-center">
@@ -425,18 +420,18 @@ export default function SpendingProfilerScreen({
                           setTempTextValues(newTempValues);
                         }
                       }}
-                      minimumTrackTintColor="#46ec13"
-                      maximumTrackTintColor="#ffffff20"
-                      thumbTintColor="#46ec13"
+                      minimumTrackTintColor={colors.primary}
+                      maximumTrackTintColor={isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)'}
+                      thumbTintColor={colors.primary}
                     />
                     <View className="flex-row justify-between mt-1">
-                      <Text className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">
+                      <Text style={{ color: colors.textSecondary }} className="text-[10px] uppercase font-bold tracking-wider">
                         Low
                       </Text>
-                      <Text className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">
+                      <Text style={{ color: colors.textSecondary }} className="text-[10px] uppercase font-bold tracking-wider">
                         Avg
                       </Text>
-                      <Text className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">
+                      <Text style={{ color: colors.textSecondary }} className="text-[10px] uppercase font-bold tracking-wider">
                         High
                       </Text>
                     </View>
@@ -454,24 +449,27 @@ export default function SpendingProfilerScreen({
       <View className="absolute bottom-0 left-0 right-0 z-30">
         {/* Gradient overlay */}
         <LinearGradient
-          colors={['transparent', '#142210', '#142210']}
+          colors={footerGradient}
           style={{ position: 'absolute', top: -15, left: 0, right: 0, height: 40 }}
           pointerEvents="none"
         />
 
-        <View className="bg-[#1e271c] border-t border-white/10 px-5 pt-4 pb-8 rounded-t-3xl">
+        <View
+          className="border-t px-5 pt-4 pb-8 rounded-t-3xl"
+          style={{ backgroundColor: footerBgColor, borderColor: colors.borderLight }}
+        >
           <View className="flex-row items-center justify-between mb-4">
             <View className="flex-1">
-              <Text className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">
+              <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold uppercase tracking-wider mb-1">
                 Total Monthly
               </Text>
-              <Text className="text-white text-2xl font-mono font-extrabold">
+              <Text style={{ color: colors.textPrimary }} className="text-2xl font-mono font-extrabold">
                 ₹{calculateTotal().toLocaleString('en-IN')}
               </Text>
             </View>
-            <View className="h-10 w-px bg-white/10 mx-4" />
+            <View className="h-10 w-px mx-4" style={{ backgroundColor: colors.borderLight }} />
             <View className="items-end">
-              <Text className="text-gray-400 text-xs font-semibold mb-1">
+              <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold mb-1">
                 Risk Score
               </Text>
               <View className="flex-row items-center gap-1">
@@ -488,20 +486,11 @@ export default function SpendingProfilerScreen({
             onPress={handleSaveSpending}
             disabled={isLoading}
           >
-            <Text className="text-black text-lg font-bold">
+            <Text style={{ color: colors.primaryDark }} className="text-lg font-bold">
               {isLoading ? 'Analyzing...' : 'Analyze Profile'}
             </Text>
-            <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+            <MaterialIcons name="arrow-forward" size={20} color={colors.primaryDark} />
           </TouchableOpacity>
-
-          {/* <TouchableOpacity
-            className="py-2"
-            onPress={handleSkip}
-          >
-            <Text className="text-gray-400 text-sm text-center font-medium">
-              Skip for now
-            </Text>
-          </TouchableOpacity> */}
         </View>
       </View>
 
@@ -518,3 +507,4 @@ export default function SpendingProfilerScreen({
     </SafeAreaView>
   );
 }
+

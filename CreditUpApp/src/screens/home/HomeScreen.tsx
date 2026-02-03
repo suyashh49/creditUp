@@ -15,10 +15,12 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function HomeScreen() {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
     const { alertConfig, showAlert, hideAlert } = useCustomAlert();
+    const { colors, isDark } = useTheme();
 
     const formatCurrency = (amount: number) => {
         return `₹${amount.toLocaleString('en-IN')}`;
@@ -29,11 +31,6 @@ export default function HomeScreen() {
         const backAction = () => {
             const parent = navigation.getParent();
             const parentState = parent?.getState();
-
-            // if (parentState && parentState.routes.length > 1) {
-            //     parent?.goBack();
-            //     return true;
-            // }
 
             showAlert({
                 title: 'Exit App',
@@ -65,17 +62,17 @@ export default function HomeScreen() {
     }, [navigation]);
 
     return (
-        <SafeAreaView className="flex-1 bg-background-dark" edges={['top']}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
             {/* Background Gradient Effects */}
             <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
                 <LinearGradient
-                    colors={['#46ec13', 'transparent']}
+                    colors={[colors.primary, 'transparent']}
                     style={{ flex: 1, borderRadius: 150 }}
                 />
             </View>
             <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
                 <LinearGradient
-                    colors={['#46ec13', 'transparent']}
+                    colors={[colors.primary, 'transparent']}
                     style={{ flex: 1, borderRadius: 100 }}
                 />
             </View>
@@ -88,18 +85,18 @@ export default function HomeScreen() {
             >
                 {/* Total Balance Summary */}
                 <View className="px-6 pt-6 pb-8">
-                    <Text className="text-text-secondary text-sm font-medium mb-3">
+                    <Text style={{ color: colors.textSecondary }} className="text-sm font-medium mb-3">
                         Total Outstanding Balance
                     </Text>
                     <View className="flex-row items-baseline gap-3 mb-2">
-                        <Text className="text-white text-5xl font-extrabold">
+                        <Text style={{ color: colors.textPrimary }} className="text-5xl font-extrabold">
                             {formatCurrency(2450)}
                         </Text>
                         <View className="bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/20">
                             <Text className="text-red-500 text-xs font-bold">+2.4%</Text>
                         </View>
                     </View>
-                    <Text className="text-text-secondary text-sm">
+                    <Text style={{ color: colors.textSecondary }} className="text-sm">
                         Next payment due in 5 days
                     </Text>
                 </View>
@@ -117,7 +114,7 @@ export default function HomeScreen() {
                         <View style={{ width: 300, marginRight: 16 }}>
                             <View className="relative overflow-hidden rounded-2xl" style={{ height: 180 }}>
                                 <LinearGradient
-                                    colors={['#2a3528', '#1a2318']}
+                                    colors={isDark ? ['#2a3528', '#1a2318'] : ['#374151', '#1f2937']}
                                     style={{ flex: 1, padding: 20 }}
                                 >
                                     {/* Card Header */}
@@ -207,46 +204,58 @@ export default function HomeScreen() {
                     {/* Pagination Dots */}
                     <View className="flex-row justify-center items-center mt-4" style={{ gap: 6 }}>
                         <View className="w-6 h-1.5 rounded-full bg-primary" />
-                        <View className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                        <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }} />
                     </View>
                 </View>
 
                 {/* Quick Actions */}
                 <View className="px-6 mb-10">
-                    <Text className="text-white text-xl font-bold mb-5">Quick Actions</Text>
+                    <Text style={{ color: colors.textPrimary }} className="text-xl font-bold mb-5">Quick Actions</Text>
                     <View className="flex-row justify-between gap-3">
                         <TouchableOpacity className="items-center flex-1">
-                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
-                                <MaterialIcons name="payment" size={26} color="#46ec13" />
+                            <View
+                                className="w-16 h-16 rounded-2xl items-center justify-center mb-3"
+                                style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                            >
+                                <MaterialIcons name="payment" size={26} color={colors.primary} />
                             </View>
-                            <Text className="text-white text-sm font-medium text-center">
+                            <Text style={{ color: colors.textPrimary }} className="text-sm font-medium text-center">
                                 Pay Bill
                             </Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity className="items-center flex-1">
-                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
-                                <MaterialIcons name="receipt-long" size={26} color="#46ec13" />
+                            <View
+                                className="w-16 h-16 rounded-2xl items-center justify-center mb-3"
+                                style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                            >
+                                <MaterialIcons name="receipt-long" size={26} color={colors.primary} />
                             </View>
-                            <Text className="text-white text-sm font-medium text-center">
+                            <Text style={{ color: colors.textPrimary }} className="text-sm font-medium text-center">
                                 Statement
                             </Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity className="items-center flex-1">
-                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
-                                <MaterialIcons name="ac-unit" size={26} color="#46ec13" />
+                            <View
+                                className="w-16 h-16 rounded-2xl items-center justify-center mb-3"
+                                style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                            >
+                                <MaterialIcons name="ac-unit" size={26} color={colors.primary} />
                             </View>
-                            <Text className="text-white text-sm font-medium text-center">
+                            <Text style={{ color: colors.textPrimary }} className="text-sm font-medium text-center">
                                 Freeze
                             </Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity className="items-center flex-1">
-                            <View className="w-16 h-16 rounded-2xl bg-surface-dark items-center justify-center mb-3 border border-white/5">
-                                <MaterialIcons name="more-horiz" size={26} color="#46ec13" />
+                            <View
+                                className="w-16 h-16 rounded-2xl items-center justify-center mb-3"
+                                style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                            >
+                                <MaterialIcons name="more-horiz" size={26} color={colors.primary} />
                             </View>
-                            <Text className="text-white text-sm font-medium text-center">
+                            <Text style={{ color: colors.textPrimary }} className="text-sm font-medium text-center">
                                 More
                             </Text>
                         </TouchableOpacity>
@@ -256,87 +265,102 @@ export default function HomeScreen() {
                 {/* Spending Analysis Preview */}
                 <View className="px-6 mb-10">
                     <View className="flex-row justify-between items-center mb-5">
-                        <Text className="text-white text-xl font-bold">Spending Analysis</Text>
+                        <Text style={{ color: colors.textPrimary }} className="text-xl font-bold">Spending Analysis</Text>
                         <TouchableOpacity onPress={() => navigation.navigate('Analysis')}>
                             <Text className="text-primary text-sm font-bold">See All</Text>
                         </TouchableOpacity>
                     </View>
 
-                    <View className="bg-surface-dark rounded-3xl p-6 border border-white/5">
+                    <View
+                        className="rounded-3xl p-6"
+                        style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                    >
                         <View className="flex-row items-center justify-between mb-5">
                             <View className="flex-row items-center gap-4 flex-1">
                                 <View className="w-12 h-12 rounded-2xl bg-orange-500/15 items-center justify-center border border-orange-500/20">
                                     <MaterialIcons name="restaurant" size={22} color="#fb923c" />
                                 </View>
                                 <View className="flex-1">
-                                    <Text className="text-white text-base font-bold mb-1">Food & Dining</Text>
-                                    <Text className="text-text-secondary text-xs">Most frequent category</Text>
+                                    <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-1">Food & Dining</Text>
+                                    <Text style={{ color: colors.textSecondary }} className="text-xs">Most frequent category</Text>
                                 </View>
                             </View>
-                            <Text className="text-white text-xl font-bold">{formatCurrency(840)}</Text>
+                            <Text style={{ color: colors.textPrimary }} className="text-xl font-bold">{formatCurrency(840)}</Text>
                         </View>
 
-                        <View className="w-full bg-white/5 rounded-full h-2.5 mb-3 overflow-hidden">
+                        <View
+                            className="w-full rounded-full h-2.5 mb-3 overflow-hidden"
+                            style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }}
+                        >
                             <View className="bg-orange-400 h-2.5 rounded-full" style={{ width: '70%' }} />
                         </View>
 
                         <View className="flex-row justify-between">
-                            <Text className="text-text-secondary text-sm">{formatCurrency(840)} spent</Text>
-                            <Text className="text-white/60 text-sm font-medium">Budget {formatCurrency(1200)}</Text>
+                            <Text style={{ color: colors.textSecondary }} className="text-sm">{formatCurrency(840)} spent</Text>
+                            <Text style={{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }} className="text-sm font-medium">Budget {formatCurrency(1200)}</Text>
                         </View>
                     </View>
                 </View>
 
                 {/* Recent Transactions */}
                 <View className="px-6 pb-4">
-                    <Text className="text-white text-xl font-bold mb-5">Recent Transactions</Text>
+                    <Text style={{ color: colors.textPrimary }} className="text-xl font-bold mb-5">Recent Transactions</Text>
 
                     <View className="gap-3">
                         {/* Transaction 1 */}
-                        <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                        <View
+                            className="rounded-2xl p-4"
+                            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                        >
                             <View className="flex-row items-center justify-between">
                                 <View className="flex-row items-center gap-4 flex-1">
                                     <View className="w-11 h-11 rounded-xl bg-red-500/15 items-center justify-center border border-red-500/20">
                                         <MaterialIcons name="restaurant" size={22} color="#ef4444" />
                                     </View>
                                     <View className="flex-1">
-                                        <Text className="text-white text-base font-bold mb-1">Uber Eats</Text>
-                                        <Text className="text-text-secondary text-xs">Today, 12:42 PM</Text>
+                                        <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-1">Uber Eats</Text>
+                                        <Text style={{ color: colors.textSecondary }} className="text-xs">Today, 12:42 PM</Text>
                                     </View>
                                 </View>
-                                <Text className="text-white text-base font-bold">-₹24.50</Text>
+                                <Text style={{ color: colors.textPrimary }} className="text-base font-bold">-₹24.50</Text>
                             </View>
                         </View>
 
                         {/* Transaction 2 */}
-                        <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                        <View
+                            className="rounded-2xl p-4"
+                            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                        >
                             <View className="flex-row items-center justify-between">
                                 <View className="flex-row items-center gap-4 flex-1">
                                     <View className="w-11 h-11 rounded-xl bg-purple-500/15 items-center justify-center border border-purple-500/20">
                                         <MaterialIcons name="movie" size={22} color="#a855f7" />
                                     </View>
                                     <View className="flex-1">
-                                        <Text className="text-white text-base font-bold mb-1">Netflix Subscription</Text>
-                                        <Text className="text-text-secondary text-xs">Yesterday</Text>
+                                        <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-1">Netflix Subscription</Text>
+                                        <Text style={{ color: colors.textSecondary }} className="text-xs">Yesterday</Text>
                                     </View>
                                 </View>
-                                <Text className="text-white text-base font-bold">-₹15.99</Text>
+                                <Text style={{ color: colors.textPrimary }} className="text-base font-bold">-₹15.99</Text>
                             </View>
                         </View>
 
                         {/* Transaction 3 */}
-                        <View className="bg-surface-dark rounded-2xl p-4 border border-white/5">
+                        <View
+                            className="rounded-2xl p-4"
+                            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+                        >
                             <View className="flex-row items-center justify-between">
                                 <View className="flex-row items-center gap-4 flex-1">
                                     <View className="w-11 h-11 rounded-xl bg-blue-500/15 items-center justify-center border border-blue-500/20">
                                         <MaterialIcons name="store" size={22} color="#3b82f6" />
                                     </View>
                                     <View className="flex-1">
-                                        <Text className="text-white text-base font-bold mb-1">Apple Store</Text>
-                                        <Text className="text-text-secondary text-xs">Oct 24</Text>
+                                        <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-1">Apple Store</Text>
+                                        <Text style={{ color: colors.textSecondary }} className="text-xs">Oct 24</Text>
                                     </View>
                                 </View>
-                                <Text className="text-white text-base font-bold">-₹899.00</Text>
+                                <Text style={{ color: colors.textPrimary }} className="text-base font-bold">-₹899.00</Text>
                             </View>
                         </View>
                     </View>
@@ -356,3 +380,4 @@ export default function HomeScreen() {
         </SafeAreaView>
     );
 }
+

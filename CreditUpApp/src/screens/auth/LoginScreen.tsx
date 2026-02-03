@@ -22,6 +22,7 @@ import Button from '../../components/Button';
 import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
+import { useTheme } from '../../context/ThemeContext';
 
 type LoginScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Login'>;
@@ -31,6 +32,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
+  const { colors, isDark } = useTheme();
 
   const [loginMethod, setLoginMethod] = useState<'email' | 'mobile'>('email');
   const [email, setEmail] = useState('');
@@ -132,38 +134,29 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
     }
   };
 
+  // Theme-aware input styles
+  const inputBgColor = isDark ? '#1e271c' : '#f9fafb';
+  const inputBorderColor = isDark ? '#41543b' : '#e5e7eb';
+  const tabBgColor = isDark ? '#1e271c' : '#f3f4f6';
+  const tabBorderColor = isDark ? '#2a3627' : '#e5e7eb';
+
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
 
-      {/* Header */}
-      {/* <View className="flex-row items-center justify-between px-4 pb-2 pt-4 z-10">
-        <View className="flex-row items-center gap-2">
-          <View className="w-10 h-10 items-center justify-center rounded-full bg-primary/20">
-            <MaterialIcons name="credit-score" size={24} color="#46ec13" />
-          </View>
-          <Text className="text-lg font-bold text-white">CreditUp</Text>
-        </View>
-        <TouchableOpacity className="w-10 h-10 items-center justify-center rounded-full">
-          <MaterialIcons name="help-outline" size={24} color="#9ca3af" />
-        </TouchableOpacity>
-      </View> */}
-      {/* bring header a little down */}
-
       <Header />
-
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -177,36 +170,37 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
           <View className="flex-1 justify-center px-4 pt-4 pb-8 z-10 w-full">
             {/* Title */}
             <View className="mb-6 items-center">
-              <Text className="text-white text-[32px] font-extrabold mb-2 text-center">
+              <Text style={{ color: colors.textPrimary }} className="text-[32px] font-extrabold mb-2 text-center">
                 Welcome Back
               </Text>
-              <Text className="text-gray-400 text-base font-medium text-center">
+              <Text style={{ color: colors.textSecondary }} className="text-base font-medium text-center">
                 Securely login to your account
               </Text>
             </View>
 
             {/* Tab Selector */}
-            <View className="mb-8 p-1.5 bg-[#1e271c] rounded-full flex-row gap-1 border border-[#2a3627]">
+            <View
+              className="mb-8 p-1.5 rounded-full flex-row gap-1"
+              style={{ backgroundColor: tabBgColor, borderWidth: 1, borderColor: tabBorderColor }}
+            >
               <TouchableOpacity
-                className={`flex-1 py-2.5 rounded-full ${loginMethod === 'email' ? 'bg-primary' : ''
-                  }`}
+                className={`flex-1 py-2.5 rounded-full ${loginMethod === 'email' ? 'bg-primary' : ''}`}
                 onPress={() => setLoginMethod('email')}
               >
                 <Text
-                  className={`text-sm font-bold text-center ${loginMethod === 'email' ? 'text-[#0d160b]' : 'text-gray-400'
-                    }`}
+                  style={{ color: loginMethod === 'email' ? colors.primaryDark : colors.textSecondary }}
+                  className="text-sm font-bold text-center"
                 >
                   Email
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                className={`flex-1 py-2.5 rounded-full ${loginMethod === 'mobile' ? 'bg-primary' : ''
-                  }`}
+                className={`flex-1 py-2.5 rounded-full ${loginMethod === 'mobile' ? 'bg-primary' : ''}`}
                 onPress={() => setLoginMethod('mobile')}
               >
                 <Text
-                  className={`text-sm font-semibold text-center ${loginMethod === 'mobile' ? 'text-[#0d160b]' : 'text-gray-400'
-                    }`}
+                  style={{ color: loginMethod === 'mobile' ? colors.primaryDark : colors.textSecondary }}
+                  className="text-sm font-semibold text-center"
                 >
                   Mobile Number
                 </Text>
@@ -217,14 +211,20 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
             <View className="gap-5">
               {/* Email/Mobile Input */}
               <View className="gap-2">
-                <Text className="text-white text-sm font-semibold pl-2">
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold pl-2">
                   {loginMethod === 'email' ? 'Email Address' : 'Mobile Number'}
                 </Text>
                 <View className="relative">
                   <TextInput
-                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] px-6 text-base"
+                    className="w-full h-14 rounded-full px-6 text-base"
+                    style={{
+                      backgroundColor: inputBgColor,
+                      borderWidth: 1,
+                      borderColor: inputBorderColor,
+                      color: colors.textPrimary
+                    }}
                     placeholder={loginMethod === 'email' ? 'name@example.com' : '1234567890'}
-                    placeholderTextColor="#a3b99d"
+                    placeholderTextColor={colors.textSecondary}
                     value={loginMethod === 'email' ? email : mobile}
                     onChangeText={loginMethod === 'email' ? setEmail : setMobile}
                     keyboardType={loginMethod === 'email' ? 'email-address' : 'phone-pad'}
@@ -235,7 +235,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                     <MaterialIcons
                       name={loginMethod === 'email' ? 'email' : 'phone'}
                       size={20}
-                      color="#a3b99d"
+                      color={colors.textSecondary}
                     />
                   </View>
                 </View>
@@ -249,12 +249,18 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
               {/* Password Input - Only for Email Login */}
               {loginMethod === 'email' && (
                 <View className="gap-2">
-                  <Text className="text-white text-sm font-semibold pl-2">Password</Text>
+                  <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold pl-2">Password</Text>
                   <View className="relative">
                     <TextInput
-                      className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] px-6 text-base"
+                      className="w-full h-14 rounded-full px-6 text-base"
+                      style={{
+                        backgroundColor: inputBgColor,
+                        borderWidth: 1,
+                        borderColor: inputBorderColor,
+                        color: colors.textPrimary
+                      }}
                       placeholder="Enter your password"
-                      placeholderTextColor="#a3b99d"
+                      placeholderTextColor={colors.textSecondary}
                       value={password}
                       onChangeText={setPassword}
                       secureTextEntry={!showPassword}
@@ -266,7 +272,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                       <MaterialIcons
                         name={showPassword ? 'visibility' : 'visibility-off'}
                         size={20}
-                        color="#a3b99d"
+                        color={colors.textSecondary}
                       />
                     </TouchableOpacity>
                   </View>
@@ -289,7 +295,7 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                 onPress={handleLogin}
                 disabled={isLoading}
               >
-                <Text className="text-[#0d160b] text-base font-bold">
+                <Text style={{ color: colors.primaryDark }} className="text-base font-bold">
                   {isLoading
                     ? (loginMethod === 'email' ? 'Logging in...' : 'Sending OTP...')
                     : (loginMethod === 'email' ? 'Log In' : 'Get OTP')
@@ -301,10 +307,10 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
             {/* Divider */}
             <View className="relative my-8">
               <View className="absolute inset-0 items-center justify-center">
-                <View className="w-full border-t border-gray-700" />
+                <View style={{ borderTopColor: colors.border }} className="w-full border-t" />
               </View>
               <View className="relative items-center justify-center">
-                <Text className="bg-background-dark px-3 text-sm font-medium text-gray-400">
+                <Text style={{ backgroundColor: colors.background, color: colors.textSecondary }} className="px-3 text-sm font-medium">
                   Or continue with
                 </Text>
               </View>
@@ -313,7 +319,8 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
             {/* Social Login Buttons */}
             <View className="flex-row gap-4">
               <TouchableOpacity
-                className="flex-1 h-14 rounded-full border border-[#41543b] bg-[#1e271c] flex-row items-center justify-center gap-3"
+                className="flex-1 h-14 rounded-full flex-row items-center justify-center gap-3"
+                style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor }}
                 onPress={() => showAlert({
                   title: 'Coming Soon',
                   message: 'Google login will be available soon',
@@ -321,11 +328,12 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                   buttons: [{ text: 'OK', style: 'default' }]
                 })}
               >
-                <MaterialIcons name="login" size={20} color="#fff" />
-                <Text className="text-sm font-bold text-white">Google</Text>
+                <MaterialIcons name="login" size={20} color={colors.textPrimary} />
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">Google</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                className="flex-1 h-14 rounded-full border border-[#41543b] bg-[#1e271c] flex-row items-center justify-center gap-3"
+                className="flex-1 h-14 rounded-full flex-row items-center justify-center gap-3"
+                style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor }}
                 onPress={() => showAlert({
                   title: 'Coming Soon',
                   message: 'Apple login will be available soon',
@@ -333,14 +341,14 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
                   buttons: [{ text: 'OK', style: 'default' }]
                 })}
               >
-                <MaterialIcons name="apple" size={20} color="#fff" />
-                <Text className="text-sm font-bold text-white">Apple</Text>
+                <MaterialIcons name="apple" size={20} color={colors.textPrimary} />
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">Apple</Text>
               </TouchableOpacity>
             </View>
 
             {/* Sign Up Link */}
             <View className="pt-8 items-center">
-              <Text className="text-gray-400 text-base">
+              <Text style={{ color: colors.textSecondary }} className="text-base">
                 Don't have an account?{' '}
                 <Text
                   className="font-extrabold text-primary"
@@ -367,3 +375,4 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
     </SafeAreaView>
   );
 }
+

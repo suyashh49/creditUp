@@ -8,6 +8,7 @@ import {
   TextStyle,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useTheme } from '../context/ThemeContext';
 
 interface ButtonProps {
   title: string;
@@ -34,6 +35,8 @@ export default function Button({
   style,
   textStyle,
 }: ButtonProps) {
+  const { colors, isDark } = useTheme();
+
   const getButtonStyles = (): string => {
     let baseStyles = 'rounded-full flex-row items-center justify-center';
 
@@ -46,7 +49,7 @@ export default function Button({
     if (variant === 'primary') {
       baseStyles += ' bg-primary';
     } else if (variant === 'secondary') {
-      baseStyles += ' bg-surface-dark border border-primary/30';
+      baseStyles += '';
     } else {
       baseStyles += ' border-2 border-primary bg-transparent';
     }
@@ -57,6 +60,17 @@ export default function Button({
     return baseStyles;
   };
 
+  const getButtonInlineStyle = (): ViewStyle => {
+    if (variant === 'secondary') {
+      return {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: isDark ? 'rgba(70, 236, 19, 0.3)' : colors.border,
+      };
+    }
+    return {};
+  };
+
   const getTextStyles = (): string => {
     let baseStyles = 'font-bold';
 
@@ -65,7 +79,7 @@ export default function Button({
     else if (size === 'md') baseStyles += ' text-base';
     else baseStyles += ' text-lg';
 
-    // Variant
+    // Variant - text color handled in inline style
     if (variant === 'primary') {
       baseStyles += ' text-[#131811]';
     } else {
@@ -81,11 +95,11 @@ export default function Button({
       onPress={onPress}
       disabled={disabled || loading}
       activeOpacity={0.9}
-      style={style}
+      style={[getButtonInlineStyle(), style]}
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === 'primary' ? '#131811' : '#46ec13'}
+          color={variant === 'primary' ? colors.primaryDark : colors.primary}
           size="small"
         />
       ) : (
@@ -97,7 +111,7 @@ export default function Button({
             <MaterialIcons
               name={icon}
               size={size === 'sm' ? 16 : size === 'md' ? 18 : 20}
-              color={variant === 'primary' ? '#131811' : '#46ec13'}
+              color={variant === 'primary' ? colors.primaryDark : colors.primary}
             />
           )}
         </View>
@@ -105,4 +119,5 @@ export default function Button({
     </TouchableOpacity>
   );
 }
+
 

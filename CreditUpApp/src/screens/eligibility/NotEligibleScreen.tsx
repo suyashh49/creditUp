@@ -8,6 +8,7 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import Button from '../../components/Button';
 import Card from '../../components/Card';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 type NotEligibleScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'NotEligible'>;
@@ -19,6 +20,7 @@ export default function NotEligibleScreen({
   route,
 }: NotEligibleScreenProps) {
   const { reasons, suggestions, recheck_date } = route.params;
+  const { colors, isDark } = useTheme();
 
   const formatDate = (dateString?: string) => {
     if (!dateString) return '';
@@ -30,8 +32,11 @@ export default function NotEligibleScreen({
     });
   };
 
+  // Theme-aware option card style
+  const optionCardBg = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)';
+
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       <Header />
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         {/* Page Title */}
@@ -39,10 +44,10 @@ export default function NotEligibleScreen({
           <View className="w-20 h-20 rounded-full bg-red-500/20 items-center justify-center mb-4">
             <MaterialIcons name="cancel" size={48} color="#ef4444" />
           </View>
-          <Text className="text-white text-3xl font-bold text-center mb-2">
+          <Text style={{ color: colors.textPrimary }} className="text-3xl font-bold text-center mb-2">
             Not Eligible Yet
           </Text>
-          <Text className="text-text-secondary text-base text-center">
+          <Text style={{ color: colors.textSecondary }} className="text-base text-center">
             Don't worry! Here's how you can qualify
           </Text>
         </View>
@@ -64,7 +69,7 @@ export default function NotEligibleScreen({
                     color="#ef4444"
                     style={{ marginRight: 8, marginTop: 2 }}
                   />
-                  <Text className="flex-1 text-white text-sm">
+                  <Text style={{ color: colors.textPrimary }} className="flex-1 text-sm">
                     {reason}
                   </Text>
                 </View>
@@ -84,10 +89,10 @@ export default function NotEligibleScreen({
                   <MaterialIcons
                     name="check-circle"
                     size={20}
-                    color="#46ec13"
+                    color={colors.primary}
                     style={{ marginRight: 8, marginTop: 2 }}
                   />
-                  <Text className="flex-1 text-white text-sm">
+                  <Text style={{ color: colors.textPrimary }} className="flex-1 text-sm">
                     {suggestion}
                   </Text>
                 </View>
@@ -99,14 +104,14 @@ export default function NotEligibleScreen({
           {recheck_date && (
             <View className="bg-primary/10 border border-primary/20 p-5 rounded-2xl mb-6">
               <View className="flex-row items-center mb-2">
-                <MaterialIcons name="event" size={24} color="#46ec13" />
+                <MaterialIcons name="event" size={24} color={colors.primary} />
                 <Text className="text-primary text-lg font-bold ml-2">
                   Check Again
                 </Text>
               </View>
-              <Text className="text-text-secondary text-sm">
+              <Text style={{ color: colors.textSecondary }} className="text-sm">
                 We recommend checking your eligibility again on{' '}
-                <Text className="text-white font-semibold">
+                <Text style={{ color: colors.textPrimary, fontWeight: '600' }}>
                   {formatDate(recheck_date)}
                 </Text>
               </Text>
@@ -119,34 +124,34 @@ export default function NotEligibleScreen({
             icon="credit-card"
             style={{ marginBottom: 20 }}
           >
-            <Text className="text-text-secondary text-sm mb-4">
+            <Text style={{ color: colors.textSecondary }} className="text-sm mb-4">
               While you work on meeting the requirements, consider these options:
             </Text>
 
             <View className="space-y-3">
-              <View className="bg-white/5 p-4 rounded-xl">
-                <Text className="text-white font-semibold mb-1">
+              <View className="p-4 rounded-xl" style={{ backgroundColor: optionCardBg }}>
+                <Text style={{ color: colors.textPrimary }} className="font-semibold mb-1">
                   Secured Credit Card
                 </Text>
-                <Text className="text-text-secondary text-sm">
+                <Text style={{ color: colors.textSecondary }} className="text-sm">
                   Get a credit card backed by a fixed deposit
                 </Text>
               </View>
 
-              <View className="bg-white/5 p-4 rounded-xl mt-3">
-                <Text className="text-white font-semibold mb-1">
+              <View className="p-4 rounded-xl mt-3" style={{ backgroundColor: optionCardBg }}>
+                <Text style={{ color: colors.textPrimary }} className="font-semibold mb-1">
                   Add-on Card
                 </Text>
-                <Text className="text-text-secondary text-sm">
+                <Text style={{ color: colors.textSecondary }} className="text-sm">
                   Request an add-on card from a family member
                 </Text>
               </View>
 
-              <View className="bg-white/5 p-4 rounded-xl mt-3">
-                <Text className="text-white font-semibold mb-1">
+              <View className="p-4 rounded-xl mt-3" style={{ backgroundColor: optionCardBg }}>
+                <Text style={{ color: colors.textPrimary }} className="font-semibold mb-1">
                   Credit Builder Programs
                 </Text>
-                <Text className="text-text-secondary text-sm">
+                <Text style={{ color: colors.textSecondary }} className="text-sm">
                   Start with small credit-building products
                 </Text>
               </View>
@@ -174,3 +179,4 @@ export default function NotEligibleScreen({
     </SafeAreaView>
   );
 }
+

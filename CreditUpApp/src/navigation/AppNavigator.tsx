@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAppDispatch, useAppSelector } from '../hooks/redux';
 import { setToken, setUser, setLoading } from '../store/slices/authSlice';
 import { setUserState } from '../store/slices/userSlice';
+import { useTheme } from '../context/ThemeContext';
 
 // Import screens
 import WelcomeScreen from '../screens/WelcomeScreen';
@@ -51,6 +52,7 @@ export default function AppNavigator() {
   const dispatch = useAppDispatch();
   const { isAuthenticated, isLoading } = useAppSelector((state) => state.auth);
   const { hasCompletedEligibility, hasCompletedSpending } = useAppSelector((state) => state.user);
+  const { colors } = useTheme();
 
   useEffect(() => {
     // Check for stored token, user data, and onboarding state on app launch
@@ -127,7 +129,7 @@ export default function AppNavigator() {
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: '#131811' },
+          contentStyle: { backgroundColor: colors.background },
         }}
       >
         {!isAuthenticated ? (

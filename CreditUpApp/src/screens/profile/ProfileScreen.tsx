@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, BackHandler, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,6 +12,7 @@ import { resetUserState } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
+import { useTheme, ThemeMode } from '../../context/ThemeContext';
 
 export default function ProfileScreen() {
   const dispatch = useAppDispatch();
@@ -19,6 +20,7 @@ export default function ProfileScreen() {
   const { user } = useAppSelector((state) => state.auth);
   const { profile } = useAppSelector((state) => state.user);
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
+  const { colors, isDark, themeMode, setThemeMode } = useTheme();
 
   const handleLogout = () => {
     showAlert({
@@ -93,18 +95,24 @@ export default function ProfileScreen() {
 
   const creditScoreInfo = getCreditScoreLabel(profile?.credit_score || 720);
 
+  const themeOptions: { mode: ThemeMode; label: string; icon: keyof typeof MaterialIcons.glyphMap }[] = [
+    { mode: 'light', label: 'Light', icon: 'light-mode' },
+    { mode: 'dark', label: 'Dark', icon: 'dark-mode' },
+    { mode: 'system', label: 'System', icon: 'settings-brightness' },
+  ];
+
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
@@ -121,31 +129,34 @@ export default function ProfileScreen() {
         <View className="items-center pt-6 pb-8">
           {/* Avatar */}
           <View className="relative mb-5">
-            <View className="w-28 h-28 rounded-full bg-surface-dark items-center justify-center border-4 border-surface-highlight shadow-xl">
+            <View
+              className="w-28 h-28 rounded-full items-center justify-center border-4 shadow-xl"
+              style={{ backgroundColor: colors.surface, borderColor: colors.surfaceHighlight }}
+            >
               <Text className="text-5xl font-bold text-primary">
                 {user?.full_name?.charAt(0)?.toUpperCase() || 'U'}
               </Text>
             </View>
-            <View className="absolute bottom-0 right-0 bg-primary rounded-full p-2 border-4 border-background-dark">
-              <MaterialIcons name="edit" size={16} color="#131811" />
+            <View style={{ backgroundColor: colors.primary, borderColor: colors.background }} className="absolute bottom-0 right-0 rounded-full p-2 border-4">
+              <MaterialIcons name="edit" size={16} color={colors.primaryDark} />
             </View>
           </View>
 
           {/* Name & Member Since */}
-          <Text className="text-white text-2xl font-bold mb-2">
+          <Text style={{ color: colors.textPrimary }} className="text-2xl font-bold mb-2">
             {user?.full_name || 'User'}
           </Text>
-          <Text className="text-text-secondary text-sm">
+          <Text style={{ color: colors.textSecondary }} className="text-sm">
             Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
           </Text>
         </View>
 
         {/* Credit Score Card */}
         <View className="px-6 mb-8">
-          <View className="bg-surface-dark rounded-3xl p-6 border border-white/5 relative overflow-hidden">
-            {/* Decorative Glow */}
-            {/* <View className="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full" style={{ transform: [{ scale: 1.5 }] }} /> */}
-
+          <View
+            className="rounded-3xl p-6 relative overflow-hidden"
+            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+          >
             {/* Credit Score Label - Top Right Corner */}
             <View
               className="absolute top-6 right-4 px-3 py-1 rounded-full border"
@@ -162,75 +173,85 @@ export default function ProfileScreen() {
             <View className="mb-6">
               <View className="flex-1">
                 <View className="flex-row items-center gap-1.5 mb-2">
-                  <Text className="text-text-secondary text-xs uppercase tracking-wider font-semibold">
+                  <Text style={{ color: colors.textSecondary }} className="text-xs uppercase tracking-wider font-semibold">
                     Credit Score
                   </Text>
                   {profile?.is_eligible && (
-                    <MaterialIcons name="verified" size={14} color="#46ec13" />
+                    <MaterialIcons name="verified" size={14} color={colors.primary} />
                   )}
                 </View>
                 <View className="flex-row items-baseline gap-2 mb-1">
-                  <Text className="text-white text-5xl font-extrabold">
+                  <Text style={{ color: colors.textPrimary }} className="text-5xl font-extrabold">
                     {profile?.credit_score || 720}
                   </Text>
-                  <Text className="text-text-secondary text-lg">/ 900</Text>
+                  <Text style={{ color: colors.textSecondary }} className="text-lg">/ 900</Text>
                 </View>
-                <Text className="text-text-secondary text-xs">
+                <Text style={{ color: colors.textSecondary }} className="text-xs">
                   Updated recently
                 </Text>
               </View>
             </View>
 
-            <TouchableOpacity className="bg-white/5 rounded-xl py-3 flex-row items-center justify-center gap-2 border border-white/10">
-              <MaterialIcons name="assessment" size={18} color="#46ec13" />
-              <Text className="text-white text-sm font-bold">View Detailed Report</Text>
+            <TouchableOpacity
+              className="rounded-xl py-3 flex-row items-center justify-center gap-2"
+              style={{
+                backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)',
+                borderWidth: 1,
+                borderColor: colors.border
+              }}
+            >
+              <MaterialIcons name="assessment" size={18} color={colors.primary} />
+              <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">View Detailed Report</Text>
             </TouchableOpacity>
           </View>
         </View>
 
         {/* Personal Information Card */}
         <View className="px-6 mb-8">
-          <Text className="text-white text-xl font-bold mb-4">Personal Information</Text>
+          <Text style={{ color: colors.textPrimary }} className="text-xl font-bold mb-4">Personal Information</Text>
 
-          <View className="bg-surface-dark rounded-3xl p-5 border border-white/5 gap-4">
+          <View
+            className="rounded-3xl p-5 gap-4"
+            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+          >
             {/* Email */}
             <View>
-              <Text className="text-text-secondary text-xs font-semibold mb-2 uppercase tracking-wider">
+              <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold mb-2 uppercase tracking-wider">
                 Email Address
               </Text>
               <View className="flex-row items-center justify-between">
-                <Text className="text-white text-base">{user?.email || 'Not provided'}</Text>
-                <MaterialIcons name="verified" size={18} color="#46ec13" />
+                <Text style={{ color: colors.textPrimary }} className="text-base">{user?.email || 'Not provided'}</Text>
+                <MaterialIcons name="verified" size={18} color={colors.primary} />
               </View>
             </View>
 
             {/* Mobile */}
             {user?.mobile_number && (
-              <View className="pt-4 border-t border-white/5">
-                <Text className="text-text-secondary text-xs font-semibold mb-2 uppercase tracking-wider">
+              <View className="pt-4" style={{ borderTopWidth: 1, borderTopColor: colors.borderLight }}>
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold mb-2 uppercase tracking-wider">
                   Mobile Number
                 </Text>
-                <Text className="text-white text-base">{user.mobile_number}</Text>
+                <Text style={{ color: colors.textPrimary }} className="text-base">{user.mobile_number}</Text>
               </View>
             )}
 
             {/* Monthly Income */}
             {profile?.monthly_salary && (
-              <View className="pt-4 border-t border-white/5">
-                <Text className="text-text-secondary text-xs font-semibold mb-2 uppercase tracking-wider">
+              <View className="pt-4" style={{ borderTopWidth: 1, borderTopColor: colors.borderLight }}>
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold mb-2 uppercase tracking-wider">
                   Monthly Income
                 </Text>
-                <Text className="text-white text-base">₹{profile.monthly_salary.toLocaleString('en-IN')}</Text>
+                <Text style={{ color: colors.textPrimary }} className="text-base">₹{profile.monthly_salary.toLocaleString('en-IN')}</Text>
               </View>
             )}
 
             {/* Employment Type */}
             {profile?.employment_type && (
-              <View className="pt-4 border-t border-white/5">
-                <Text className="text-text-secondary text-xs font-semibold mb-2 uppercase tracking-wider">
+              <View className="pt-4" style={{ borderTopWidth: 1, borderTopColor: colors.borderLight }}>
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold mb-2 uppercase tracking-wider">
                   Employment Status
                 </Text>
-                <Text className="text-white text-base capitalize">{profile.employment_type.replace('_', ' ')}</Text>
+                <Text style={{ color: colors.textPrimary }} className="text-base capitalize">{profile.employment_type.replace('_', ' ')}</Text>
               </View>
             )}
           </View>
@@ -238,29 +259,81 @@ export default function ProfileScreen() {
 
         {/* App Features Section */}
         <View className="px-6 mb-8">
-          <Text className="text-white text-xl font-bold mb-4">App Features</Text>
+          <Text style={{ color: colors.textPrimary }} className="text-xl font-bold mb-4">App Features</Text>
 
-          <View className="bg-surface-dark rounded-3xl border border-white/5 overflow-hidden">
+          <View
+            className="rounded-3xl overflow-hidden"
+            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderLight }}
+          >
+            {/* Theme Selector */}
+            <View className="p-5" style={{ borderBottomWidth: 1, borderBottomColor: colors.borderLight }}>
+              <View className="flex-row items-center gap-4 mb-4">
+                <View className="w-12 h-12 rounded-2xl bg-amber-500/10 items-center justify-center border border-amber-500/20">
+                  <MaterialIcons name="palette" size={24} color="#f59e0b" />
+                </View>
+                <View className="flex-1">
+                  <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-0.5">Appearance</Text>
+                  <Text style={{ color: colors.textSecondary }} className="text-xs">Choose your preferred theme</Text>
+                </View>
+              </View>
+
+              {/* Theme Toggle Options */}
+              <View className="flex-row gap-2">
+                {themeOptions.map((option) => (
+                  <TouchableOpacity
+                    key={option.mode}
+                    onPress={() => setThemeMode(option.mode)}
+                    className="flex-1 py-3 px-2 rounded-xl flex-row items-center justify-center gap-2"
+                    style={{
+                      backgroundColor: themeMode === option.mode
+                        ? (isDark ? 'rgba(70, 236, 19, 0.15)' : 'rgba(70, 236, 19, 0.1)')
+                        : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)'),
+                      borderWidth: 1,
+                      borderColor: themeMode === option.mode
+                        ? 'rgba(70, 236, 19, 0.3)'
+                        : colors.borderLight,
+                    }}
+                  >
+                    <MaterialIcons
+                      name={option.icon}
+                      size={18}
+                      color={themeMode === option.mode ? colors.primary : colors.textSecondary}
+                    />
+                    <Text
+                      className="text-sm font-semibold"
+                      style={{
+                        color: themeMode === option.mode ? colors.primary : colors.textSecondary
+                      }}
+                    >
+                      {option.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
             {/* Eligibility Check */}
             <TouchableOpacity
-              className="flex-row items-center justify-between p-5 border-b border-white/5"
+              className="flex-row items-center justify-between p-5"
+              style={{ borderBottomWidth: 1, borderBottomColor: colors.borderLight }}
               onPress={() => parentNavigation?.navigate('EligibilityCheck')}
             >
               <View className="flex-row items-center gap-4 flex-1">
                 <View className="w-12 h-12 rounded-2xl bg-primary/10 items-center justify-center border border-primary/20">
-                  <MaterialIcons name="verified-user" size={24} color="#46ec13" />
+                  <MaterialIcons name="verified-user" size={24} color={colors.primary} />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-base font-bold mb-0.5">Income and Credit Score</Text>
-                  <Text className="text-text-secondary text-xs">Manage your income and credit score</Text>
+                  <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-0.5">Income and Credit Score</Text>
+                  <Text style={{ color: colors.textSecondary }} className="text-xs">Manage your income and credit score</Text>
                 </View>
               </View>
-              <MaterialIcons name="chevron-right" size={24} color="#a3b99d" />
+              <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
             </TouchableOpacity>
 
             {/* Spending Profile */}
             <TouchableOpacity
-              className="flex-row items-center justify-between p-5 border-b border-white/5"
+              className="flex-row items-center justify-between p-5"
+              style={{ borderBottomWidth: 1, borderBottomColor: colors.borderLight }}
               onPress={() => parentNavigation?.navigate('SpendingProfiler')}
             >
               <View className="flex-row items-center gap-4 flex-1">
@@ -268,16 +341,17 @@ export default function ProfileScreen() {
                   <MaterialIcons name="account-balance-wallet" size={24} color="#3b82f6" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-base font-bold mb-0.5">Spending Profile</Text>
-                  <Text className="text-text-secondary text-xs">Manage your spending</Text>
+                  <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-0.5">Spending Profile</Text>
+                  <Text style={{ color: colors.textSecondary }} className="text-xs">Manage your spending</Text>
                 </View>
               </View>
-              <MaterialIcons name="chevron-right" size={24} color="#a3b99d" />
+              <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
             </TouchableOpacity>
 
             {/* Card Manager */}
             <TouchableOpacity
-              className="flex-row items-center justify-between p-5 border-b border-white/5"
+              className="flex-row items-center justify-between p-5"
+              style={{ borderBottomWidth: 1, borderBottomColor: colors.borderLight }}
               onPress={() => parentNavigation?.navigate('CardManager')}
             >
               <View className="flex-row items-center gap-4 flex-1">
@@ -285,11 +359,11 @@ export default function ProfileScreen() {
                   <MaterialIcons name="credit-card" size={24} color="#a855f7" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-base font-bold mb-0.5">Card Manager</Text>
-                  <Text className="text-text-secondary text-xs">Manage your cards</Text>
+                  <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-0.5">Card Manager</Text>
+                  <Text style={{ color: colors.textSecondary }} className="text-xs">Manage your cards</Text>
                 </View>
               </View>
-              <MaterialIcons name="chevron-right" size={24} color="#a3b99d" />
+              <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
             </TouchableOpacity>
 
             {/* Credit Score Booster */}
@@ -302,11 +376,11 @@ export default function ProfileScreen() {
                   <MaterialIcons name="trending-up" size={24} color="#fb923c" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-base font-bold mb-0.5">Credit Score Booster</Text>
-                  <Text className="text-text-secondary text-xs">Improve your score</Text>
+                  <Text style={{ color: colors.textPrimary }} className="text-base font-bold mb-0.5">Credit Score Booster</Text>
+                  <Text style={{ color: colors.textSecondary }} className="text-xs">Improve your score</Text>
                 </View>
               </View>
-              <MaterialIcons name="chevron-right" size={24} color="#a3b99d" />
+              <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
         </View>
@@ -321,7 +395,7 @@ export default function ProfileScreen() {
             <Text className="text-red-500 text-base font-bold">Logout</Text>
           </TouchableOpacity>
 
-          <Text className="text-text-secondary text-xs text-center mt-6">
+          <Text style={{ color: colors.textSecondary }} className="text-xs text-center mt-6">
             Version 1.0.0
           </Text>
         </View>
@@ -340,3 +414,4 @@ export default function ProfileScreen() {
     </SafeAreaView>
   );
 }
+

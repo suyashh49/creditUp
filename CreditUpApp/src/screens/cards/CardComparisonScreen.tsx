@@ -8,6 +8,7 @@ import { RouteProp } from '@react-navigation/native';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useCompareCardsMutation } from '../../store/services/recommendationService';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 const { width: screenWidth } = Dimensions.get('window');
 const CARD_WIDTH = 150; // Fixed width for each card column
@@ -20,6 +21,7 @@ type CardComparisonScreenProps = {
 export default function CardComparisonScreen({ navigation, route }: CardComparisonScreenProps) {
   const { cardIds } = route.params;
   const [compareCards, { data, isLoading }] = useCompareCardsMutation();
+  const { colors, isDark } = useTheme();
 
   React.useEffect(() => {
     compareCards({ card_ids: cardIds });
@@ -33,11 +35,16 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
     return `₹${amount.toLocaleString('en-IN')}`;
   };
 
+  // Theme-aware styles
+  const cardBgColor = isDark ? 'rgba(30,44,30,1)' : '#ffffff';
+  const cardBorderColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)';
+  const innerCardBg = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)';
+
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 bg-background-dark items-center justify-center">
-        <ActivityIndicator size="large" color="#46ec13" />
-        <Text className="text-white mt-4 text-base">Comparing cards...</Text>
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={{ color: colors.textPrimary, marginTop: 16 }} className="text-base">Comparing cards...</Text>
       </SafeAreaView>
     );
   }
@@ -47,7 +54,7 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
   // Reusable row component with horizontal scroll
   const ComparisonRow = ({ label, getValue }: { label: string; getValue: (card: any) => string }) => (
     <View className="mb-4 px-5">
-      <Text className="text-text-secondary text-sm mb-2 font-medium">{label}</Text>
+      <Text style={{ color: colors.textSecondary }} className="text-sm mb-2 font-medium">{label}</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -57,10 +64,10 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
           {comparison.map((card: any) => (
             <View
               key={card.card_id}
-              style={{ width: CARD_WIDTH }}
-              className="p-4 rounded-2xl bg-surface-dark border border-white/5"
+              style={{ width: CARD_WIDTH, backgroundColor: cardBgColor, borderWidth: 1, borderColor: cardBorderColor }}
+              className="p-4 rounded-2xl"
             >
-              <Text className="text-white text-lg font-bold">
+              <Text style={{ color: colors.textPrimary }} className="text-lg font-bold">
                 {getValue(card)}
               </Text>
             </View>
@@ -71,11 +78,11 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
@@ -86,7 +93,7 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
           className="w-12 h-12 items-center justify-center"
           onPress={() => navigation.goBack()}
         >
-          <MaterialIcons name="arrow-back" size={24} color="#fff" />
+          <MaterialIcons name="arrow-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
         <View className="items-center flex-1">
           <Header />
@@ -96,10 +103,10 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
 
       {/* Title Section */}
       <View className="px-5 pt-2 pb-3">
-        <Text className="text-white text-2xl font-bold mb-1">
+        <Text style={{ color: colors.textPrimary }} className="text-2xl font-bold mb-1">
           Card Comparison
         </Text>
-        <Text className="text-text-secondary text-sm">
+        <Text style={{ color: colors.textSecondary }} className="text-sm">
           Side-by-side comparison of {comparison.length} cards
         </Text>
       </View>
@@ -123,36 +130,36 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
                   {/* Card Preview */}
                   <View className="relative overflow-hidden rounded-xl mb-2" style={{ height: 65 }}>
                     <LinearGradient
-                      colors={index === 0 ? ['#2a3528', '#1a2318'] : ['#252525', '#1a1a1a']}
+                      colors={index === 0 ? ['#2a3528', '#1a2318'] : (isDark ? ['#252525', '#1a1a1a'] : ['#f5f5f5', '#e8e8e8'])}
                       style={{ flex: 1, padding: 10 }}
                     >
-                      <MaterialIcons name="credit-card" size={18} color="rgba(255,255,255,0.4)" />
+                      <MaterialIcons name="credit-card" size={18} color={isDark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.3)"} />
                       {index === 0 && (
                         <View className="absolute top-2 right-2 bg-primary px-1.5 py-0.5 rounded-full">
-                          <Text className="text-background-dark text-[8px] font-bold">Top Pick</Text>
+                          <Text style={{ color: colors.primaryDark }} className="text-[8px] font-bold">Top Pick</Text>
                         </View>
                       )}
                     </LinearGradient>
                   </View>
 
                   {/* Card Name */}
-                  <Text className="text-white text-[11px] font-bold mb-0.5 text-center" numberOfLines={2}>
+                  <Text style={{ color: colors.textPrimary }} className="text-[11px] font-bold mb-0.5 text-center" numberOfLines={2}>
                     {card.card_name}
                   </Text>
-                  <Text className="text-text-secondary text-[9px] text-center mb-2" numberOfLines={1}>
+                  <Text style={{ color: colors.textSecondary }} className="text-[9px] text-center mb-2" numberOfLines={1}>
                     {card.bank_name}
                   </Text>
 
                   {/* Apply Button */}
                   <TouchableOpacity
-                    className={`py-2 rounded-full ${index === 0 ? 'bg-primary' : 'bg-surface-highlight border border-white/10'
-                      }`}
+                    className={`py-2 rounded-full ${index === 0 ? 'bg-primary' : ''}`}
+                    style={index !== 0 ? { backgroundColor: cardBgColor, borderWidth: 1, borderColor: cardBorderColor } : undefined}
                     onPress={() => handleApply(card.card_id)}
                     activeOpacity={0.7}
                   >
                     <Text
-                      className={`text-xs font-bold text-center ${index === 0 ? 'text-background-dark' : 'text-white'
-                        }`}
+                      style={{ color: index === 0 ? colors.primaryDark : colors.textPrimary }}
+                      className="text-xs font-bold text-center"
                     >
                       Apply
                     </Text>
@@ -167,7 +174,7 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
         <View className="px-5 mb-6">
           <View className="bg-primary/10 border border-primary/20 rounded-2xl p-4">
             <View className="flex-row items-center mb-3" style={{ gap: 6 }}>
-              <MaterialIcons name="trending-up" size={16} color="#46ec13" />
+              <MaterialIcons name="trending-up" size={16} color={colors.primary} />
               <Text className="text-primary text-xs font-bold uppercase tracking-wider">
                 Net Annual Value
               </Text>
@@ -178,13 +185,13 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
                 {comparison.map((card: any) => (
                   <View
                     key={card.card_id}
-                    style={{ width: CARD_WIDTH - 10 }}
-                    className="bg-surface-dark/50 border border-white/5 rounded-xl p-3"
+                    style={{ width: CARD_WIDTH - 10, backgroundColor: innerCardBg, borderWidth: 1, borderColor: cardBorderColor }}
+                    className="rounded-xl p-3"
                   >
                     <Text className="text-primary text-xl font-extrabold">
                       {formatCurrency(card.net_value)}
                     </Text>
-                    <Text className="text-text-secondary text-[9px] mt-0.5">Annual savings</Text>
+                    <Text style={{ color: colors.textSecondary }} className="text-[9px] mt-0.5">Annual savings</Text>
                   </View>
                 ))}
               </View>
@@ -195,7 +202,7 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
         {/* Fees & Charges Section */}
         <View className="mb-4">
           <View className="flex-row items-center mb-3 px-5" style={{ gap: 6 }}>
-            <MaterialIcons name="account-balance-wallet" size={16} color="#46ec13" />
+            <MaterialIcons name="account-balance-wallet" size={16} color={colors.primary} />
             <Text className="text-primary text-xs font-bold uppercase tracking-wider">
               Fees & Charges
             </Text>
@@ -220,7 +227,7 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
         {/* Eligibility Section */}
         <View className="mb-6">
           <View className="flex-row items-center mb-3 px-5" style={{ gap: 6 }}>
-            <MaterialIcons name="verified-user" size={16} color="#46ec13" />
+            <MaterialIcons name="verified-user" size={16} color={colors.primary} />
             <Text className="text-primary text-xs font-bold uppercase tracking-wider">
               Eligibility
             </Text>
@@ -249,11 +256,12 @@ export default function CardComparisonScreen({ navigation, route }: CardComparis
             }}
             activeOpacity={0.7}
           >
-            <MaterialIcons name="visibility" size={18} color="#131811" />
-            <Text className="text-background-dark font-bold text-sm">View Top Pick Details</Text>
+            <MaterialIcons name="visibility" size={18} color={colors.primaryDark} />
+            <Text style={{ color: colors.primaryDark }} className="font-bold text-sm">View Top Pick Details</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
+

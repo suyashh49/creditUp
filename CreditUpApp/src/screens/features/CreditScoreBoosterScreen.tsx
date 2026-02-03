@@ -7,12 +7,15 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import Card from '../../components/Card';
 import Header from '../../components/Header';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useTheme } from '../../context/ThemeContext';
 
 type CreditScoreBoosterScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'CreditScoreBooster'>;
 };
 
 export default function CreditScoreBoosterScreen({ navigation }: CreditScoreBoosterScreenProps) {
+  const { colors } = useTheme();
+
   const tips = [
     {
       title: 'Pay Bills on Time',
@@ -42,27 +45,27 @@ export default function CreditScoreBoosterScreen({ navigation }: CreditScoreBoos
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
       <Header />
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
         <View className="px-6 pt-6">
-          <Text className="text-white text-center text-3xl font-bold mb-2">
+          <Text style={{ color: colors.textPrimary }} className="text-center text-3xl font-bold mb-2">
             Credit Score Booster
           </Text>
-          <Text className="text-text-secondary text-center text-base mb-6">
+          <Text style={{ color: colors.textSecondary }} className="text-center text-base mb-6">
             Tips to improve your credit score
           </Text>
 
@@ -74,7 +77,7 @@ export default function CreditScoreBoosterScreen({ navigation }: CreditScoreBoos
               icon={tip.icon as any}
               style={{ marginBottom: 16 }}
             >
-              <Text className="text-text-secondary text-sm leading-6">
+              <Text style={{ color: colors.textSecondary }} className="text-sm leading-6">
                 {tip.description}
               </Text>
             </Card>
@@ -84,4 +87,3 @@ export default function CreditScoreBoosterScreen({ navigation }: CreditScoreBoos
     </SafeAreaView>
   );
 }
-

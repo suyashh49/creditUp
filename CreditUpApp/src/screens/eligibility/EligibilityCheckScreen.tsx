@@ -18,6 +18,7 @@ import { useGetUserProfileQuery } from '../../store/services/userService';
 import { useAppDispatch } from '../../hooks/redux';
 import { setEligibilityCompleted, setUserProfile } from '../../store/slices/userSlice';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 type EligibilityCheckScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'EligibilityCheck'>;
@@ -36,6 +37,7 @@ export default function EligibilityCheckScreen({
   const dispatch = useAppDispatch();
   const [checkEligibility, { isLoading }] = useCheckEligibilityMutation();
   const { data: profileData, isLoading: isProfileLoading } = useGetUserProfileQuery();
+  const { colors, isDark } = useTheme();
 
   const [currentStep, setCurrentStep] = useState(0); // 0 = credit score, 1 = personal details
   const [formData, setFormData] = useState({
@@ -51,6 +53,10 @@ export default function EligibilityCheckScreen({
   const [ageText, setAgeText] = useState('24'); // Temporary state for age input
   const [creditScoreText, setCreditScoreText] = useState('750'); // Temporary state for credit score input
   const hasLoadedProfileData = useRef(false);
+
+  // Theme-aware input styles
+  const inputBgColor = isDark ? '#1e271c' : '#f9fafb';
+  const inputBorderColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)';
 
   // Fetch and populate stored profile data from DB
   useEffect(() => {
@@ -209,17 +215,17 @@ export default function EligibilityCheckScreen({
   const selectedEmployment = EMPLOYMENT_TYPES.find(t => t.value === formData.employment_type);
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
@@ -231,18 +237,12 @@ export default function EligibilityCheckScreen({
             className="w-12 h-12 items-center justify-center rounded-full"
             onPress={handleBackPress}
           >
-            <MaterialIcons name="arrow-back" size={24} color="#fff" />
+            <MaterialIcons name="arrow-back" size={24} color={colors.textPrimary} />
           </TouchableOpacity>
         ) : (
           <View className="w-12" />
         )}
         <View className="items-center flex-1">
-          {/* <Text className="text-white text-lg font-bold">
-            {currentStep === 0 ? 'Profiler' : 'Eligibility Check'}
-          </Text>
-          <Text className="text-xs text-gray-400 font-medium">
-            {currentStep === 0 ? 'Financial Health' : ''}
-          </Text> */}
           <Header />
         </View>
         <View className="w-12" />
@@ -251,9 +251,9 @@ export default function EligibilityCheckScreen({
       {/* Progress Indicator */}
       <View className="flex-row items-center justify-center gap-2 py-6">
         <View className={`h-1.5 rounded-full ${currentStep === 0 ? 'w-8 bg-primary' : 'w-1.5 bg-primary/40'}`} />
-        <View className={`h-1.5 w-1.5 rounded-full ${currentStep === 1 ? 'bg-primary' : 'bg-white/20'}`} />
-        <View className="h-1.5 w-1.5 rounded-full bg-white/20" />
-        <View className="h-1.5 w-1.5 rounded-full bg-white/20" />
+        <View style={{ backgroundColor: currentStep === 1 ? colors.primary : colors.borderLight }} className="h-1.5 w-1.5 rounded-full" />
+        <View style={{ backgroundColor: colors.borderLight }} className="h-1.5 w-1.5 rounded-full" />
+        <View style={{ backgroundColor: colors.borderLight }} className="h-1.5 w-1.5 rounded-full" />
       </View>
 
       <ScrollView
@@ -265,10 +265,10 @@ export default function EligibilityCheckScreen({
           <View className="flex-1 px-6">
             {/* Title */}
             <View className="py-2">
-              <Text className="text-white text-[32px] font-extrabold text-center mb-3">
+              <Text style={{ color: colors.textPrimary }} className="text-[32px] font-extrabold text-center mb-3">
                 What is your current <Text className="text-primary">Credit Score</Text>?
               </Text>
-              <Text className="text-gray-400 text-base text-center">
+              <Text style={{ color: colors.textSecondary }} className="text-base text-center">
                 Enter your score or check it instantly using your PAN card.
               </Text>
             </View>
@@ -279,7 +279,8 @@ export default function EligibilityCheckScreen({
             <View className="items-center justify-center relative">
               <View className="relative z-10 flex-row items-baseline gap-1">
                 <TextInput
-                  className="text-[80px] font-bold text-white text-center min-w-[200px]"
+                  className="text-[80px] font-bold text-center min-w-[200px]"
+                  style={{ color: colors.textPrimary }}
                   value={creditScoreText}
                   onChangeText={(text) => {
                     // Allow any input while typing
@@ -306,7 +307,7 @@ export default function EligibilityCheckScreen({
                   keyboardType="number-pad"
                   maxLength={3}
                 />
-                <Text className="text-2xl text-white/20 font-medium">/ 900</Text>
+                <Text style={{ color: colors.textSecondary, opacity: 0.2 }} className="text-2xl font-medium">/ 900</Text>
               </View>
               <View
                 className="px-3 py-1 rounded-full text-xs font-bold mt-2 border flex-row items-center gap-1.5"
@@ -324,9 +325,9 @@ export default function EligibilityCheckScreen({
 
             {/* Slider */}
             <View className="mt-10 mb-2 w-full">
-              <View className="flex-row justify-between text-xs font-semibold text-gray-500 mb-3 px-1">
-                <Text className="text-gray-500 text-xs font-semibold">300</Text>
-                <Text className="text-gray-500 text-xs font-semibold">900</Text>
+              <View className="flex-row justify-between text-xs font-semibold mb-3 px-1">
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold">300</Text>
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-semibold">900</Text>
               </View>
               <View className="relative h-6 items-center">
                 <Slider
@@ -340,36 +341,40 @@ export default function EligibilityCheckScreen({
                     setFormData({ ...formData, credit_score: roundedValue });
                     setCreditScoreText(roundedValue.toString());
                   }}
-                  minimumTrackTintColor="#46ec13"
-                  maximumTrackTintColor="#1e271c"
-                  thumbTintColor="#46ec13"
+                  minimumTrackTintColor={colors.primary}
+                  maximumTrackTintColor={isDark ? '#1e271c' : '#e5e7eb'}
+                  thumbTintColor={colors.primary}
                 />
               </View>
             </View>
 
             {/* Divider */}
             <View className="flex-row items-center gap-3 mt-8 mb-4 opacity-60">
-              <View className="h-px bg-white/10 flex-1" />
-              <Text className="text-[10px] uppercase tracking-widest font-bold text-gray-400">
+              <View style={{ backgroundColor: colors.borderLight }} className="h-px flex-1" />
+              <Text style={{ color: colors.textSecondary }} className="text-[10px] uppercase tracking-widest font-bold">
                 Or check via PAN
               </Text>
-              <View className="h-px bg-white/10 flex-1" />
+              <View style={{ backgroundColor: colors.borderLight }} className="h-px flex-1" />
             </View>
 
             {/* Check Score Button */}
-            <TouchableOpacity onPress={() => navigation.navigate('CreditScoreInfo')} className="bg-[#1e271c] border border-white/5 p-4 rounded-2xl flex-row items-center gap-4 overflow-hidden">
-              <View className="w-12 h-12 rounded-full bg-white/5 items-center justify-center">
-                <MaterialIcons name="badge" size={24} color="#fff" />
+            <TouchableOpacity
+              onPress={() => navigation.navigate('CreditScoreInfo')}
+              className="p-4 rounded-2xl flex-row items-center gap-4 overflow-hidden"
+              style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor }}
+            >
+              <View style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }} className="w-12 h-12 rounded-full items-center justify-center">
+                <MaterialIcons name="badge" size={24} color={colors.textPrimary} />
               </View>
               <View className="flex-1">
-                <Text className="text-white text-sm font-bold mb-0.5">
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-bold mb-0.5">
                   Check My Credit Score
                 </Text>
-                <Text className="text-gray-400 text-xs font-medium">
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-medium">
                   Use PAN card • Takes 30s
                 </Text>
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={16} color="#ffffff20" />
+              <MaterialIcons name="arrow-forward-ios" size={16} color={colors.borderLight} />
             </TouchableOpacity>
 
             <View className="flex-1" />
@@ -381,11 +386,11 @@ export default function EligibilityCheckScreen({
                 onPress={() => setCurrentStep(1)}
                 disabled={isProfileLoading}
               >
-                <Text className="text-background-dark font-bold text-lg">
+                <Text style={{ color: colors.primaryDark }} className="font-bold text-lg">
                   {isProfileLoading ? 'Loading...' : 'Continue'}
                 </Text>
                 {!isProfileLoading && (
-                  <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+                  <MaterialIcons name="arrow-forward" size={20} color={colors.primaryDark} />
                 )}
               </TouchableOpacity>
             </View>
@@ -395,10 +400,10 @@ export default function EligibilityCheckScreen({
           <View className="flex-1">
             {/* Fixed Title - Not in ScrollView */}
             <View className="px-6 pt-2 pb-4">
-              <Text className="text-white text-[32px] font-bold mb-3">
+              <Text style={{ color: colors.textPrimary }} className="text-[32px] font-bold mb-3">
                 Eligibility: Your Details
               </Text>
-              <Text className="text-white/60 text-base font-medium">
+              <Text style={{ color: colors.textSecondary }} className="text-base font-medium">
                 Enter your employment and financial details to check your card compatibility.
               </Text>
             </View>
@@ -410,41 +415,45 @@ export default function EligibilityCheckScreen({
             >
               {/* Employment Type Dropdown */}
               <View className="mb-8">
-                <Text className="text-white text-lg font-bold mb-4">Employment Type</Text>
+                <Text style={{ color: colors.textPrimary }} className="text-lg font-bold mb-4">Employment Type</Text>
                 <TouchableOpacity
-                  className="bg-[#1e271c] border-2 border-transparent rounded-2xl px-6 py-5 flex-row items-center justify-between"
+                  className="rounded-2xl px-6 py-5 flex-row items-center justify-between"
+                  style={{ backgroundColor: inputBgColor, borderWidth: 2, borderColor: 'transparent' }}
                   onPress={() => setShowEmploymentDropdown(!showEmploymentDropdown)}
                 >
-                  <Text className="text-white text-lg font-medium">
+                  <Text style={{ color: colors.textPrimary }} className="text-lg font-medium">
                     {selectedEmployment?.label || 'Select employment type'}
                   </Text>
                   <MaterialIcons
                     name={showEmploymentDropdown ? "expand-less" : "expand-more"}
                     size={24}
-                    color="#46ec13"
+                    color={colors.primary}
                   />
                 </TouchableOpacity>
 
                 {showEmploymentDropdown && (
-                  <View className="bg-[#1e271c] border border-white/5 rounded-2xl mt-2 overflow-hidden">
+                  <View
+                    className="rounded-2xl mt-2 overflow-hidden"
+                    style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor }}
+                  >
                     {EMPLOYMENT_TYPES.map((type, index) => (
                       <TouchableOpacity
                         key={type.value}
-                        className={`px-6 py-4 flex-row items-center justify-between ${index < EMPLOYMENT_TYPES.length - 1 ? 'border-b border-white/10' : ''
-                          }`}
+                        className="px-6 py-4 flex-row items-center justify-between"
+                        style={index < EMPLOYMENT_TYPES.length - 1 ? { borderBottomWidth: 1, borderBottomColor: colors.borderLight } : undefined}
                         onPress={() => {
                           setFormData({ ...formData, employment_type: type.value });
                           setShowEmploymentDropdown(false);
                         }}
                       >
                         <Text
-                          className={`text-lg font-medium ${formData.employment_type === type.value ? 'text-primary' : 'text-white'
-                            }`}
+                          style={{ color: formData.employment_type === type.value ? colors.primary : colors.textPrimary }}
+                          className="text-lg font-medium"
                         >
                           {type.label}
                         </Text>
                         {formData.employment_type === type.value && (
-                          <MaterialIcons name="check-circle" size={20} color="#46ec13" />
+                          <MaterialIcons name="check-circle" size={20} color={colors.primary} />
                         )}
                       </TouchableOpacity>
                     ))}
@@ -455,14 +464,18 @@ export default function EligibilityCheckScreen({
               {/* Age with Editable Input */}
               <View className="mb-8">
                 <View className="flex-row items-center justify-between mb-4">
-                  <Text className="text-white text-lg font-bold">Age</Text>
+                  <Text style={{ color: colors.textPrimary }} className="text-lg font-bold">Age</Text>
                   <View className="bg-primary/10 px-2 py-1 rounded-md">
                     <Text className="text-xs font-semibold text-primary">Years</Text>
                   </View>
                 </View>
-                <View className="flex-row items-center justify-between bg-[#1e271c] rounded-full p-2 pr-6 border border-white/5">
+                <View
+                  className="flex-row items-center justify-between rounded-full p-2 pr-6"
+                  style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor }}
+                >
                   <TouchableOpacity
-                    className="w-12 h-12 items-center justify-center rounded-full bg-white/5"
+                    className="w-12 h-12 items-center justify-center rounded-full"
+                    style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }}
                     onPress={() => {
                       if (formData.age > 18) {
                         const newAge = formData.age - 1;
@@ -471,10 +484,11 @@ export default function EligibilityCheckScreen({
                       }
                     }}
                   >
-                    <MaterialIcons name="remove" size={24} color="#fff" />
+                    <MaterialIcons name="remove" size={24} color={colors.textPrimary} />
                   </TouchableOpacity>
                   <TextInput
-                    className="text-white text-2xl font-bold text-center w-20"
+                    className="text-2xl font-bold text-center w-20"
+                    style={{ color: colors.textPrimary }}
                     value={ageText}
                     onChangeText={(text) => {
                       // Allow any input while typing
@@ -511,27 +525,28 @@ export default function EligibilityCheckScreen({
                       }
                     }}
                   >
-                    <MaterialIcons name="add" size={24} color="#131811" />
+                    <MaterialIcons name="add" size={24} color={colors.primaryDark} />
                   </TouchableOpacity>
                 </View>
               </View>
 
               {/* Monthly Salary */}
               <View className="mb-6">
-                <Text className="text-white text-lg font-bold mb-2">
+                <Text style={{ color: colors.textPrimary }} className="text-lg font-bold mb-2">
                   Monthly In-hand Takeaway Income
                 </Text>
-                <Text className="text-white/40 text-sm mb-4">
+                <Text style={{ color: colors.textSecondary }} className="text-sm mb-4">
                   Post-tax amount deposited to bank
                 </Text>
                 <View className="relative w-full mb-6">
-                  <Text className="absolute left-0 top-1/2 -translate-y-1/2 text-white/50 text-4xl font-light">
+                  <Text style={{ color: colors.textSecondary, opacity: 0.5 }} className="absolute left-0 top-1/2 -translate-y-1/2 text-4xl font-light">
                     ₹
                   </Text>
                   <TextInput
-                    className="w-full bg-transparent border-b-2 border-white/10 text-white text-5xl font-bold py-4 pl-8"
+                    className="w-full bg-transparent text-5xl font-bold py-4 pl-8"
+                    style={{ color: colors.textPrimary, borderBottomWidth: 2, borderBottomColor: colors.borderLight }}
                     placeholder="0"
-                    placeholderTextColor="#ffffff20"
+                    placeholderTextColor={colors.textSecondary}
                     value={formData.monthly_salary.toLocaleString()}
                     onChangeText={(text) => {
                       const numValue = parseInt(text.replace(/,/g, '')) || 0;
@@ -550,31 +565,31 @@ export default function EligibilityCheckScreen({
                     onValueChange={(value: number) =>
                       setFormData({ ...formData, monthly_salary: Math.round(value) })
                     }
-                    minimumTrackTintColor="#46ec13"
-                    maximumTrackTintColor="#1e271c"
-                    thumbTintColor="#46ec13"
+                    minimumTrackTintColor={colors.primary}
+                    maximumTrackTintColor={isDark ? '#1e271c' : '#e5e7eb'}
+                    thumbTintColor={colors.primary}
                   />
-                  <View className="flex-row justify-between text-xs text-white/40 mt-2">
-                    <Text className="text-xs text-white/40 font-medium">₹10k</Text>
-                    <Text className="text-xs text-white/40 font-medium">₹100k</Text>
-                    <Text className="text-xs text-white/40 font-medium">₹200k+</Text>
+                  <View className="flex-row justify-between mt-2">
+                    <Text style={{ color: colors.textSecondary }} className="text-xs font-medium">₹10k</Text>
+                    <Text style={{ color: colors.textSecondary }} className="text-xs font-medium">₹100k</Text>
+                    <Text style={{ color: colors.textSecondary }} className="text-xs font-medium">₹200k+</Text>
                   </View>
                 </View>
               </View>
             </ScrollView>
 
             {/* Fixed Check Eligibility Button - Not in ScrollView */}
-            <View className="px-6 pt-4 pb-6 bg-background-dark">
+            <View className="px-6 pt-4 pb-6" style={{ backgroundColor: colors.background }}>
               <TouchableOpacity
                 className="w-full bg-primary h-14 rounded-full items-center justify-center flex-row gap-2"
                 onPress={handleCheckEligibility}
                 disabled={isLoading}
               >
-                <Text className="text-black text-lg font-bold">
+                <Text style={{ color: colors.primaryDark }} className="text-lg font-bold">
                   {isLoading ? 'Checking...' : 'Check Eligibility'}
                 </Text>
                 {!isLoading && (
-                  <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+                  <MaterialIcons name="arrow-forward" size={20} color={colors.primaryDark} />
                 )}
               </TouchableOpacity>
             </View>
@@ -584,3 +599,4 @@ export default function EligibilityCheckScreen({
     </SafeAreaView>
   );
 }
+

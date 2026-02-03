@@ -19,6 +19,7 @@ import { useRegisterMutation } from '../../store/services/authService';
 import { useAppDispatch } from '../../hooks/redux';
 import { setCredentials } from '../../store/slices/authSlice';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 type RegisterScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Register'>;
@@ -27,6 +28,7 @@ type RegisterScreenProps = {
 export default function RegisterScreen({ navigation }: RegisterScreenProps) {
   const dispatch = useAppDispatch();
   const [register, { isLoading }] = useRegisterMutation();
+  const { colors, isDark } = useTheme();
 
   const [formData, setFormData] = useState({
     full_name: '',
@@ -37,6 +39,10 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<any>({});
+
+  // Theme-aware input styles
+  const inputBgColor = isDark ? '#1e271c' : '#f9fafb';
+  const inputBorderColor = isDark ? '#41543b' : '#e5e7eb';
 
   const validateForm = () => {
     const newErrors: any = {};
@@ -88,17 +94,17 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Gradient Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
       <View className="absolute bottom-0 left-0 w-[200px] h-[200px] -ml-20 -mb-20 opacity-5">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 100 }}
         />
       </View>
@@ -110,14 +116,14 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
             className="w-12 h-12 items-center justify-center rounded-full"
             onPress={() => navigation.navigate('Login')}
           >
-            <MaterialIcons name="arrow-back" size={24} color="#fff" />
+            <MaterialIcons name="arrow-back" size={24} color={colors.textPrimary} />
           </TouchableOpacity>
           <View className="absolute left-0 right-0 items-center pointer-events-none">
             <View className="flex-row items-center gap-3">
               <View className="w-8 h-8 rounded-full bg-primary items-center justify-center">
-                <MaterialIcons name="trending-up" size={20} color="#131811" />
+                <MaterialIcons name="trending-up" size={20} color={colors.primaryDark} />
               </View>
-              <Text className="text-white font-bold text-2xl">CreditUp</Text>
+              <Text style={{ color: colors.textPrimary }} className="font-bold text-2xl">CreditUp</Text>
             </View>
           </View>
           <View className="w-12" />
@@ -137,10 +143,10 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
           <View className="flex-1 px-4 pt-2 z-10 w-full">
             {/* Title */}
             <View className="items-center pt-4 pb-2">
-              <Text className="text-white text-[32px] font-extrabold text-center mb-2">
+              <Text style={{ color: colors.textPrimary }} className="text-[32px] font-extrabold text-center mb-2">
                 Unlock Your Credit Potential
               </Text>
-              <Text className="text-gray-400 text-base text-center px-4 mb-8">
+              <Text style={{ color: colors.textSecondary }} className="text-base text-center px-4 mb-8">
                 Join CreditUp to find the perfect card for your new career.
               </Text>
             </View>
@@ -149,21 +155,22 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
             <View className="gap-5">
               {/* Full Name Input */}
               <View className="gap-2">
-                <Text className="text-white text-sm font-semibold ml-1">
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold ml-1">
                   Full Name
                 </Text>
                 <View className="relative">
                   <TextInput
-                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-4 text-base"
+                    className="w-full h-14 rounded-full pl-12 pr-4 text-base"
+                    style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor, color: colors.textPrimary }}
                     placeholder="Enter your full name"
-                    placeholderTextColor="#a3b99d"
+                    placeholderTextColor={colors.textSecondary}
                     value={formData.full_name}
                     onChangeText={(text) =>
                       setFormData({ ...formData, full_name: text })
                     }
                   />
                   <View className="absolute left-4 top-0 bottom-0 justify-center">
-                    <MaterialIcons name="person" size={24} color="#a3b99d" />
+                    <MaterialIcons name="person" size={24} color={colors.textSecondary} />
                   </View>
                 </View>
                 {errors.full_name && (
@@ -175,14 +182,15 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
               {/* Email Input */}
               <View className="gap-2">
-                <Text className="text-white text-sm font-semibold ml-1">
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold ml-1">
                   Email
                 </Text>
                 <View className="relative">
                   <TextInput
-                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-12 text-base"
+                    className="w-full h-14 rounded-full pl-12 pr-12 text-base"
+                    style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor, color: colors.textPrimary }}
                     placeholder="name@company.com"
-                    placeholderTextColor="#a3b99d"
+                    placeholderTextColor={colors.textSecondary}
                     value={formData.email}
                     onChangeText={(text) =>
                       setFormData({ ...formData, email: text })
@@ -191,11 +199,11 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
                     autoCapitalize="none"
                   />
                   <View className="absolute left-4 top-0 bottom-0 justify-center">
-                    <MaterialIcons name="email" size={24} color="#a3b99d" />
+                    <MaterialIcons name="email" size={24} color={colors.textSecondary} />
                   </View>
                   {formData.email && /\S+@\S+\.\S+/.test(formData.email) && (
                     <View className="absolute right-4 top-0 bottom-0 justify-center">
-                      <MaterialIcons name="check-circle" size={24} color="#46ec13" />
+                      <MaterialIcons name="check-circle" size={24} color={colors.primary} />
                     </View>
                   )}
                 </View>
@@ -206,14 +214,15 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
               {/* Mobile Number Input */}
               <View className="gap-2">
-                <Text className="text-white text-sm font-semibold ml-1">
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold ml-1">
                   Mobile Number
                 </Text>
                 <View className="relative">
                   <TextInput
-                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-4 text-base"
+                    className="w-full h-14 rounded-full pl-12 pr-4 text-base"
+                    style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor, color: colors.textPrimary }}
                     placeholder="1234567890"
-                    placeholderTextColor="#a3b99d"
+                    placeholderTextColor={colors.textSecondary}
                     value={formData.mobile_number}
                     onChangeText={(text) =>
                       setFormData({ ...formData, mobile_number: text })
@@ -222,7 +231,7 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
                     maxLength={10}
                   />
                   <View className="absolute left-4 top-0 bottom-0 justify-center">
-                    <MaterialIcons name="smartphone" size={24} color="#a3b99d" />
+                    <MaterialIcons name="smartphone" size={24} color={colors.textSecondary} />
                   </View>
                 </View>
                 {errors.mobile_number && (
@@ -234,14 +243,15 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
               {/* Password Input */}
               <View className="gap-2">
-                <Text className="text-white text-sm font-semibold ml-1">
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-semibold ml-1">
                   Password
                 </Text>
                 <View className="relative">
                   <TextInput
-                    className="w-full h-14 rounded-full text-white border border-[#41543b] bg-[#1e271c] pl-12 pr-12 text-base"
+                    className="w-full h-14 rounded-full pl-12 pr-12 text-base"
+                    style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor, color: colors.textPrimary }}
                     placeholder="Create a password"
-                    placeholderTextColor="#a3b99d"
+                    placeholderTextColor={colors.textSecondary}
                     value={formData.password}
                     onChangeText={(text) =>
                       setFormData({ ...formData, password: text })
@@ -249,7 +259,7 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
                     secureTextEntry={!showPassword}
                   />
                   <View className="absolute left-4 top-0 bottom-0 justify-center">
-                    <MaterialIcons name="lock" size={24} color="#a3b99d" />
+                    <MaterialIcons name="lock" size={24} color={colors.textSecondary} />
                   </View>
                   <TouchableOpacity
                     className="absolute right-4 top-0 bottom-0 justify-center"
@@ -258,7 +268,7 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
                     <MaterialIcons
                       name={showPassword ? 'visibility' : 'visibility-off'}
                       size={20}
-                      color="#a3b99d"
+                      color={colors.textSecondary}
                     />
                   </TouchableOpacity>
                 </View>
@@ -281,14 +291,14 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
                 onPress={handleRegister}
                 disabled={isLoading}
               >
-                <Text className="text-background-dark text-lg font-bold">
+                <Text style={{ color: colors.primaryDark }} className="text-lg font-bold">
                   {isLoading ? 'Creating Account...' : 'Sign Up'}
                 </Text>
                 {!isLoading && (
                   <MaterialIcons
                     name="arrow-forward"
                     size={20}
-                    color="#131811"
+                    color={colors.primaryDark}
                     style={{ marginLeft: 8 }}
                   />
                 )}
@@ -296,7 +306,7 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
               {/* Login Link */}
               <View className="flex-row items-center justify-center gap-2">
-                <Text className="text-gray-400 text-sm font-medium">
+                <Text style={{ color: colors.textSecondary }} className="text-sm font-medium">
                   Already a member?
                 </Text>
                 <TouchableOpacity onPress={() => navigation.navigate('Login')}>
@@ -306,8 +316,8 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
 
               {/* Security Badge */}
               <View className="flex-row items-center justify-center gap-2 mt-4 opacity-60">
-                <MaterialIcons name="lock" size={18} color="#a3b99d" />
-                <Text className="text-gray-400 text-xs font-medium">
+                <MaterialIcons name="lock" size={18} color={colors.textSecondary} />
+                <Text style={{ color: colors.textSecondary }} className="text-xs font-medium">
                   Bank-grade Security
                 </Text>
               </View>
@@ -318,3 +328,4 @@ export default function RegisterScreen({ navigation }: RegisterScreenProps) {
     </SafeAreaView>
   );
 }
+

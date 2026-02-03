@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useTheme } from '../context/ThemeContext';
 
 const { width } = Dimensions.get('window');
 
@@ -37,6 +38,8 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
     icon,
     iconColor = '#46ec13',
 }) => {
+    const { colors, isDark } = useTheme();
+
     const handleButtonPress = (button: AlertButton) => {
         if (button.onPress) {
             button.onPress();
@@ -45,6 +48,94 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
             onClose();
         }
     };
+
+    const styles = StyleSheet.create({
+        overlay: {
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: colors.alertOverlay,
+        },
+        blurBackground: {
+            ...StyleSheet.absoluteFillObject,
+            backgroundColor: isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.3)',
+        },
+        alertContainer: {
+            width: width * 0.85,
+            maxWidth: 340,
+        },
+        gradientWrapper: {
+            borderRadius: 24,
+            overflow: 'hidden',
+            borderWidth: 1,
+            borderColor: colors.border,
+        },
+        gradient: {
+            padding: 24,
+        },
+        iconContainer: {
+            alignItems: 'center',
+            marginBottom: 16,
+        },
+        iconCircle: {
+            width: 64,
+            height: 64,
+            borderRadius: 32,
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderWidth: 1,
+            borderColor: 'rgba(70, 236, 19, 0.3)',
+        },
+        title: {
+            fontSize: 20,
+            fontWeight: 'bold',
+            color: colors.textPrimary,
+            textAlign: 'center',
+            marginBottom: 12,
+        },
+        message: {
+            fontSize: 15,
+            color: colors.textSecondary,
+            textAlign: 'center',
+            lineHeight: 22,
+            marginBottom: 24,
+        },
+        buttonContainer: {
+            flexDirection: 'row',
+            gap: 12,
+        },
+        button: {
+            flex: 1,
+            paddingVertical: 14,
+            borderRadius: 12,
+            alignItems: 'center',
+            justifyContent: 'center',
+        },
+        buttonDefault: {
+            backgroundColor: colors.primary,
+        },
+        buttonCancel: {
+            backgroundColor: isDark ? '#2c3928' : '#f3f4f6',
+            borderWidth: 1,
+            borderColor: colors.border,
+        },
+        buttonDestructive: {
+            backgroundColor: 'rgba(239, 68, 68, 0.15)',
+            borderWidth: 1,
+            borderColor: 'rgba(239, 68, 68, 0.3)',
+        },
+        buttonText: {
+            fontSize: 16,
+            fontWeight: '600',
+            color: colors.textPrimary,
+        },
+        buttonTextDefault: {
+            color: colors.primaryDark,
+        },
+        buttonTextDestructive: {
+            color: colors.error,
+        },
+    });
 
     return (
         <Modal
@@ -61,12 +152,9 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
                     {/* Gradient Background */}
                     <View style={styles.gradientWrapper}>
                         <LinearGradient
-                            colors={['#161a15ff', '#151f13ff']}
+                            colors={colors.alertBackground as unknown as [string, string]}
                             style={styles.gradient}
                         >
-                            {/* Decorative glow
-                            <View style={styles.decorativeGlow} /> */}
-
                             {/* Icon */}
                             {icon && (
                                 <View style={styles.iconContainer}>
@@ -121,101 +209,5 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
     );
 };
 
-const styles = StyleSheet.create({
-    overlay: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    },
-    blurBackground: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    },
-    alertContainer: {
-        width: width * 0.85,
-        maxWidth: 340,
-    },
-    gradientWrapper: {
-        borderRadius: 24,
-        overflow: 'hidden',
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-    },
-    gradient: {
-        padding: 24,
-    },
-    decorativeGlow: {
-        position: 'absolute',
-        top: -40,
-        right: -40,
-        width: 120,
-        height: 120,
-        borderRadius: 60,
-        backgroundColor: 'rgba(70, 236, 19, 0.1)',
-    },
-    iconContainer: {
-        alignItems: 'center',
-        marginBottom: 16,
-    },
-    iconCircle: {
-        width: 64,
-        height: 64,
-        borderRadius: 32,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderWidth: 1,
-        borderColor: 'rgba(70, 236, 19, 0.3)',
-    },
-    title: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#ffffff',
-        textAlign: 'center',
-        marginBottom: 12,
-    },
-    message: {
-        fontSize: 15,
-        color: '#a3b99d',
-        textAlign: 'center',
-        lineHeight: 22,
-        marginBottom: 24,
-    },
-    buttonContainer: {
-        flexDirection: 'row',
-        gap: 12,
-    },
-    button: {
-        flex: 1,
-        paddingVertical: 14,
-        borderRadius: 12,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    buttonDefault: {
-        backgroundColor: '#46ec13',
-    },
-    buttonCancel: {
-        backgroundColor: '#2c3928',
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-    },
-    buttonDestructive: {
-        backgroundColor: 'rgba(239, 68, 68, 0.15)',
-        borderWidth: 1,
-        borderColor: 'rgba(239, 68, 68, 0.3)',
-    },
-    buttonText: {
-        fontSize: 16,
-        fontWeight: '600',
-        color: '#ffffff',
-    },
-    buttonTextDefault: {
-        color: '#131811',
-    },
-    buttonTextDestructive: {
-        color: '#ef4444',
-    },
-});
-
 export default CustomAlert;
+

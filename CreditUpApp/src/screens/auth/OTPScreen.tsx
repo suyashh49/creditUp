@@ -23,6 +23,7 @@ import { setEligibilityCompleted, setSpendingCompleted, setUserProfile } from '.
 import CustomAlert from '../../components/CustomAlert';
 import { useCustomAlert } from '../../hooks/useCustomAlert';
 import Header from '../../components/Header';
+import { useTheme } from '../../context/ThemeContext';
 
 type OTPScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'OTP'>;
@@ -34,6 +35,7 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
   const [sendOTP, { isLoading: isSending }] = useSendOTPMutation();
   const [verifyOTP, { isLoading: isVerifying }] = useVerifyOTPMutation();
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
+  const { colors, isDark } = useTheme();
 
   const [mobileNumber] = useState(route.params?.mobile_number || '');
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -195,11 +197,11 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark" edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
       {/* Background Effects */}
       <View className="absolute top-0 right-0 w-[300px] h-[300px] -mr-20 -mt-20 opacity-10">
         <LinearGradient
-          colors={['#46ec13', 'transparent']}
+          colors={[colors.primary, 'transparent']}
           style={{ flex: 1, borderRadius: 150 }}
         />
       </View>
@@ -210,7 +212,7 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
           className="w-12 h-12 items-center justify-center"
           onPress={() => navigation.goBack()}
         >
-          <MaterialIcons name="arrow-back" size={24} color="#fff" />
+          <MaterialIcons name="arrow-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
         <View className="items-center flex-1">
           <Header />
@@ -225,20 +227,23 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
           {/* Icon Illustration */}
           <View className="mb-8 mt-4 relative">
             <View className="absolute inset-0 bg-primary/20 rounded-full" style={{ width: 96, height: 96, opacity: 0.3 }} />
-            <View className="relative bg-surface-dark p-5 rounded-full border border-primary/30 shadow-xl" style={{ shadowColor: '#46ec13', shadowOpacity: 0.15, shadowRadius: 15 }}>
-              <MaterialIcons name="lock-person" size={48} color="#46ec13" />
+            <View
+              className="relative p-5 rounded-full border border-primary/30 shadow-xl"
+              style={{ backgroundColor: colors.surface, shadowColor: colors.primary, shadowOpacity: 0.15, shadowRadius: 15 }}
+            >
+              <MaterialIcons name="lock-person" size={48} color={colors.primary} />
             </View>
           </View>
 
           {/* Headline */}
-          <Text className="text-white text-[32px] font-bold text-center mb-4 tracking-tight">
+          <Text style={{ color: colors.textPrimary }} className="text-[32px] font-bold text-center mb-4 tracking-tight">
             Verify it's you
           </Text>
 
           {/* Subtitle */}
-          <Text className="text-text-secondary text-base font-medium text-center leading-relaxed mb-10 max-w-xs">
+          <Text style={{ color: colors.textSecondary }} className="text-base font-medium text-center leading-relaxed mb-10 max-w-xs">
             We sent a 6-digit code to{'\n'}
-            <Text className="text-white font-bold">+91 {maskNumber(mobileNumber)}</Text>.{'\n'}
+            <Text style={{ color: colors.textPrimary, fontWeight: 'bold' }}>+91 {maskNumber(mobileNumber)}</Text>.{'\n'}
             Enter it below to secure your account.
           </Text>
 
@@ -249,9 +254,13 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
                 <TextInput
                   key={index}
                   ref={(ref) => (otpRefs.current[index] = ref)}
-                  className={`w-12 h-14 text-center text-2xl font-bold bg-surface-dark border-2 rounded-2xl text-white ${digit ? 'border-primary' : 'border-white/10'
-                    }`}
-                  style={digit ? { shadowColor: '#46ec13', shadowOpacity: 0.2, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } } : {}}
+                  className="w-12 h-14 text-center text-2xl font-bold border-2 rounded-2xl"
+                  style={[
+                    { backgroundColor: colors.surface, color: colors.textPrimary },
+                    digit
+                      ? { borderColor: colors.primary, shadowColor: colors.primary, shadowOpacity: 0.2, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } }
+                      : { borderColor: colors.borderLight }
+                  ]}
                   value={digit}
                   onChangeText={(value) => handleOTPChange(index, value)}
                   onKeyPress={({ nativeEvent: { key } }) => handleKeyPress(index, key)}
@@ -260,7 +269,7 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
                   selectTextOnFocus
                   autoFocus={index === 0}
                   placeholder="•"
-                  placeholderTextColor="#41543b"
+                  placeholderTextColor={colors.textSecondary}
                 />
               ))}
             </View>
@@ -268,12 +277,12 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
 
           {/* Timer / Resend */}
           <View className="flex-col items-center gap-2 mb-auto">
-            <Text className="text-text-secondary text-sm font-medium">
+            <Text style={{ color: colors.textSecondary }} className="text-sm font-medium">
               Didn't receive the code?
             </Text>
             {timer > 0 ? (
               <View className="flex-row items-center gap-2 px-4 py-2 rounded-full">
-                <MaterialIcons name="schedule" size={18} color="#46ec13" />
+                <MaterialIcons name="schedule" size={18} color={colors.primary} />
                 <Text className="text-primary font-bold text-sm">
                   Resend code in {formatTime(timer)}
                 </Text>
@@ -281,9 +290,10 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
             ) : (
               <TouchableOpacity
                 onPress={handleSendOTP}
-                className="flex-row items-center gap-2 px-4 py-2 rounded-full active:bg-surface-dark"
+                className="flex-row items-center gap-2 px-4 py-2 rounded-full"
+                style={{ backgroundColor: isDark ? 'transparent' : colors.surface }}
               >
-                <MaterialIcons name="refresh" size={18} color="#46ec13" />
+                <MaterialIcons name="refresh" size={18} color={colors.primary} />
                 <Text className="text-primary font-bold text-sm">Resend Code</Text>
               </TouchableOpacity>
             )}
@@ -294,23 +304,20 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
             <TouchableOpacity
               onPress={() => handleVerifyOTP()}
               disabled={isVerifying || otp.join('').length !== 6}
-              className={`w-full h-14 rounded-full items-center justify-center flex-row gap-2 ${isVerifying || otp.join('').length !== 6
-                ? 'bg-primary/40'
-                : 'bg-primary'
-                }`}
+              className={`w-full h-14 rounded-full items-center justify-center flex-row gap-2 ${isVerifying || otp.join('').length !== 6 ? 'bg-primary/40' : 'bg-primary'}`}
               activeOpacity={0.8}
               style={{
-                shadowColor: '#46ec13',
+                shadowColor: colors.primary,
                 shadowOpacity: 0.39,
                 shadowRadius: 14,
                 shadowOffset: { width: 0, height: 4 }
               }}
             >
-              <Text className="text-background-dark font-bold text-lg">
+              <Text style={{ color: colors.primaryDark }} className="font-bold text-lg">
                 {isVerifying ? 'Verifying...' : 'Verify & Continue'}
               </Text>
               {!isVerifying && (
-                <MaterialIcons name="arrow-forward" size={20} color="#131811" />
+                <MaterialIcons name="arrow-forward" size={20} color={colors.primaryDark} />
               )}
             </TouchableOpacity>
           </View>
@@ -330,3 +337,4 @@ export default function OTPScreen({ navigation, route }: OTPScreenProps) {
     </SafeAreaView>
   );
 }
+
