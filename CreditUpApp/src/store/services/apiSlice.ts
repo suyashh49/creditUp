@@ -3,9 +3,7 @@ import { RootState } from '../index';
 
 // Replace with your actual API URL
 // Android emulator uses 10.0.2.2 to reach host machine's localhost
-const API_BASE_URL = __DEV__
-  ? 'http://10.0.2.2:5001/api'  // Android emulator
-  : 'https://creditup.onrender.com/api'; // web
+const API_BASE_URL = 'https://creditup.onrender.com/api'; // web
 
 export const apiSlice = createApi({
   reducerPath: 'api',

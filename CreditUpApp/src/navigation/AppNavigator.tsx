@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,6 +23,7 @@ import CardComparisonScreen from '../screens/cards/CardComparisonScreen';
 import CardManagerScreen from '../screens/cards/CardManagerScreen';
 import ReportsScreen from '../screens/reports/ReportsScreen';
 import CreditScoreBoosterScreen from '../screens/features/CreditScoreBoosterScreen';
+import SplashScreen from '../screens/SplashScreen';
 
 export type RootStackParamList = {
   Welcome: undefined;
@@ -53,6 +54,7 @@ export default function AppNavigator() {
   const { isAuthenticated, isLoading } = useAppSelector((state) => state.auth);
   const { hasCompletedEligibility, hasCompletedSpending } = useAppSelector((state) => state.user);
   const { colors } = useTheme();
+  const [isSplashFinished, setIsSplashFinished] = useState(false);
 
   useEffect(() => {
     // Check for stored token, user data, and onboarding state on app launch
@@ -120,8 +122,8 @@ export default function AppNavigator() {
     checkAuth();
   }, []);
 
-  if (isLoading) {
-    return null; // Or a loading screen
+  if (isLoading || !isSplashFinished) {
+    return <SplashScreen onFinish={() => setIsSplashFinished(true)} />;
   }
 
   // Construct Navigation Theme based on app theme

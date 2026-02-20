@@ -232,7 +232,7 @@ export default function RecommendationsScreen() {
         />
       </View>
 
-      <Header />
+      <Header isRefreshing={isFetching} />
 
       {/* Pull-to-Refresh Loader Overlay */}
       {showRefreshLoader && (
@@ -423,7 +423,7 @@ export default function RecommendationsScreen() {
 
                         {/* Savings Amount */}
                         <View className="mb-4">
-                          <Text className="text-primary text-3xl font-bold mb-1">
+                          <Text className="text-primary text-3xl font-bold mb-1" style={{ color: colors.primary }}>
                             {formatCurrency(recommendations[0].net_annual_value)}
                           </Text>
                           <Text style={{ color: colors.textSecondary }} className="text-sm">est. annual savings</Text>
@@ -574,7 +574,7 @@ export default function RecommendationsScreen() {
                                   </Text>
                                 </View>
                                 <View className="flex-row items-center gap-1">
-                                  <Text className="text-primary text-sm font-bold">View Details</Text>
+                                  <Text className="text-primary text-md font-bold" style={{ color: colors.primary }}>View Details</Text>
                                   <MaterialIcons name="chevron-right" size={16} color={colors.primary} />
                                 </View>
                               </View>

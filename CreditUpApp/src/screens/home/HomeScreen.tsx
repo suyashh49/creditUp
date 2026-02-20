@@ -42,11 +42,11 @@ export default function HomeScreen() {
     useEffect(() => {
         // Staggered entrance animations
         balanceOpacity.value = withDelay(100, withTiming(1, { duration: 400 }));
-        balanceTranslateY.value = withDelay(100, withSpring(0, { damping: 20 }));
+        balanceTranslateY.value = withDelay(100, withSpring(0, { damping: 50 }));
         cardsOpacity.value = withDelay(250, withTiming(1, { duration: 400 }));
-        cardsTranslateX.value = withDelay(250, withSpring(0, { damping: 18 }));
+        cardsTranslateX.value = withDelay(250, withSpring(0, { damping: 50 }));
         actionsOpacity.value = withDelay(400, withTiming(1, { duration: 400 }));
-        actionsScale.value = withDelay(400, withSpring(1, { damping: 15 }));
+        actionsScale.value = withDelay(400, withSpring(1, { damping: 50 }));
     }, []);
 
     const balanceStyle = useAnimatedStyle(() => ({

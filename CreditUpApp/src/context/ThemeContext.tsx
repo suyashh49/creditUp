@@ -57,7 +57,7 @@ export const lightTheme: ThemeColors = {
     borderLight: 'rgba(0,0,0,0.1)',
 
     // Primary (consistent across themes)
-    primary: '#46ec13',
+    primary: '#72d853ff',
     primaryDark: '#131811',
 
     // Status colors
