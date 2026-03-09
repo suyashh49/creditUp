@@ -8,13 +8,14 @@ import {
   KeyboardAvoidingView,
   Platform,
   TextInput,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
-import { useLoginMutation } from '../../store/services/authService';
+import { useLoginMutation, useGoogleAuthMutation } from '../../store/services/authService';
 import { useAppDispatch } from '../../hooks/redux';
 import { setCredentials } from '../../store/slices/authSlice';
 import { setEligibilityCompleted, setSpendingCompleted, setUserProfile } from '../../store/slices/userSlice';
@@ -31,6 +32,16 @@ import Animated, {
   interpolate,
   Extrapolate,
 } from 'react-native-reanimated';
+import * as Google from 'expo-auth-session/providers/google';
+import * as WebBrowser from 'expo-web-browser';
+
+// Required for expo-auth-session to work properly on Android
+WebBrowser.maybeCompleteAuthSession();
+
+// Google OAuth Client IDs — replace with your actual credentials
+const GOOGLE_WEB_CLIENT_ID = 'YOUR_GOOGLE_WEB_CLIENT_ID_HERE';
+const GOOGLE_ANDROID_CLIENT_ID = 'YOUR_GOOGLE_ANDROID_CLIENT_ID_HERE';
+const GOOGLE_IOS_CLIENT_ID = 'YOUR_GOOGLE_IOS_CLIENT_ID_HERE';
 
 type LoginScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Login'>;
@@ -39,6 +50,7 @@ type LoginScreenProps = {
 export default function LoginScreen({ navigation }: LoginScreenProps) {
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
+  const [googleAuth, { isLoading: isGoogleLoading }] = useGoogleAuthMutation();
   const { alertConfig, showAlert, hideAlert } = useCustomAlert();
   const { colors, isDark } = useTheme();
 
@@ -48,6 +60,78 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; mobile?: string }>({});
+
+  // Google Sign-In setup
+  const [request, response, promptAsync] = Google.useAuthRequest({
+    webClientId: GOOGLE_WEB_CLIENT_ID,
+    androidClientId: GOOGLE_ANDROID_CLIENT_ID,
+    iosClientId: GOOGLE_IOS_CLIENT_ID,
+  });
+
+  // Handle Google Sign-In response
+  useEffect(() => {
+    if (response?.type === 'success') {
+      const { id_token } = response.params;
+      if (id_token) {
+        handleGoogleSignIn(id_token);
+      }
+    } else if (response?.type === 'error') {
+      showAlert({
+        title: 'Google Sign-In Failed',
+        message: response.error?.message || 'An error occurred during Google sign-in',
+        icon: 'error-outline',
+        iconColor: '#ef4444',
+        buttons: [{ text: 'OK', style: 'default' }]
+      });
+    }
+  }, [response]);
+
+  const handleGoogleSignIn = async (id_token: string) => {
+    try {
+      const result = await googleAuth({ id_token }).unwrap();
+
+      if (result.data.isNewUser) {
+        // New user — navigate to Register screen with Google data
+        const { google_data } = result.data;
+        navigation.navigate('Register', {
+          fromGoogle: true,
+          email: google_data?.email || '',
+          full_name: google_data?.full_name || '',
+          google_id: google_data?.google_id || '',
+        });
+      } else {
+        // Existing user — set credentials and proceed
+        if (result.data.user && result.data.token) {
+          dispatch(setCredentials({ user: result.data.user, token: result.data.token }));
+
+          // Set onboarding status
+          if (result.data.onboarding) {
+            dispatch(setEligibilityCompleted(result.data.onboarding.hasCompletedEligibility));
+            dispatch(setSpendingCompleted(result.data.onboarding.hasCompletedSpending));
+          }
+
+          // Set user profile if available
+          if (result.data.profile) {
+            dispatch(setUserProfile({
+              age: result.data.profile.age,
+              monthly_salary: result.data.profile.monthly_salary,
+              employment_type: result.data.profile.employment_type,
+              credit_score: result.data.profile.credit_score,
+              is_eligible: result.data.profile.is_eligible,
+            }));
+          }
+        }
+      }
+    } catch (error: any) {
+      showAlert({
+        title: 'Google Sign-In Failed',
+        message: error?.data?.message || 'An error occurred during Google authentication',
+        icon: 'error-outline',
+        iconColor: '#ef4444',
+        buttons: [{ text: 'OK', style: 'default' }]
+      });
+    }
+  };
 
   // Tab animation values
   const tabPosition = useSharedValue(0); // 0 = email, 1 = mobile
@@ -382,15 +466,17 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
               <TouchableOpacity
                 className="flex-1 h-14 rounded-full flex-row items-center justify-center gap-3"
                 style={{ backgroundColor: inputBgColor, borderWidth: 1, borderColor: inputBorderColor }}
-                onPress={() => showAlert({
-                  title: 'Coming Soon',
-                  message: 'Google login will be available soon',
-                  icon: 'info-outline',
-                  buttons: [{ text: 'OK', style: 'default' }]
-                })}
+                onPress={() => promptAsync()}
+                disabled={!request || isGoogleLoading}
               >
-                <MaterialIcons name="login" size={20} color={colors.textPrimary} />
-                <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">Google</Text>
+                {isGoogleLoading ? (
+                  <ActivityIndicator size="small" color={colors.textPrimary} />
+                ) : (
+                  <MaterialIcons name="login" size={20} color={colors.textPrimary} />
+                )}
+                <Text style={{ color: colors.textPrimary }} className="text-sm font-bold">
+                  {isGoogleLoading ? 'Signing in...' : 'Google'}
+                </Text>
               </TouchableOpacity>
               <TouchableOpacity
                 className="flex-1 h-14 rounded-full flex-row items-center justify-center gap-3"
@@ -436,4 +522,3 @@ export default function LoginScreen({ navigation }: LoginScreenProps) {
     </SafeAreaView >
   );
 }
-

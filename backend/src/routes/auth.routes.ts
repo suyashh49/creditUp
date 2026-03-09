@@ -8,6 +8,7 @@ router.post('/login', AuthController.login);
 router.post('/send-otp', AuthController.sendOTP);
 router.post('/verify-otp', AuthController.verifyOTP);
 router.post('/google', AuthController.googleAuth);
+router.post('/google/complete-profile', AuthController.completeGoogleProfile);
 
 export default router;
 

@@ -24,9 +24,14 @@ export interface VerifyOTPRequest {
 }
 
 export interface GoogleAuthRequest {
+  id_token: string;
+}
+
+export interface CompleteGoogleProfileRequest {
   google_id: string;
   email: string;
   full_name: string;
+  mobile_number: string;
 }
 
 export interface AuthResponse {
@@ -53,6 +58,42 @@ export interface AuthResponse {
       hasCompletedSpending: boolean;
     };
     token: string;
+  };
+}
+
+export interface GoogleAuthResponse {
+  success: boolean;
+  message: string;
+  data: {
+    isNewUser: boolean;
+    // When isNewUser is false (existing user)
+    user?: {
+      id: number;
+      full_name: string;
+      email: string;
+      mobile_number?: string;
+      is_mobile_verified?: boolean;
+    };
+    profile?: {
+      monthly_salary?: number;
+      employment_type?: string;
+      credit_score?: number;
+      age?: number;
+      is_eligible?: boolean;
+      spending_data?: any;
+    };
+    onboarding?: {
+      hasCompletedEligibility: boolean;
+      hasCompletedSpending: boolean;
+    };
+    token?: string;
+    // When isNewUser is true (new user)
+    google_data?: {
+      google_id: string;
+      email: string;
+      full_name: string;
+      profile_picture: string;
+    };
   };
 }
 
@@ -86,9 +127,16 @@ export const authApi = apiSlice.injectEndpoints({
         body: data,
       }),
     }),
-    googleAuth: builder.mutation<AuthResponse, GoogleAuthRequest>({
+    googleAuth: builder.mutation<GoogleAuthResponse, GoogleAuthRequest>({
       query: (data) => ({
         url: '/auth/google',
+        method: 'POST',
+        body: data,
+      }),
+    }),
+    completeGoogleProfile: builder.mutation<AuthResponse, CompleteGoogleProfileRequest>({
+      query: (data) => ({
+        url: '/auth/google/complete-profile',
         method: 'POST',
         body: data,
       }),
@@ -102,5 +150,5 @@ export const {
   useSendOTPMutation,
   useVerifyOTPMutation,
   useGoogleAuthMutation,
+  useCompleteGoogleProfileMutation,
 } = authApi;
-

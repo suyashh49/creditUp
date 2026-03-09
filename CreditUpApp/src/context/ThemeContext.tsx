@@ -137,7 +137,7 @@ interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-    const [themeMode, setThemeModeState] = useState<ThemeMode>('system');
+    const [themeMode, setThemeModeState] = useState<ThemeMode>('dark');
     const [systemColorScheme, setSystemColorScheme] = useState<ColorSchemeName>(
         Appearance.getColorScheme()
     );

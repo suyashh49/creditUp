@@ -3,6 +3,9 @@ import bcrypt from 'bcryptjs';
 import { UserModel } from '../models/User.model';
 import { generateToken } from '../utils/jwt.util';
 import { generateOTP, storeOTP, verifyOTP, sendOTP } from '../utils/otp.util';
+import { OAuth2Client } from 'google-auth-library';
+
+const googleClient = new OAuth2Client(process.env.GOOGLE_WEB_CLIENT_ID);
 
 export class AuthController {
   // Register with email and password
@@ -277,45 +280,114 @@ export class AuthController {
     }
   }
 
-  // Google OAuth (placeholder - implement with Firebase or Passport.js)
+  // Google OAuth — Verify ID token and check if user exists
   static async googleAuth(req: Request, res: Response) {
     try {
-      const { google_id, email, full_name } = req.body;
+      const { id_token } = req.body;
 
-      if (!google_id || !email || !full_name) {
+      if (!id_token) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid Google authentication data'
+          message: 'Google ID token is required'
         });
       }
 
-      // Check if user exists
-      let user = await UserModel.findByEmail(email);
+      // Verify the Google ID token
+      let ticket;
+      try {
+        ticket = await googleClient.verifyIdToken({
+          idToken: id_token,
+          audience: process.env.GOOGLE_WEB_CLIENT_ID,
+        });
+      } catch (verifyError) {
+        console.error('Google token verification failed:', verifyError);
+        return res.status(401).json({
+          success: false,
+          message: 'Invalid Google token'
+        });
+      }
+
+      const payload = ticket.getPayload();
+      if (!payload) {
+        return res.status(401).json({
+          success: false,
+          message: 'Unable to extract user info from Google token'
+        });
+      }
+
+      const { sub: google_id, email, name: full_name, picture: profile_picture } = payload;
+
+      if (!email) {
+        return res.status(400).json({
+          success: false,
+          message: 'Google account does not have an email address'
+        });
+      }
+
+      // Check if user exists by google_id first, then by email
+      let user = await UserModel.findByGoogleId(google_id);
 
       if (!user) {
-        // Create new user
-        user = await UserModel.create({
-          full_name,
-          email,
-          google_id,
-          auth_provider: 'google'
+        // Check by email (existing user who registered via email/mobile)
+        user = await UserModel.findByEmail(email);
+      }
+
+      if (user) {
+        // Existing user — link google_id if not already linked
+        if (!user.google_id) {
+          await UserModel.updateGoogleId(user.id!, google_id);
+        }
+
+        // Generate token
+        const token = generateToken(user.id!, user.email);
+
+        // Fetch user profile to check onboarding status
+        const profile = await UserModel.getProfile(user.id!);
+
+        const hasCompletedEligibility = profile?.is_eligible !== null && profile?.is_eligible !== undefined;
+        const hasCompletedSpending = profile?.spending_data !== null && profile?.spending_data !== undefined && Object.keys(profile.spending_data).length > 0;
+
+        return res.json({
+          success: true,
+          message: 'Google authentication successful',
+          data: {
+            isNewUser: false,
+            user: {
+              id: user.id,
+              full_name: user.full_name,
+              email: user.email,
+              mobile_number: user.mobile_number,
+              is_mobile_verified: user.is_mobile_verified
+            },
+            profile: profile ? {
+              monthly_salary: profile.monthly_salary,
+              employment_type: profile.employment_type,
+              credit_score: profile.credit_score,
+              age: profile.age,
+              is_eligible: profile.is_eligible,
+              spending_data: profile.spending_data
+            } : null,
+            onboarding: {
+              hasCompletedEligibility,
+              hasCompletedSpending
+            },
+            token
+          }
         });
       }
 
-      // Generate token
-      const token = generateToken(user.id!, user.email);
-
-      res.json({
+      // New user — return Google data so frontend navigates to Register screen
+      return res.json({
         success: true,
-        message: 'Google authentication successful',
+        message: 'New user, please complete registration',
         data: {
-          user: {
-            id: user.id,
-            full_name: user.full_name,
-            email: user.email,
-            mobile_number: user.mobile_number
-          },
-          token
+          isNewUser: true,
+          google_data: {
+            google_id,
+            email,
+            full_name: full_name || '',
+            profile_picture: profile_picture || ''
+          }
         }
       });
     } catch (error: any) {
@@ -323,6 +395,71 @@ export class AuthController {
       res.status(500).json({
         success: false,
         message: error.message || 'Google authentication failed'
+      });
+    }
+  }
+
+  // Complete Google registration — create user with Google data + mobile number
+  static async completeGoogleProfile(req: Request, res: Response) {
+    try {
+      const { google_id, email, full_name, mobile_number } = req.body;
+
+      if (!google_id || !email || !full_name || !mobile_number) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please provide all required fields (google_id, email, full_name, mobile_number)'
+        });
+      }
+
+      // Check if user already exists (safety check)
+      const existingUser = await UserModel.findByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({
+          success: false,
+          message: 'User with this email already exists'
+        });
+      }
+
+      // Check if mobile number is already taken
+      const existingMobile = await UserModel.findByMobile(mobile_number);
+      if (existingMobile) {
+        return res.status(400).json({
+          success: false,
+          message: 'User with this mobile number already exists'
+        });
+      }
+
+      // Create user (no password for Google users)
+      const user = await UserModel.create({
+        full_name,
+        email,
+        mobile_number,
+        google_id,
+        auth_provider: 'google'
+      });
+
+      // Generate token
+      const token = generateToken(user.id!, user.email);
+
+      res.status(201).json({
+        success: true,
+        message: 'Google registration successful',
+        data: {
+          user: {
+            id: user.id,
+            full_name: user.full_name,
+            email: user.email,
+            mobile_number: user.mobile_number,
+            is_mobile_verified: false
+          },
+          token
+        }
+      });
+    } catch (error: any) {
+      console.error('Complete Google profile error:', error);
+      res.status(500).json({
+        success: false,
+        message: error.message || 'Failed to complete Google registration'
       });
     }
   }

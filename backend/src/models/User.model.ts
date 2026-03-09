@@ -10,6 +10,7 @@ export interface User {
   is_email_verified?: boolean;
   auth_provider?: 'email' | 'google' | 'mobile';
   google_id?: string;
+  profile_picture?: string;
   created_at?: Date;
   updated_at?: Date;
 }
@@ -65,6 +66,17 @@ export class UserModel {
     const query = 'SELECT * FROM users WHERE id = $1';
     const result = await pool.query(query, [id]);
     return result.rows[0] || null;
+  }
+
+  static async findByGoogleId(googleId: string): Promise<User | null> {
+    const query = 'SELECT * FROM users WHERE google_id = $1';
+    const result = await pool.query(query, [googleId]);
+    return result.rows[0] || null;
+  }
+
+  static async updateGoogleId(userId: number, googleId: string): Promise<void> {
+    const query = 'UPDATE users SET google_id = $1, auth_provider = \'google\' WHERE id = $2';
+    await pool.query(query, [googleId, userId]);
   }
 
   static async updateMobileVerification(id: number): Promise<void> {

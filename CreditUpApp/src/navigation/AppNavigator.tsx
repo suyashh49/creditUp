@@ -28,7 +28,7 @@ import SplashScreen from '../screens/SplashScreen';
 export type RootStackParamList = {
   Welcome: undefined;
   Login: undefined;
-  Register: undefined;
+  Register: { fromGoogle?: boolean; email?: string; full_name?: string; google_id?: string } | undefined;
   OTP: { mobile_number: string; isNewUser?: boolean };
   EligibilityCheck: undefined;
   NotEligible: { reasons: string[]; suggestions: string[]; recheck_date?: string };
